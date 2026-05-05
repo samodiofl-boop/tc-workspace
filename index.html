@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TC Workspace — Page Content</title>
+<link rel="preconnect" href="https://fonts.bunny.net" />
+<link href="https://fonts.bunny.net/css?family=inter:400,500,600,700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --radius-md: 0.375rem;
+    --radius-lg: 0.5rem;
+    --text-xs: 0.75rem;
+    --text-sm: 0.875rem;
+    --text-base: 1rem;
+    --text-lg: 1.125rem;
+    --text-2xl: 1.5rem;
+    --primary-500: #f59e0b;
+    --gray-50: #f9fafb; --gray-100: #f3f4f6; --gray-200: #e5e7eb; --gray-300: #d1d5db;
+    --gray-400: #9ca3af; --gray-500: #6b7280; --gray-600: #4b5563; --gray-700: #374151;
+    --gray-800: #1f2937; --gray-900: #111827;
+    --kanban-new-bg: #3366cc1a; --kanban-qualified-bg: #3fa66a1a;
+    --kanban-prepaid-bg: #7259c01a; --kanban-under-contract-bg: #e69b1a1a;
+    --kanban-closed-bg: #367d591a;
+    --color-blue: #3366cc; --color-green: #3fa66a; --color-purple: #7259c0;
+    --color-amber: #e69b1a; --color-success: #367d59; --color-red: #d14747;
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.04);
+    --shadow-md: 0 1px 3px 0 rgb(0 0 0 / 0.06), 0 1px 2px -1px rgb(0 0 0 / 0.04);
+    --shadow-lg: 0 4px 6px -1px rgb(0 0 0 / 0.08), 0 2px 4px -2px rgb(0 0 0 / 0.04);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    font-size: var(--text-sm); line-height: 1.5;
+    color: var(--gray-900); background: var(--gray-50);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .fi-page-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1.5rem; margin-bottom: 1.5rem; }
+  .fi-page-title { font-size: var(--text-2xl); font-weight: 700; color: var(--gray-900); letter-spacing: -0.02em; margin: 0 0 0.375rem; }
+  .fi-page-subtitle { font-size: var(--text-sm); color: var(--gray-500); margin: 0; }
+  .fi-page-actions { display: flex; gap: 0.5rem; }
+
+  .fi-btn { height: 36px; padding: 0 0.875rem; border-radius: var(--radius-md); font-size: var(--text-sm); font-weight: 500; font-family: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 0.5rem; transition: background 120ms ease, border-color 120ms ease, transform 80ms ease; border: 1px solid transparent; }
+  .fi-btn:active { transform: scale(0.985); }
+  .fi-btn-primary { background: var(--gray-900); color: #fff; }
+  .fi-btn-primary:hover { background: var(--gray-700); }
+  .fi-btn-secondary { background: #fff; border-color: var(--gray-200); color: var(--gray-700); }
+  .fi-btn-secondary:hover { background: var(--gray-50); border-color: var(--gray-300); }
+
+  .fi-kpi-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+  .fi-kpi-card { background: #fff; border: 1px solid var(--gray-200); border-radius: var(--radius-lg); padding: 1rem 1.125rem; }
+  .fi-kpi-label { display: flex; align-items: center; gap: 0.375rem; font-size: var(--text-xs); font-weight: 600; color: var(--gray-500); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.625rem; }
+  .fi-kpi-value { font-size: var(--text-2xl); font-weight: 700; color: var(--gray-900); letter-spacing: -0.02em; line-height: 1; }
+  .fi-kpi-meta { margin-top: 0.5rem; font-size: var(--text-xs); color: var(--gray-500); }
+  .fi-kpi-meta .up { color: var(--color-success); font-weight: 600; }
+  .fi-kpi-meta .down { color: var(--color-red); font-weight: 600; }
+  .fi-kpi-card.alert { background: #fef2f2; border-color: #fecaca; }
+  .fi-kpi-card.alert .fi-kpi-value { color: var(--color-red); }
+
+  .fi-section { background: #fff; border: 1px solid var(--gray-200); border-radius: var(--radius-lg); overflow: hidden; }
+  .fi-section-header { display: flex; align-items: center; justify-content: space-between; padding: 1rem 1.25rem; border-bottom: 1px solid var(--gray-200); gap: 1rem; }
+  .fi-section-title { font-size: var(--text-base); font-weight: 600; color: var(--gray-900); margin: 0; }
+  .fi-section-desc { font-size: var(--text-xs); color: var(--gray-500); margin: 2px 0 0; }
+
+  .fi-view-toggle { display: inline-flex; background: var(--gray-100); border-radius: var(--radius-md); padding: 3px; }
+  .fi-view-toggle button { border: none; background: transparent; font-family: inherit; font-size: var(--text-xs); font-weight: 500; color: var(--gray-600); padding: 5px 10px; border-radius: 5px; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+  .fi-view-toggle button.active { background: #fff; color: var(--gray-900); box-shadow: var(--shadow-sm); }
+
+  .fi-filter-bar { display: flex; gap: 0.5rem; padding: 0.75rem 1.25rem; border-bottom: 1px solid var(--gray-200); background: var(--gray-50); flex-wrap: wrap; align-items: center; }
+  .fi-filter-pill { height: 30px; padding: 0 0.625rem; border: 1px solid var(--gray-200); background: #fff; border-radius: 9999px; font-size: var(--text-xs); font-weight: 500; color: var(--gray-700); cursor: pointer; display: inline-flex; align-items: center; gap: 5px; font-family: inherit; }
+  .fi-filter-pill:hover { border-color: var(--gray-300); }
+  .fi-filter-pill.active { background: var(--gray-900); color: #fff; border-color: var(--gray-900); }
+  .fi-filter-pill .count { background: var(--gray-100); color: var(--gray-700); border-radius: 9999px; padding: 0 6px; font-size: 0.6875rem; margin-left: 2px; }
+  .fi-filter-pill.active .count { background: rgba(255,255,255,0.2); color: #fff; }
+  .fi-filter-spacer { flex: 1; }
+
+  .fi-ta-wrapper { overflow-x: auto; }
+  .fi-ta { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+  .fi-ta thead th { text-align: left; padding: 0.625rem 1rem; font-size: var(--text-xs); font-weight: 600; color: var(--gray-500); text-transform: uppercase; letter-spacing: 0.04em; background: var(--gray-50); border-bottom: 1px solid var(--gray-200); white-space: nowrap; }
+  .fi-ta thead th:first-child { padding-left: 1.25rem; }
+  .fi-ta thead th:last-child { padding-right: 1.25rem; }
+  .fi-ta tbody tr { border-bottom: 1px solid var(--gray-100); transition: background 100ms ease; cursor: pointer; }
+  .fi-ta tbody tr:hover { background: var(--gray-50); }
+  .fi-ta tbody tr:last-child { border-bottom: none; }
+  .fi-ta tbody td { padding: 0.875rem 1rem; color: var(--gray-700); vertical-align: middle; }
+  .fi-ta tbody td:first-child { padding-left: 1.25rem; }
+  .fi-ta tbody td:last-child { padding-right: 1.25rem; }
+
+  .fi-ta-property { display: flex; align-items: center; gap: 0.625rem; }
+  .fi-ta-thumb { width: 36px; height: 36px; border-radius: var(--radius-md); background: linear-gradient(135deg, var(--gray-200), var(--gray-300)); flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: var(--gray-500); }
+  .fi-ta-property-text strong { color: var(--gray-900); font-weight: 500; font-size: var(--text-sm); display: block; }
+  .fi-ta-property-text span { color: var(--gray-500); font-size: var(--text-xs); }
+  .fi-ta-seller { color: var(--gray-900); font-weight: 500; }
+  .fi-ta-seller-meta { color: var(--gray-500); font-size: var(--text-xs); display: block; }
+
+  .fi-badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; font-size: 0.6875rem; font-weight: 600; border-radius: 9999px; white-space: nowrap; }
+  .fi-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .fi-badge.new { background: var(--kanban-new-bg); color: var(--color-blue); }
+  .fi-badge.qualified { background: var(--kanban-qualified-bg); color: var(--color-green); }
+  .fi-badge.prepaid { background: var(--kanban-prepaid-bg); color: var(--color-purple); }
+  .fi-badge.under-contract { background: var(--kanban-under-contract-bg); color: var(--color-amber); }
+  .fi-badge.closed { background: var(--kanban-closed-bg); color: var(--color-success); }
+
+  .fi-doc-row { display: flex; align-items: center; gap: 4px; }
+  .fi-doc-chip { width: 22px; height: 22px; border-radius: 5px; display: flex; align-items: center; justify-content: center; font-size: 0.625rem; font-weight: 700; background: var(--gray-100); color: var(--gray-400); border: 1px solid transparent; }
+  .fi-doc-chip.done { background: #dcfce7; color: #166534; }
+  .fi-doc-chip.pending { background: #fef3c7; color: #92400e; }
+  .fi-doc-chip.missing { background: #fee2e2; color: #991b1b; }
+
+  .fi-dom { display: flex; align-items: center; gap: 0.5rem; }
+  .fi-dom-bar { width: 60px; height: 4px; background: var(--gray-200); border-radius: 9999px; overflow: hidden; }
+  .fi-dom-bar-fill { height: 100%; background: var(--color-success); border-radius: 9999px; }
+  .fi-dom-bar-fill.warn { background: var(--color-amber); }
+  .fi-dom-bar-fill.danger { background: var(--color-red); }
+  .fi-dom-text { font-size: var(--text-xs); color: var(--gray-600); font-weight: 500; white-space: nowrap; }
+
+  .fi-tc-avatar { display: inline-flex; align-items: center; gap: 0.5rem; }
+  .fi-tc-avatar .av { width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.625rem; font-weight: 600; }
+  .av.cg { background: #dbeafe; color: #1e40af; }
+  .av.cl { background: #fce7f3; color: #9d174d; }
+  .av.unassigned { background: var(--gray-100); color: var(--gray-500); border: 1px dashed var(--gray-300); }
+  .fi-tc-name { font-size: var(--text-xs); color: var(--gray-700); font-weight: 500; }
+
+  .fi-next-action { font-size: var(--text-xs); color: var(--gray-700); }
+  .fi-next-action .due-today { color: var(--color-amber); font-weight: 600; display: block; margin-top: 1px; font-size: 0.6875rem; }
+  .fi-next-action .overdue { color: var(--color-red); font-weight: 700; display: block; margin-top: 1px; font-size: 0.6875rem; }
+
+  .fi-row-action { background: transparent; border: 1px solid var(--gray-200); border-radius: var(--radius-md); width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; color: var(--gray-600); cursor: pointer; }
+  .fi-row-action:hover { background: var(--gray-50); border-color: var(--gray-300); }
+
+  .fi-kanban { display: none; padding: 1.25rem; gap: 1rem; overflow-x: auto; }
+  .fi-kanban.active { display: flex; }
+  .fi-kanban-col { flex: 0 0 280px; background: var(--gray-50); border-radius: var(--radius-lg); border: 1px solid var(--gray-200); display: flex; flex-direction: column; max-height: 70vh; }
+  .fi-kanban-col-header { padding: 0.75rem 0.875rem; border-bottom: 1px solid var(--gray-200); display: flex; align-items: center; gap: 0.5rem; border-top-left-radius: var(--radius-lg); border-top-right-radius: var(--radius-lg); }
+  .fi-kanban-col[data-status="new"] .fi-kanban-col-header { background: var(--kanban-new-bg); }
+  .fi-kanban-col[data-status="qualified"] .fi-kanban-col-header { background: var(--kanban-qualified-bg); }
+  .fi-kanban-col[data-status="prepaid"] .fi-kanban-col-header { background: var(--kanban-prepaid-bg); }
+  .fi-kanban-col[data-status="under-contract"] .fi-kanban-col-header { background: var(--kanban-under-contract-bg); }
+  .fi-kanban-col[data-status="closed"] .fi-kanban-col-header { background: var(--kanban-closed-bg); }
+  .fi-kanban-col-title { font-weight: 600; font-size: var(--text-sm); color: var(--gray-800); flex: 1; }
+  .fi-kanban-col-count { font-size: var(--text-xs); color: var(--gray-600); background: rgba(255,255,255,0.6); padding: 1px 8px; border-radius: 9999px; font-weight: 600; }
+  .fi-kanban-col-body { padding: 0.625rem; display: flex; flex-direction: column; gap: 0.5rem; overflow-y: auto; flex: 1; }
+
+  .fi-kanban-card { background: #fff; border: 1px solid var(--gray-200); border-radius: var(--radius-md); padding: 0.625rem 0.75rem; cursor: grab; transition: box-shadow 120ms ease, transform 120ms ease; }
+  .fi-kanban-card:hover { box-shadow: var(--shadow-md); transform: translateY(-1px); }
+  .fi-kanban-card-title { font-weight: 500; color: var(--gray-900); font-size: var(--text-sm); margin-bottom: 4px; }
+  .fi-kanban-card-meta { font-size: 0.6875rem; color: var(--gray-500); margin-bottom: 0.5rem; }
+  .fi-kanban-card-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 0.5rem; padding-top: 0.5rem; border-top: 1px dashed var(--gray-200); }
+  .fi-kanban-card-tc { display: flex; align-items: center; gap: 4px; font-size: 0.6875rem; color: var(--gray-600); }
+  .fi-kanban-card-meta-row { display: flex; gap: 8px; font-size: 0.6875rem; color: var(--gray-500); }
+  .fi-kanban-card-overdue { color: var(--color-red); font-weight: 600; }
+
+  .fi-drawer-backdrop { position: fixed; inset: 0; background: rgba(17,24,39,0.4); z-index: 60; display: none; opacity: 0; transition: opacity 200ms ease; }
+  .fi-drawer-backdrop.open { display: block; opacity: 1; }
+  .fi-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: 540px; max-width: 92vw; background: #fff; z-index: 70; box-shadow: -8px 0 24px -4px rgb(0 0 0 / 0.15); transform: translateX(100%); transition: transform 240ms cubic-bezier(0.32, 0.72, 0, 1); display: flex; flex-direction: column; }
+  .fi-drawer.open { transform: translateX(0); }
+  .fi-drawer-header { padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--gray-200); display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+  .fi-drawer-title { font-size: var(--text-lg); font-weight: 600; color: var(--gray-900); margin: 0 0 4px; letter-spacing: -0.01em; }
+  .fi-drawer-subtitle { font-size: var(--text-sm); color: var(--gray-500); margin: 0; }
+  .fi-drawer-close { width: 32px; height: 32px; border: none; background: transparent; border-radius: var(--radius-md); color: var(--gray-500); cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .fi-drawer-close:hover { background: var(--gray-100); color: var(--gray-900); }
+  .fi-drawer-tabs { display: flex; padding: 0 1.5rem; border-bottom: 1px solid var(--gray-200); gap: 0; }
+  .fi-drawer-tab { border: none; background: transparent; padding: 0.75rem 1rem; font-family: inherit; font-size: var(--text-sm); font-weight: 500; color: var(--gray-500); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+  .fi-drawer-tab.active { color: var(--gray-900); border-bottom-color: var(--gray-900); }
+  .fi-drawer-body { padding: 1.5rem; overflow-y: auto; flex: 1; }
+  .fi-drawer-block { margin-bottom: 1.75rem; }
+  .fi-drawer-block:last-child { margin-bottom: 0; }
+  .fi-drawer-block-title { font-size: 0.75rem; font-weight: 600; color: var(--gray-500); text-transform: uppercase; letter-spacing: 0.04em; margin: 0 0 0.625rem; }
+  .fi-info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem 1.25rem; }
+  .fi-info-item .label { font-size: 0.6875rem; color: var(--gray-500); margin-bottom: 2px; text-transform: uppercase; letter-spacing: 0.03em; font-weight: 600; }
+  .fi-info-item .value { font-size: var(--text-sm); color: var(--gray-900); font-weight: 500; }
+  .fi-checklist { border: 1px solid var(--gray-200); border-radius: var(--radius-md); overflow: hidden; }
+  .fi-checklist-item { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem; border-bottom: 1px solid var(--gray-100); font-size: var(--text-sm); }
+  .fi-checklist-item:last-child { border-bottom: none; }
+  .fi-check { width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .fi-check.done { background: #dcfce7; color: #166534; }
+  .fi-check.pending { background: #fef3c7; color: #92400e; }
+  .fi-check.missing { background: #fee2e2; color: #991b1b; }
+  .fi-check.locked { background: var(--gray-100); color: var(--gray-400); }
+  .fi-checklist-name { flex: 1; color: var(--gray-900); font-weight: 500; }
+  .fi-checklist-meta { font-size: var(--text-xs); color: var(--gray-500); }
+  .fi-checklist-action { background: transparent; border: 1px solid var(--gray-200); border-radius: 5px; padding: 3px 8px; font-size: 0.6875rem; font-weight: 500; color: var(--gray-700); cursor: pointer; font-family: inherit; }
+  .fi-checklist-action:hover { background: var(--gray-50); border-color: var(--gray-300); }
+
+  .fi-timeline { position: relative; padding-left: 1.25rem; }
+  .fi-timeline::before { content: ''; position: absolute; left: 6px; top: 6px; bottom: 6px; width: 1px; background: var(--gray-200); }
+  .fi-timeline-item { position: relative; padding-bottom: 1rem; }
+  .fi-timeline-item:last-child { padding-bottom: 0; }
+  .fi-timeline-dot { position: absolute; left: -1.25rem; top: 5px; width: 13px; height: 13px; border-radius: 50%; background: #fff; border: 2px solid var(--gray-300); }
+  .fi-timeline-dot.done { background: var(--color-success); border-color: var(--color-success); }
+  .fi-timeline-dot.current { background: #fff; border-color: var(--primary-500); }
+  .fi-timeline-dot.current::after { content: ''; position: absolute; inset: 2px; background: var(--primary-500); border-radius: 50%; }
+  .fi-timeline-title { font-weight: 500; font-size: var(--text-sm); color: var(--gray-900); margin-bottom: 1px; }
+  .fi-timeline-meta { font-size: 0.6875rem; color: var(--gray-500); }
+  .fi-drawer-footer { padding: 1rem 1.5rem; border-top: 1px solid var(--gray-200); display: flex; gap: 0.5rem; background: var(--gray-50); }
+
+  .fi-bulk-bar { position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%); background: var(--gray-900); color: #fff; padding: 0.625rem 0.875rem; border-radius: var(--radius-lg); display: none; align-items: center; gap: 0.75rem; box-shadow: var(--shadow-lg); z-index: 50; font-size: var(--text-sm); }
+  .fi-bulk-bar.show { display: inline-flex; }
+
+  .fi-checkbox { width: 16px; height: 16px; accent-color: var(--gray-900); cursor: pointer; }
+
+  .fi-note { display: flex; align-items: flex-start; gap: 0.625rem; padding: 0.75rem 1rem; background: #fffbeb; border: 1px solid #fde68a; border-radius: var(--radius-md); font-size: var(--text-sm); color: #78350f; margin-bottom: 1.5rem; }
+  .fi-note svg { flex-shrink: 0; margin-top: 1px; }
+
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--gray-300); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--gray-400); }
+</style>
+</head>
+<body>
+
+<div class="fi-page-header">
+  <div>
+    <h1 class="fi-page-title">Transaction Coordinator Workspace</h1>
+    <p class="fi-page-subtitle">23 active concierge listings · auto-assigned at purchase via round-robin</p>
+  </div>
+  <div class="fi-page-actions">
+    <button class="fi-btn fi-btn-secondary">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+      Export
+    </button>
+    <button class="fi-btn fi-btn-secondary">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/></svg>
+      Filters
+    </button>
+    <button class="fi-btn fi-btn-primary">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+      Add listing
+    </button>
+  </div>
+</div>
+
+<div class="fi-kpi-grid">
+  <div class="fi-kpi-card">
+    <div class="fi-kpi-label">
+      <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2a4 4 0 014-4h4M5 7l4-4m0 0l4 4M9 3v18"/></svg>
+      Active Listings
+    </div>
+    <div class="fi-kpi-value">23</div>
+    <div class="fi-kpi-meta"><span class="up">↑ 18%</span> vs last month</div>
+  </div>
+  <div class="fi-kpi-card alert">
+    <div class="fi-kpi-label">
+      <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M5.07 19h13.86a2 2 0 001.74-2.99l-6.93-12a2 2 0 00-3.48 0l-6.93 12A2 2 0 005.07 19z"/></svg>
+      Overdue Tasks
+    </div>
+    <div class="fi-kpi-value">7</div>
+    <div class="fi-kpi-meta">across 4 listings</div>
+  </div>
+  <div class="fi-kpi-card">
+    <div class="fi-kpi-label">
+      <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
+      Closing This Week
+    </div>
+    <div class="fi-kpi-value">4</div>
+    <div class="fi-kpi-meta">$2.1M total volume</div>
+  </div>
+  <div class="fi-kpi-card">
+    <div class="fi-kpi-label">
+      <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+      Title Attach Rate
+    </div>
+    <div class="fi-kpi-value">34%</div>
+    <div class="fi-kpi-meta"><span class="up">↑ 4pts</span> vs Q1</div>
+  </div>
+  <div class="fi-kpi-card">
+    <div class="fi-kpi-label">
+      <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2"/></svg>
+      Avg Days to Live
+    </div>
+    <div class="fi-kpi-value">2.3</div>
+    <div class="fi-kpi-meta"><span class="up">↓ 0.4</span> faster</div>
+  </div>
+</div>
+
+<div class="fi-note">
+  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01"/></svg>
+  <div><strong>3 listings</strong> need MLS questionnaire follow-up — sellers haven't responded in 48+ hrs. Filtered into the "Stalled" view below.</div>
+</div>
+
+<div class="fi-section">
+  <div class="fi-section-header">
+    <div>
+      <h2 class="fi-section-title">All concierge listings</h2>
+      <p class="fi-section-desc">Auto-assigned at purchase · click any row for full transaction detail</p>
+    </div>
+    <div class="fi-view-toggle">
+      <button class="active" data-view="table" onclick="switchView('table')">
+        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18M3 6h18M3 18h18"/></svg>
+        Table
+      </button>
+      <button data-view="kanban" onclick="switchView('kanban')">
+        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h4v14H4zM10 6h4v8h-4zM16 6h4v11h-4z"/></svg>
+        Kanban
+      </button>
+    </div>
+  </div>
+
+  <div class="fi-filter-bar">
+    <button class="fi-filter-pill active">All <span class="count">23</span></button>
+    <button class="fi-filter-pill">My listings <span class="count">11</span></button>
+    <button class="fi-filter-pill">Stalled <span class="count">3</span></button>
+    <button class="fi-filter-pill">Closing this week <span class="count">4</span></button>
+    <button class="fi-filter-pill">Title attached <span class="count">8</span></button>
+    <div class="fi-filter-spacer"></div>
+    <select style="height: 30px; padding: 0 0.625rem; border: 1px solid var(--gray-200); border-radius: 9999px; background: #fff; font-size: var(--text-xs); font-family: inherit; color: var(--gray-700); cursor: pointer;">
+      <option>All TCs</option>
+      <option>Christian G</option>
+      <option>Christian L</option>
+      <option>Unassigned</option>
+    </select>
+    <select style="height: 30px; padding: 0 0.625rem; border: 1px solid var(--gray-200); border-radius: 9999px; background: #fff; font-size: var(--text-xs); font-family: inherit; color: var(--gray-700); cursor: pointer;">
+      <option>All states</option>
+      <option>FL</option>
+      <option>TX</option>
+    </select>
+  </div>
+
+  <div class="fi-ta-wrapper" id="view-table">
+    <table class="fi-ta">
+      <thead>
+        <tr>
+          <th style="width: 32px;"><input type="checkbox" class="fi-checkbox" /></th>
+          <th>Property</th>
+          <th>Seller</th>
+          <th>Status</th>
+          <th>Docs</th>
+          <th>TC</th>
+          <th>Days on market</th>
+          <th>Next action</th>
+          <th style="width: 50px;"></th>
+        </tr>
+      </thead>
+      <tbody id="rows-body"></tbody>
+    </table>
+  </div>
+
+  <div class="fi-kanban" id="view-kanban">
+    <div class="fi-kanban-col" data-status="new">
+      <div class="fi-kanban-col-header"><span class="fi-kanban-col-title">New</span><span class="fi-kanban-col-count">5</span></div>
+      <div class="fi-kanban-col-body" id="kanban-new"></div>
+    </div>
+    <div class="fi-kanban-col" data-status="qualified">
+      <div class="fi-kanban-col-header"><span class="fi-kanban-col-title">MLS Live</span><span class="fi-kanban-col-count">8</span></div>
+      <div class="fi-kanban-col-body" id="kanban-qualified"></div>
+    </div>
+    <div class="fi-kanban-col" data-status="prepaid">
+      <div class="fi-kanban-col-header"><span class="fi-kanban-col-title">Showings</span><span class="fi-kanban-col-count">4</span></div>
+      <div class="fi-kanban-col-body" id="kanban-prepaid"></div>
+    </div>
+    <div class="fi-kanban-col" data-status="under-contract">
+      <div class="fi-kanban-col-header"><span class="fi-kanban-col-title">Under contract</span><span class="fi-kanban-col-count">4</span></div>
+      <div class="fi-kanban-col-body" id="kanban-under-contract"></div>
+    </div>
+    <div class="fi-kanban-col" data-status="closed">
+      <div class="fi-kanban-col-header"><span class="fi-kanban-col-title">Closed (this month)</span><span class="fi-kanban-col-count">2</span></div>
+      <div class="fi-kanban-col-body" id="kanban-closed"></div>
+    </div>
+  </div>
+</div>
+
+<div class="fi-drawer-backdrop" id="backdrop" onclick="closeDrawer()"></div>
+<aside class="fi-drawer" id="drawer">
+  <div class="fi-drawer-header">
+    <div>
+      <h2 class="fi-drawer-title" id="drawer-title">— —</h2>
+      <p class="fi-drawer-subtitle" id="drawer-subtitle">— —</p>
+    </div>
+    <button class="fi-drawer-close" onclick="closeDrawer()">
+      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+  </div>
+
+  <div class="fi-drawer-tabs">
+    <button class="fi-drawer-tab active">Overview</button>
+    <button class="fi-drawer-tab">Documents</button>
+    <button class="fi-drawer-tab">Timeline</button>
+    <button class="fi-drawer-tab">Notes</button>
+  </div>
+
+  <div class="fi-drawer-body">
+    <div class="fi-drawer-block">
+      <h3 class="fi-drawer-block-title">Listing details</h3>
+      <div class="fi-info-grid">
+        <div class="fi-info-item"><div class="label">Package</div><div class="value">Concierge — $999</div></div>
+        <div class="fi-info-item"><div class="label">Title prepaid</div><div class="value">Yes — $499</div></div>
+        <div class="fi-info-item"><div class="label">List price</div><div class="value" id="info-price">$485,000</div></div>
+        <div class="fi-info-item"><div class="label">State</div><div class="value" id="info-state">FL</div></div>
+        <div class="fi-info-item"><div class="label">Purchased</div><div class="value">Apr 28, 2026</div></div>
+        <div class="fi-info-item"><div class="label">Went live</div><div class="value">May 1, 2026</div></div>
+      </div>
+    </div>
+
+    <div class="fi-drawer-block">
+      <h3 class="fi-drawer-block-title">Document checklist</h3>
+      <div class="fi-checklist">
+        <div class="fi-checklist-item">
+          <div class="fi-check done"><svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div>
+          <div class="fi-checklist-name">Listing agreement</div>
+          <div class="fi-checklist-meta">Signed Apr 28</div>
+          <button class="fi-checklist-action">View</button>
+        </div>
+        <div class="fi-checklist-item">
+          <div class="fi-check done"><svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div>
+          <div class="fi-checklist-name">MLS questionnaire</div>
+          <div class="fi-checklist-meta">Submitted Apr 30</div>
+          <button class="fi-checklist-action">View</button>
+        </div>
+        <div class="fi-checklist-item">
+          <div class="fi-check done"><svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div>
+          <div class="fi-checklist-name">Photos uploaded</div>
+          <div class="fi-checklist-meta">28 images</div>
+          <button class="fi-checklist-action">View</button>
+        </div>
+        <div class="fi-checklist-item">
+          <div class="fi-check pending"><svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg></div>
+          <div class="fi-checklist-name">Seller's disclosure</div>
+          <div class="fi-checklist-meta">Sent for signature May 2</div>
+          <button class="fi-checklist-action">Remind</button>
+        </div>
+        <div class="fi-checklist-item">
+          <div class="fi-check missing"><svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01"/></svg></div>
+          <div class="fi-checklist-name">HOA documents</div>
+          <div class="fi-checklist-meta" style="color: var(--color-red); font-weight: 600;">Overdue 2 days</div>
+          <button class="fi-checklist-action">Request</button>
+        </div>
+        <div class="fi-checklist-item">
+          <div class="fi-check locked"><svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path stroke-linecap="round" stroke-linejoin="round" d="M8 11V7a4 4 0 018 0v4"/></svg></div>
+          <div class="fi-checklist-name">Purchase agreement</div>
+          <div class="fi-checklist-meta">Triggered when offer received</div>
+        </div>
+        <div class="fi-checklist-item">
+          <div class="fi-check locked"><svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path stroke-linecap="round" stroke-linejoin="round" d="M8 11V7a4 4 0 018 0v4"/></svg></div>
+          <div class="fi-checklist-name">Closing disclosure</div>
+          <div class="fi-checklist-meta">Triggered at under contract</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fi-drawer-block">
+      <h3 class="fi-drawer-block-title">Recent activity</h3>
+      <div class="fi-timeline">
+        <div class="fi-timeline-item">
+          <span class="fi-timeline-dot done"></span>
+          <div class="fi-timeline-title">Listing went live in MLS</div>
+          <div class="fi-timeline-meta">May 1, 2026 · auto-published by Christian L</div>
+        </div>
+        <div class="fi-timeline-item">
+          <span class="fi-timeline-dot done"></span>
+          <div class="fi-timeline-title">Seller's disclosure sent for e-signature</div>
+          <div class="fi-timeline-meta">May 2, 2026 · via Zoho Sign</div>
+        </div>
+        <div class="fi-timeline-item">
+          <span class="fi-timeline-dot current"></span>
+          <div class="fi-timeline-title">HOA docs requested</div>
+          <div class="fi-timeline-meta">May 3, 2026 · awaiting seller response (2 days)</div>
+        </div>
+        <div class="fi-timeline-item">
+          <span class="fi-timeline-dot"></span>
+          <div class="fi-timeline-title">Showings will open</div>
+          <div class="fi-timeline-meta">After HOA docs received</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fi-drawer-footer">
+    <button class="fi-btn fi-btn-secondary">Reassign TC</button>
+    <button class="fi-btn fi-btn-secondary">Add note</button>
+    <div style="flex: 1;"></div>
+    <button class="fi-btn fi-btn-primary">Send seller update</button>
+  </div>
+</aside>
+
+<div class="fi-bulk-bar" id="bulk-bar">
+  <span><strong id="bulk-count">0</strong> selected</span>
+  <div style="width: 1px; height: 16px; background: rgba(255,255,255,0.2);"></div>
+  <button style="background: transparent; border: none; color: #fff; font-family: inherit; font-size: var(--text-sm); cursor: pointer;">Reassign</button>
+  <button style="background: transparent; border: none; color: #fff; font-family: inherit; font-size: var(--text-sm); cursor: pointer;">Send update</button>
+  <button style="background: transparent; border: none; color: #fff; font-family: inherit; font-size: var(--text-sm); cursor: pointer;">Export</button>
+</div>
+
+<script>
+  const listings = [
+    { id: 1, address: '4521 Coral Way, Miami FL 33145', mlsId: 'A11-2891', listPrice: '$485,000', seller: 'Maria Gonzalez', sellerEmail: 'maria.g@gmail.com', state: 'FL', status: 'qualified', statusLabel: 'MLS Live', docs: { contract: 'done', mls: 'done', photos: 'done', disclosure: 'pending', hoa: 'missing' }, tc: 'cl', tcName: 'Christian L', dom: 4, domTotal: 30, domClass: '', nextAction: 'Follow up: HOA docs', nextDue: 'overdue', nextNote: '2 days overdue' },
+    { id: 2, address: '12 Oak Ridge Dr, Austin TX 78704', mlsId: 'TX-44102', listPrice: '$725,000', seller: 'James Whitaker', sellerEmail: 'jwhitaker@outlook.com', state: 'TX', status: 'under-contract', statusLabel: 'Under contract', docs: { contract: 'done', mls: 'done', photos: 'done', disclosure: 'done', hoa: 'done' }, tc: 'cg', tcName: 'Christian G', dom: 18, domTotal: 30, domClass: '', nextAction: 'Schedule closing call', nextDue: 'today', nextNote: 'Today at 3pm' },
+    { id: 3, address: '78 Sunset Blvd, Tampa FL 33606', mlsId: 'A11-2873', listPrice: '$359,000', seller: 'Linda & Robert Chen', sellerEmail: 'linda.chen@yahoo.com', state: 'FL', status: 'new', statusLabel: 'New', docs: { contract: 'done', mls: 'pending', photos: 'missing', disclosure: 'missing', hoa: 'missing' }, tc: 'unassigned', tcName: 'Unassigned', dom: 0, domTotal: 30, domClass: '', nextAction: 'Send onboarding email', nextDue: 'today', nextNote: 'Auto-queued' },
+    { id: 4, address: '901 Lakeside Ct, Orlando FL 32801', mlsId: 'A11-2885', listPrice: '$612,000', seller: 'David Patel', sellerEmail: 'd.patel@protonmail.com', state: 'FL', status: 'qualified', statusLabel: 'MLS Live', docs: { contract: 'done', mls: 'done', photos: 'done', disclosure: 'done', hoa: 'pending' }, tc: 'cg', tcName: 'Christian G', dom: 7, domTotal: 30, domClass: '', nextAction: 'Schedule open house', nextDue: '', nextNote: 'This Saturday' },
+    { id: 5, address: '300 Beach Walk, Naples FL 34102', mlsId: 'A11-2868', listPrice: '$1,250,000', seller: 'Sandra Olson', sellerEmail: 'sandra.olson@icloud.com', state: 'FL', status: 'under-contract', statusLabel: 'Under contract', docs: { contract: 'done', mls: 'done', photos: 'done', disclosure: 'done', hoa: 'done' }, tc: 'cl', tcName: 'Christian L', dom: 22, domTotal: 30, domClass: 'warn', nextAction: 'Wire instructions to title', nextDue: 'today', nextNote: 'EOD today' },
+    { id: 6, address: '55 Pine Hill Rd, Houston TX 77019', mlsId: 'TX-44087', listPrice: '$895,000', seller: 'Anand Krishnan', sellerEmail: 'anand@gmail.com', state: 'TX', status: 'qualified', statusLabel: 'MLS Live', docs: { contract: 'done', mls: 'done', photos: 'done', disclosure: 'pending', hoa: 'missing' }, tc: 'cg', tcName: 'Christian G', dom: 11, domTotal: 30, domClass: '', nextAction: 'Follow up: disclosure', nextDue: 'today', nextNote: 'Sent 3 days ago' },
+    { id: 7, address: '8800 NW 7th Ave, Miami FL 33150', mlsId: 'A11-2899', listPrice: '$298,000', seller: 'Carmen Rivera', sellerEmail: 'crivera@hotmail.com', state: 'FL', status: 'new', statusLabel: 'New', docs: { contract: 'done', mls: 'missing', photos: 'missing', disclosure: 'missing', hoa: 'missing' }, tc: 'cl', tcName: 'Christian L', dom: 1, domTotal: 30, domClass: '', nextAction: 'Send MLS questionnaire', nextDue: '', nextNote: 'Tomorrow' },
+    { id: 8, address: '227 Magnolia Lane, Jacksonville FL 32202', mlsId: 'A11-2876', listPrice: '$439,000', seller: 'Tom Reilly', sellerEmail: 'treilly@gmail.com', state: 'FL', status: 'closed', statusLabel: 'Closed', docs: { contract: 'done', mls: 'done', photos: 'done', disclosure: 'done', hoa: 'done' }, tc: 'cg', tcName: 'Christian G', dom: 28, domTotal: 30, domClass: 'warn', nextAction: 'Post-close review request', nextDue: '', nextNote: 'Auto-sent' },
+    { id: 9, address: '1450 Grandview Dr, Dallas TX 75204', mlsId: 'TX-44115', listPrice: '$675,000', seller: 'Priya Mehta', sellerEmail: 'pmehta@outlook.com', state: 'TX', status: 'qualified', statusLabel: 'MLS Live', docs: { contract: 'done', mls: 'done', photos: 'pending', disclosure: 'pending', hoa: 'missing' }, tc: 'cl', tcName: 'Christian L', dom: 3, domTotal: 30, domClass: '', nextAction: 'Photographer scheduled', nextDue: '', nextNote: 'Thursday 10am' },
+    { id: 10, address: '67 Bayshore Dr, St. Petersburg FL 33701', mlsId: 'A11-2902', listPrice: '$549,000', seller: 'Marcus Webb', sellerEmail: 'm.webb@gmail.com', state: 'FL', status: 'prepaid', statusLabel: 'Showings', docs: { contract: 'done', mls: 'done', photos: 'done', disclosure: 'done', hoa: 'done' }, tc: 'cg', tcName: 'Christian G', dom: 9, domTotal: 30, domClass: '', nextAction: 'Review showing feedback', nextDue: '', nextNote: '4 showings this week' },
+  ];
+
+  function tcAv(tc, name) {
+    if (tc === 'unassigned') return `<span class="fi-tc-avatar"><span class="av unassigned">?</span><span class="fi-tc-name" style="color: var(--gray-500);">Unassigned</span></span>`;
+    const initials = name.split(' ').map(n => n[0]).join('');
+    return `<span class="fi-tc-avatar"><span class="av ${tc}">${initials}</span><span class="fi-tc-name">${name}</span></span>`;
+  }
+  function docChips(docs) {
+    const order = [{key:'contract',label:'C'},{key:'mls',label:'M'},{key:'photos',label:'P'},{key:'disclosure',label:'D'},{key:'hoa',label:'H'}];
+    return `<div class="fi-doc-row">${order.map(d => `<span class="fi-doc-chip ${docs[d.key]||''}" title="${d.key}: ${docs[d.key]||'pending'}">${d.label}</span>`).join('')}</div>`;
+  }
+  function domBar(dom, total, klass) {
+    const pct = Math.min(100, Math.round((dom/total)*100));
+    return `<div class="fi-dom"><div class="fi-dom-bar"><div class="fi-dom-bar-fill ${klass}" style="width:${pct}%"></div></div><span class="fi-dom-text">${dom}d</span></div>`;
+  }
+  function nextActionCell(action, due, note) {
+    let extra = '';
+    if (due === 'overdue') extra = `<span class="overdue">${note}</span>`;
+    else if (due === 'today') extra = `<span class="due-today">${note}</span>`;
+    else if (note) extra = `<div style="color:var(--gray-500);font-size:0.6875rem;margin-top:1px;">${note}</div>`;
+    return `<div class="fi-next-action">${action}${extra}</div>`;
+  }
+  function thumb() {
+    return `<div class="fi-ta-thumb"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10l9-7 9 7v10a2 2 0 01-2 2H5a2 2 0 01-2-2V10z"/></svg></div>`;
+  }
+
+  function renderRows() {
+    document.getElementById('rows-body').innerHTML = listings.map(l => `
+      <tr onclick="openDrawer(${l.id})">
+        <td onclick="event.stopPropagation()"><input type="checkbox" class="fi-checkbox row-cb" /></td>
+        <td><div class="fi-ta-property">${thumb()}<div class="fi-ta-property-text"><strong>${l.address}</strong><span>${l.mlsId} · ${l.listPrice}</span></div></div></td>
+        <td><span class="fi-ta-seller">${l.seller}</span><span class="fi-ta-seller-meta">${l.sellerEmail}</span></td>
+        <td><span class="fi-badge ${l.status}">${l.statusLabel}</span></td>
+        <td>${docChips(l.docs)}</td>
+        <td>${tcAv(l.tc, l.tcName)}</td>
+        <td>${domBar(l.dom, l.domTotal, l.domClass)}</td>
+        <td>${nextActionCell(l.nextAction, l.nextDue, l.nextNote)}</td>
+        <td onclick="event.stopPropagation()"><button class="fi-row-action"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="6" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="18" r="1"/></svg></button></td>
+      </tr>
+    `).join('');
+  }
+
+  function renderKanban() {
+    const cols = { 'new':[], 'qualified':[], 'prepaid':[], 'under-contract':[], 'closed':[] };
+    listings.forEach(l => { if (cols[l.status]) cols[l.status].push(l); });
+    Object.keys(cols).forEach(status => {
+      const el = document.getElementById('kanban-' + status);
+      if (!el) return;
+      el.innerHTML = cols[status].map(l => `
+        <div class="fi-kanban-card" onclick="openDrawer(${l.id})">
+          <div class="fi-kanban-card-title">${l.address.split(',')[0]}</div>
+          <div class="fi-kanban-card-meta">${l.mlsId} · ${l.listPrice}</div>
+          ${docChips(l.docs)}
+          <div class="fi-kanban-card-footer">
+            <div class="fi-kanban-card-tc">
+              ${l.tc === 'unassigned'
+                ? `<span class="av unassigned" style="width:18px;height:18px;font-size:0.5625rem;">?</span> Unassigned`
+                : `<span class="av ${l.tc}" style="width:18px;height:18px;font-size:0.5625rem;">${l.tcName.split(' ').map(n=>n[0]).join('')}</span> ${l.tcName.split(' ')[0]} ${l.tcName.split(' ')[1][0]}.`
+              }
+            </div>
+            <div class="fi-kanban-card-meta-row"><span class="${l.nextDue==='overdue'?'fi-kanban-card-overdue':''}">${l.dom}d</span></div>
+          </div>
+        </div>
+      `).join('');
+    });
+  }
+
+  function switchView(view) {
+    document.querySelectorAll('.fi-view-toggle button').forEach(b => b.classList.toggle('active', b.dataset.view === view));
+    document.getElementById('view-table').style.display = view === 'table' ? 'block' : 'none';
+    document.getElementById('view-kanban').classList.toggle('active', view === 'kanban');
+  }
+
+  function openDrawer(id) {
+    const l = listings.find(x => x.id === id);
+    if (!l) return;
+    document.getElementById('drawer-title').textContent = l.address;
+    document.getElementById('drawer-subtitle').textContent = `${l.mlsId} · ${l.seller} · ${l.statusLabel}`;
+    document.getElementById('info-price').textContent = l.listPrice;
+    document.getElementById('info-state').textContent = l.state;
+    document.getElementById('drawer').classList.add('open');
+    document.getElementById('backdrop').classList.add('open');
+  }
+  function closeDrawer() {
+    document.getElementById('drawer').classList.remove('open');
+    document.getElementById('backdrop').classList.remove('open');
+  }
+  function updateBulk() {
+    const checked = document.querySelectorAll('.row-cb:checked').length;
+    document.getElementById('bulk-count').textContent = checked;
+    document.getElementById('bulk-bar').classList.toggle('show', checked > 0);
+  }
+
+  renderRows();
+  renderKanban();
+  document.addEventListener('change', e => { if (e.target.classList.contains('row-cb')) updateBulk(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
+  document.querySelectorAll('.fi-drawer-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.fi-drawer-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>
