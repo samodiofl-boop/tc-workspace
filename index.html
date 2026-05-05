@@ -19,9 +19,9 @@
     --gray-50: #f9fafb; --gray-100: #f3f4f6; --gray-200: #e5e7eb; --gray-300: #d1d5db;
     --gray-400: #9ca3af; --gray-500: #6b7280; --gray-600: #4b5563; --gray-700: #374151;
     --gray-800: #1f2937; --gray-900: #111827;
-    --kanban-new-bg: #3366cc1a; --kanban-qualified-bg: #3fa66a1a;
-    --kanban-prepaid-bg: #7259c01a; --kanban-under-contract-bg: #e69b1a1a;
-    --kanban-closed-bg: #367d591a;
+    --kanban-pending-bg: #3366cc1a; --kanban-publish-bg: #3fa66a1a;
+    --kanban-under-contract-bg: #e69b1a1a; --kanban-closed-bg: #367d591a;
+    --kanban-cancelled-bg: #d147471a;
     --color-blue: #3366cc; --color-green: #3fa66a; --color-purple: #7259c0;
     --color-amber: #e69b1a; --color-success: #367d59; --color-red: #d14747;
     --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.04);
@@ -35,6 +35,7 @@
     font-size: var(--text-sm); line-height: 1.5;
     color: var(--gray-900); background: var(--gray-50);
     -webkit-font-smoothing: antialiased;
+    padding: 1.75rem 2rem;
   }
 
   .fi-page-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1.5rem; margin-bottom: 1.5rem; }
@@ -42,12 +43,12 @@
   .fi-page-subtitle { font-size: var(--text-sm); color: var(--gray-500); margin: 0; }
   .fi-page-actions { display: flex; gap: 0.5rem; }
 
-  .fi-btn { height: 36px; padding: 0 0.875rem; border-radius: var(--radius-md); font-size: var(--text-sm); font-weight: 500; font-family: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 0.5rem; transition: background 120ms ease, border-color 120ms ease, transform 80ms ease; border: 1px solid transparent; }
+  .fi-btn { height: 38px; padding: 0 14px; border-radius: 10px; font-size: 13px; font-weight: 500; font-family: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: background 120ms ease, border-color 120ms ease, transform 80ms ease; border: 1px solid transparent; }
   .fi-btn:active { transform: scale(0.985); }
-  .fi-btn-primary { background: var(--gray-900); color: #fff; }
-  .fi-btn-primary:hover { background: var(--gray-700); }
-  .fi-btn-secondary { background: #fff; border-color: var(--gray-200); color: var(--gray-700); }
-  .fi-btn-secondary:hover { background: var(--gray-50); border-color: var(--gray-300); }
+  .fi-btn-primary { background: #7D8FF7; border-color: #7D8FF7; color: #fff; }
+  .fi-btn-primary:hover { background: #5E74F2; border-color: #5E74F2; }
+  .fi-btn-secondary { background: #fff; border-color: #ECEEF2; color: #0F1115; }
+  .fi-btn-secondary:hover { background: #F5F6F8; border-color: #E1E4EA; }
 
   .fi-kpi-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
   .fi-kpi-card { background: #fff; border: 1px solid var(--gray-200); border-radius: var(--radius-lg); padding: 1rem 1.125rem; }
@@ -64,16 +65,16 @@
   .fi-section-title { font-size: var(--text-base); font-weight: 600; color: var(--gray-900); margin: 0; }
   .fi-section-desc { font-size: var(--text-xs); color: var(--gray-500); margin: 2px 0 0; }
 
-  .fi-view-toggle { display: inline-flex; background: var(--gray-100); border-radius: var(--radius-md); padding: 3px; }
-  .fi-view-toggle button { border: none; background: transparent; font-family: inherit; font-size: var(--text-xs); font-weight: 500; color: var(--gray-600); padding: 5px 10px; border-radius: 5px; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
-  .fi-view-toggle button.active { background: #fff; color: var(--gray-900); box-shadow: var(--shadow-sm); }
+  .fi-view-toggle { display: inline-flex; background: #F5F6F8; border-radius: 10px; padding: 3px; }
+  .fi-view-toggle button { border: none; background: transparent; font-family: inherit; font-size: var(--text-xs); font-weight: 500; color: #6B7180; padding: 5px 10px; border-radius: 7px; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+  .fi-view-toggle button.active { background: #fff; color: #0F1115; box-shadow: var(--shadow-sm); }
 
   .fi-filter-bar { display: flex; gap: 0.5rem; padding: 0.75rem 1.25rem; border-bottom: 1px solid var(--gray-200); background: var(--gray-50); flex-wrap: wrap; align-items: center; }
-  .fi-filter-pill { height: 30px; padding: 0 0.625rem; border: 1px solid var(--gray-200); background: #fff; border-radius: 9999px; font-size: var(--text-xs); font-weight: 500; color: var(--gray-700); cursor: pointer; display: inline-flex; align-items: center; gap: 5px; font-family: inherit; }
-  .fi-filter-pill:hover { border-color: var(--gray-300); }
-  .fi-filter-pill.active { background: var(--gray-900); color: #fff; border-color: var(--gray-900); }
-  .fi-filter-pill .count { background: var(--gray-100); color: var(--gray-700); border-radius: 9999px; padding: 0 6px; font-size: 0.6875rem; margin-left: 2px; }
-  .fi-filter-pill.active .count { background: rgba(255,255,255,0.2); color: #fff; }
+  .fi-filter-pill { height: 30px; padding: 0 0.625rem; border: 1px solid #ECEEF2; background: #fff; border-radius: 9999px; font-size: var(--text-xs); font-weight: 500; color: #0F1115; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; font-family: inherit; }
+  .fi-filter-pill:hover { border-color: #E1E4EA; background: #F5F6F8; }
+  .fi-filter-pill.active { background: #7D8FF7; color: #fff; border-color: #7D8FF7; }
+  .fi-filter-pill .count { background: rgba(0,0,0,0.08); color: #0F1115; border-radius: 9999px; padding: 0 6px; font-size: 0.6875rem; margin-left: 2px; }
+  .fi-filter-pill.active .count { background: rgba(255,255,255,0.25); color: #fff; }
   .fi-filter-spacer { flex: 1; }
 
   .fi-ta-wrapper { overflow-x: auto; }
@@ -88,8 +89,6 @@
   .fi-ta tbody td:first-child { padding-left: 1.25rem; }
   .fi-ta tbody td:last-child { padding-right: 1.25rem; }
 
-  .fi-ta-property { display: flex; align-items: center; gap: 0.625rem; }
-  .fi-ta-thumb { width: 36px; height: 36px; border-radius: var(--radius-md); background: linear-gradient(135deg, var(--gray-200), var(--gray-300)); flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: var(--gray-500); }
   .fi-ta-property-text strong { color: var(--gray-900); font-weight: 500; font-size: var(--text-sm); display: block; }
   .fi-ta-property-text span { color: var(--gray-500); font-size: var(--text-xs); }
   .fi-ta-seller { color: var(--gray-900); font-weight: 500; }
@@ -97,17 +96,20 @@
 
   .fi-badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; font-size: 0.6875rem; font-weight: 600; border-radius: 9999px; white-space: nowrap; }
   .fi-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-  .fi-badge.new { background: var(--kanban-new-bg); color: var(--color-blue); }
-  .fi-badge.qualified { background: var(--kanban-qualified-bg); color: var(--color-green); }
-  .fi-badge.prepaid { background: var(--kanban-prepaid-bg); color: var(--color-purple); }
+  .fi-badge.pending { background: var(--kanban-pending-bg); color: var(--color-blue); }
+  .fi-badge.publish { background: var(--kanban-publish-bg); color: var(--color-green); }
   .fi-badge.under-contract { background: var(--kanban-under-contract-bg); color: var(--color-amber); }
   .fi-badge.closed { background: var(--kanban-closed-bg); color: var(--color-success); }
+  .fi-badge.cancelled { background: var(--kanban-cancelled-bg); color: var(--color-red); }
 
   .fi-doc-row { display: flex; align-items: center; gap: 4px; }
-  .fi-doc-chip { width: 22px; height: 22px; border-radius: 5px; display: flex; align-items: center; justify-content: center; font-size: 0.625rem; font-weight: 700; background: var(--gray-100); color: var(--gray-400); border: 1px solid transparent; }
+  .fi-doc-chip { width: 22px; height: 22px; border-radius: 5px; display: flex; align-items: center; justify-content: center; font-size: 0.625rem; font-weight: 700; background: var(--gray-100); color: var(--gray-400); border: 1px solid transparent; position: relative; cursor: default; }
+  .fi-doc-chip[data-tooltip]::after { content: attr(data-tooltip); position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); background: #0F1115; color: #fff; font-size: 0.625rem; font-weight: 500; padding: 4px 8px; border-radius: 6px; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity 120ms; z-index: 100; }
+  .fi-doc-chip[data-tooltip]:hover::after { opacity: 1; }
   .fi-doc-chip.done { background: #dcfce7; color: #166534; }
   .fi-doc-chip.pending { background: #fef3c7; color: #92400e; }
   .fi-doc-chip.missing { background: #fee2e2; color: #991b1b; }
+  .fi-doc-chip.na { background: #F5F6F8; color: #9AA0AC; }
 
   .fi-dom { display: flex; align-items: center; gap: 0.5rem; }
   .fi-dom-bar { width: 60px; height: 4px; background: var(--gray-200); border-radius: 9999px; overflow: hidden; }
@@ -127,18 +129,32 @@
   .fi-next-action .due-today { color: var(--color-amber); font-weight: 600; display: block; margin-top: 1px; font-size: 0.6875rem; }
   .fi-next-action .overdue { color: var(--color-red); font-weight: 700; display: block; margin-top: 1px; font-size: 0.6875rem; }
 
-  .fi-row-action { background: transparent; border: 1px solid var(--gray-200); border-radius: var(--radius-md); width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; color: var(--gray-600); cursor: pointer; }
-  .fi-row-action:hover { background: var(--gray-50); border-color: var(--gray-300); }
+  .fi-row-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; position: relative; }
+  .fi-row-action-icons { display: inline-flex; align-items: center; gap: 2px; }
+  .fi-row-action { background: transparent; border: none; border-radius: 7px; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; color: #9AA0AC; cursor: pointer; }
+  .fi-row-action:hover { background: #F5F6F8; color: #0F1115; }
+  .fi-actions-btn { display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 10px; border: 1px solid #ECEEF2; border-radius: 8px; background: #fff; font-size: 0.6875rem; font-weight: 600; color: #0F1115; cursor: pointer; font-family: inherit; white-space: nowrap; }
+  .fi-actions-btn:hover { background: #F5F6F8; border-color: #E1E4EA; }
+  .fi-actions-dropdown { position: fixed; z-index: 200; background: #fff; border: 1px solid #ECEEF2; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.12), 0 2px 6px rgba(0,0,0,0.06); min-width: 200px; padding: 6px; display: none; }
+  .fi-actions-dropdown.open { display: block; }
+  .fi-actions-item { display: flex; align-items: center; gap: 9px; width: 100%; padding: 7px 10px; border: none; background: transparent; font-family: inherit; font-size: var(--text-sm); color: #0F1115; cursor: pointer; border-radius: 8px; text-align: left; }
+  .fi-actions-item:hover { background: #F5F6F8; }
+  .fi-actions-item.danger { color: var(--color-red); }
+  .fi-actions-item.danger:hover { background: #fff0f0; }
+  .fi-actions-item.warning { color: var(--color-amber); }
+  .fi-actions-item.warning:hover { background: #fff8ee; }
+  .fi-actions-sep { height: 1px; background: #ECEEF2; margin: 4px 0; }
+  .fi-actions-group-label { padding: 6px 10px 3px; font-size: 0.625rem; font-weight: 700; color: #9AA0AC; text-transform: uppercase; letter-spacing: 0.06em; }
 
   .fi-kanban { display: none; padding: 1.25rem; gap: 1rem; overflow-x: auto; }
   .fi-kanban.active { display: flex; }
   .fi-kanban-col { flex: 0 0 280px; background: var(--gray-50); border-radius: var(--radius-lg); border: 1px solid var(--gray-200); display: flex; flex-direction: column; max-height: 70vh; }
   .fi-kanban-col-header { padding: 0.75rem 0.875rem; border-bottom: 1px solid var(--gray-200); display: flex; align-items: center; gap: 0.5rem; border-top-left-radius: var(--radius-lg); border-top-right-radius: var(--radius-lg); }
-  .fi-kanban-col[data-status="new"] .fi-kanban-col-header { background: var(--kanban-new-bg); }
-  .fi-kanban-col[data-status="qualified"] .fi-kanban-col-header { background: var(--kanban-qualified-bg); }
-  .fi-kanban-col[data-status="prepaid"] .fi-kanban-col-header { background: var(--kanban-prepaid-bg); }
+  .fi-kanban-col[data-status="pending"] .fi-kanban-col-header { background: var(--kanban-pending-bg); }
+  .fi-kanban-col[data-status="publish"] .fi-kanban-col-header { background: var(--kanban-publish-bg); }
   .fi-kanban-col[data-status="under-contract"] .fi-kanban-col-header { background: var(--kanban-under-contract-bg); }
   .fi-kanban-col[data-status="closed"] .fi-kanban-col-header { background: var(--kanban-closed-bg); }
+  .fi-kanban-col[data-status="cancelled"] .fi-kanban-col-header { background: var(--kanban-cancelled-bg); }
   .fi-kanban-col-title { font-weight: 600; font-size: var(--text-sm); color: var(--gray-800); flex: 1; }
   .fi-kanban-col-count { font-size: var(--text-xs); color: var(--gray-600); background: rgba(255,255,255,0.6); padding: 1px 8px; border-radius: 9999px; font-weight: 600; }
   .fi-kanban-col-body { padding: 0.625rem; display: flex; flex-direction: column; gap: 0.5rem; overflow-y: auto; flex: 1; }
@@ -162,8 +178,8 @@
   .fi-drawer-close { width: 32px; height: 32px; border: none; background: transparent; border-radius: var(--radius-md); color: var(--gray-500); cursor: pointer; display: flex; align-items: center; justify-content: center; }
   .fi-drawer-close:hover { background: var(--gray-100); color: var(--gray-900); }
   .fi-drawer-tabs { display: flex; padding: 0 1.5rem; border-bottom: 1px solid var(--gray-200); gap: 0; }
-  .fi-drawer-tab { border: none; background: transparent; padding: 0.75rem 1rem; font-family: inherit; font-size: var(--text-sm); font-weight: 500; color: var(--gray-500); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; }
-  .fi-drawer-tab.active { color: var(--gray-900); border-bottom-color: var(--gray-900); }
+  .fi-drawer-tab { border: none; background: transparent; padding: 0.75rem 1rem; font-family: inherit; font-size: var(--text-sm); font-weight: 500; color: #6B7180; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+  .fi-drawer-tab.active { color: #0F1115; border-bottom-color: #7D8FF7; }
   .fi-drawer-body { padding: 1.5rem; overflow-y: auto; flex: 1; }
   .fi-drawer-block { margin-bottom: 1.75rem; }
   .fi-drawer-block:last-child { margin-bottom: 0; }
@@ -181,8 +197,8 @@
   .fi-check.locked { background: var(--gray-100); color: var(--gray-400); }
   .fi-checklist-name { flex: 1; color: var(--gray-900); font-weight: 500; }
   .fi-checklist-meta { font-size: var(--text-xs); color: var(--gray-500); }
-  .fi-checklist-action { background: transparent; border: 1px solid var(--gray-200); border-radius: 5px; padding: 3px 8px; font-size: 0.6875rem; font-weight: 500; color: var(--gray-700); cursor: pointer; font-family: inherit; }
-  .fi-checklist-action:hover { background: var(--gray-50); border-color: var(--gray-300); }
+  .fi-checklist-action { background: transparent; border: 1px solid #ECEEF2; border-radius: 7px; padding: 3px 8px; font-size: 0.6875rem; font-weight: 500; color: #0F1115; cursor: pointer; font-family: inherit; }
+  .fi-checklist-action:hover { background: #F5F6F8; border-color: #E1E4EA; }
 
   .fi-timeline { position: relative; padding-left: 1.25rem; }
   .fi-timeline::before { content: ''; position: absolute; left: 6px; top: 6px; bottom: 6px; width: 1px; background: var(--gray-200); }
@@ -196,13 +212,146 @@
   .fi-timeline-meta { font-size: 0.6875rem; color: var(--gray-500); }
   .fi-drawer-footer { padding: 1rem 1.5rem; border-top: 1px solid var(--gray-200); display: flex; gap: 0.5rem; background: var(--gray-50); }
 
-  .fi-bulk-bar { position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%); background: var(--gray-900); color: #fff; padding: 0.625rem 0.875rem; border-radius: var(--radius-lg); display: none; align-items: center; gap: 0.75rem; box-shadow: var(--shadow-lg); z-index: 50; font-size: var(--text-sm); }
-  .fi-bulk-bar.show { display: inline-flex; }
 
-  .fi-checkbox { width: 16px; height: 16px; accent-color: var(--gray-900); cursor: pointer; }
 
   .fi-note { display: flex; align-items: flex-start; gap: 0.625rem; padding: 0.75rem 1rem; background: #fffbeb; border: 1px solid #fde68a; border-radius: var(--radius-md); font-size: var(--text-sm); color: #78350f; margin-bottom: 1.5rem; }
   .fi-note svg { flex-shrink: 0; margin-top: 1px; }
+
+  .fi-tab-panel { display: none; }
+  .fi-tab-panel.active { display: block; }
+
+  .fi-pdf-list { border: 1px solid #ECEEF2; border-radius: 10px; overflow: hidden; }
+  .fi-pdf-item { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem; border-bottom: 1px solid #F3F4F6; }
+  .fi-pdf-item:last-child { border-bottom: none; }
+  .fi-pdf-icon { width: 36px; height: 36px; background: #FEF2F2; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #DC2626; flex-shrink: 0; font-size: 0.5625rem; font-weight: 800; letter-spacing: 0.03em; }
+  .fi-pdf-info { flex: 1; min-width: 0; }
+  .fi-pdf-name { font-weight: 500; color: #0F1115; font-size: var(--text-sm); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fi-pdf-meta { font-size: 0.6875rem; color: #9AA0AC; margin-top: 1px; }
+  .fi-pdf-status { font-size: 0.6875rem; font-weight: 600; padding: 3px 8px; border-radius: 9999px; white-space: nowrap; margin-right: 0.375rem; }
+
+  .fi-notes-list { border: 1px solid #ECEEF2; border-radius: 10px; overflow: hidden; margin-bottom: 1rem; }
+  .fi-note-item { padding: 0.875rem 1rem; border-bottom: 1px solid #F3F4F6; }
+  .fi-note-item:last-child { border-bottom: none; }
+  .fi-note-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.375rem; }
+  .fi-note-author { font-size: 0.6875rem; font-weight: 600; color: #0F1115; }
+  .fi-note-date { font-size: 0.6875rem; color: #9AA0AC; }
+  .fi-note-body { font-size: var(--text-sm); color: #374151; line-height: 1.5; }
+  .fi-note-form { background: #F5F6F8; border: 1px solid #ECEEF2; border-radius: 10px; padding: 0.75rem; }
+  .fi-note-textarea { width: 100%; border: none; background: transparent; font-family: inherit; font-size: var(--text-sm); color: #0F1115; resize: none; outline: none; line-height: 1.5; }
+  .fi-note-form-footer { display: flex; justify-content: flex-end; margin-top: 0.5rem; padding-top: 0.5rem; border-top: 1px solid #ECEEF2; }
+
+  .fi-upload-modal { position: fixed; inset: 0; z-index: 90; display: none; align-items: center; justify-content: center; background: rgba(17,24,39,0.5); }
+  .fi-upload-modal.open { display: flex; }
+  .fi-upload-box { background: #fff; border-radius: 16px; width: 440px; max-width: 92vw; box-shadow: 0 20px 60px rgba(0,0,0,0.2); display: flex; flex-direction: column; }
+  .fi-upload-box-header { padding: 1.25rem 1.5rem; border-bottom: 1px solid #ECEEF2; display: flex; align-items: center; justify-content: space-between; }
+  .fi-upload-box-title { font-size: var(--text-base); font-weight: 600; color: #0F1115; margin: 0; }
+  .fi-upload-box-body { padding: 1.5rem; display: flex; flex-direction: column; gap: 1.25rem; }
+  .fi-dropzone { border: 2px dashed #ECEEF2; border-radius: 12px; padding: 2rem 1rem; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; cursor: pointer; transition: border-color 150ms, background 150ms; text-align: center; }
+  .fi-dropzone:hover, .fi-dropzone.has-file { border-color: #7D8FF7; background: #F5F7FF; }
+  .fi-dropzone-icon { color: #9AA0AC; margin-bottom: 0.25rem; }
+  .fi-dropzone-label { font-size: var(--text-sm); font-weight: 500; color: #0F1115; }
+  .fi-dropzone-hint { font-size: 0.6875rem; color: #9AA0AC; }
+  .fi-dropzone-filename { font-size: 0.6875rem; font-weight: 600; color: #5E74F2; margin-top: 0.25rem; }
+  .fi-field-label { font-size: 0.6875rem; font-weight: 600; color: #6B7180; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.375rem; display: block; }
+  .fi-field-input { width: 100%; height: 38px; border: 1px solid #ECEEF2; border-radius: 10px; padding: 0 0.875rem; font-family: inherit; font-size: var(--text-sm); color: #0F1115; outline: none; box-sizing: border-box; }
+  .fi-field-input:focus { border-color: #7D8FF7; }
+  .fi-upload-box-footer { padding: 1rem 1.5rem; border-top: 1px solid #ECEEF2; display: flex; gap: 0.5rem; justify-content: flex-end; }
+  .fi-docs-upload-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem; }
+
+  .fi-timeline-item { position: relative; padding-bottom: 1rem; }
+  .fi-timeline-content { display: flex; flex-direction: column; }
+  .fi-timeline-title-row { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+  .fi-tl-attach-btn { background: transparent; border: none; cursor: pointer; color: #9AA0AC; padding: 3px; border-radius: 5px; display: inline-flex; align-items: center; flex-shrink: 0; opacity: 0; transition: opacity 120ms, color 120ms, background 120ms; }
+  .fi-timeline-item:hover .fi-tl-attach-btn { opacity: 1; }
+  .fi-tl-attach-btn:hover { background: #EEF1FE; color: #5E74F2; }
+  .fi-tl-docs { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+  .fi-tl-doc-chip { display: inline-flex; align-items: center; gap: 4px; background: #EEF1FE; color: #5E74F2; border-radius: 6px; padding: 3px 8px 3px 6px; font-size: 0.625rem; font-weight: 600; cursor: pointer; border: none; font-family: inherit; }
+  .fi-tl-doc-chip:hover { background: #dde5fd; }
+
+  .fi-update-modal { position: fixed; inset: 0; z-index: 90; display: none; align-items: center; justify-content: center; background: rgba(17,24,39,0.5); }
+  .fi-update-modal.open { display: flex; }
+  .fi-update-box { background: #fff; border-radius: 16px; width: 480px; max-width: 92vw; box-shadow: 0 20px 60px rgba(0,0,0,0.2); display: flex; flex-direction: column; max-height: 92vh; }
+  .fi-update-box-header { padding: 1.25rem 1.5rem; border-bottom: 1px solid #ECEEF2; display: flex; align-items: center; justify-content: space-between; }
+  .fi-update-box-title { font-size: var(--text-base); font-weight: 600; color: #0F1115; margin: 0; }
+  .fi-update-box-body { padding: 1.5rem; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 1.25rem; }
+  .fi-update-label { font-size: 0.6875rem; font-weight: 600; color: #6B7180; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.5rem; display: block; }
+  .fi-update-select { width: 100%; height: 38px; border: 1px solid #ECEEF2; border-radius: 10px; padding: 0 0.875rem; font-family: inherit; font-size: var(--text-sm); color: #0F1115; background: #fff; outline: none; cursor: pointer; }
+  .fi-update-select:focus { border-color: #7D8FF7; }
+  .fi-update-textarea { width: 100%; border: 1px solid #ECEEF2; border-radius: 10px; padding: 0.75rem; font-family: inherit; font-size: var(--text-sm); color: #0F1115; resize: none; outline: none; line-height: 1.5; box-sizing: border-box; }
+  .fi-update-textarea:focus { border-color: #7D8FF7; }
+  .fi-send-chips { display: flex; gap: 0.5rem; }
+  .fi-send-chip { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border: 1px solid #ECEEF2; border-radius: 8px; font-size: var(--text-xs); font-weight: 500; color: #6B7180; cursor: pointer; background: #fff; font-family: inherit; transition: all 120ms ease; }
+  .fi-send-chip.on { border-color: #7D8FF7; background: #EEF1FE; color: #5E74F2; font-weight: 600; }
+  .fi-update-box-footer { padding: 1rem 1.5rem; border-top: 1px solid #ECEEF2; display: flex; gap: 0.5rem; justify-content: flex-end; }
+
+  /* Comms panel */
+  .fi-comms-group { margin-bottom: 1.5rem; }
+  .fi-comms-group-label { font-size: 0.6875rem; font-weight: 700; color: #9AA0AC; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.625rem; display: flex; align-items: center; gap: 8px; }
+  .fi-comms-group-label::after { content: ''; flex: 1; height: 1px; background: #ECEEF2; }
+  .fi-email-item { border: 1px solid #ECEEF2; border-radius: 10px; padding: 0.75rem 0.875rem; background: #fff; margin-bottom: 6px; }
+  .fi-email-item.sent { border-left: 3px solid #7D8FF7; }
+  .fi-email-item.received { border-left: 3px solid #E1E4EA; }
+  .fi-email-item-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.5rem; margin-bottom: 3px; }
+  .fi-email-item-subject { font-size: var(--text-sm); font-weight: 600; color: #0F1115; }
+  .fi-email-item-date { font-size: 0.6875rem; color: #9AA0AC; white-space: nowrap; flex-shrink: 0; }
+  .fi-email-item-preview { font-size: var(--text-xs); color: #6B7180; line-height: 1.5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  .fi-email-item-foot { display: flex; align-items: center; gap: 6px; margin-top: 6px; }
+  .fi-email-badge { font-size: 0.625rem; font-weight: 700; padding: 2px 7px; border-radius: 9999px; }
+  .fi-email-badge.sent { background: #EEF1FE; color: #5E74F2; }
+  .fi-email-badge.received { background: #F5F6F8; color: #6B7180; }
+  .fi-email-attach-note { font-size: 0.625rem; color: #9AA0AC; display: flex; align-items: center; gap: 3px; }
+  .fi-comms-empty { text-align: center; color: #9AA0AC; font-size: var(--text-sm); padding: 2rem 1rem; }
+  .fi-comms-compose { display: flex; gap: 0.5rem; justify-content: flex-end; margin-bottom: 1rem; }
+
+  /* Update modal additions */
+  .fi-modal-to-row { display: flex; align-items: center; gap: 8px; padding: 9px 12px; background: #F5F6F8; border-radius: 10px; }
+  .fi-modal-to-label { font-size: 0.6875rem; font-weight: 700; color: #9AA0AC; text-transform: uppercase; letter-spacing: 0.04em; flex-shrink: 0; }
+  .fi-modal-to-name { font-size: var(--text-sm); font-weight: 600; color: #0F1115; }
+  .fi-modal-to-email { font-size: 0.6875rem; color: #6B7180; }
+  .fi-modal-attach-row { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+  .fi-modal-attach-btn { display: inline-flex; align-items: center; gap: 5px; height: 30px; padding: 0 12px; border: 1px dashed #E1E4EA; border-radius: 8px; font-size: 0.6875rem; font-weight: 500; color: #6B7180; cursor: pointer; background: #fff; font-family: inherit; transition: all 120ms ease; }
+  .fi-modal-attach-btn:hover { border-color: #7D8FF7; color: #5E74F2; background: #EEF1FE; }
+  .fi-modal-attach-chip { display: inline-flex; align-items: center; gap: 5px; height: 30px; padding: 0 6px 0 10px; background: #EEF1FE; color: #5E74F2; border-radius: 8px; font-size: 0.6875rem; font-weight: 600; }
+  .fi-modal-attach-x { width: 18px; height: 18px; border-radius: 50%; background: transparent; border: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; color: #5E74F2; padding: 0; }
+  .fi-modal-attach-x:hover { background: #dde5fd; }
+  .fi-contact-email-btn { display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 8px; border: 1px solid #ECEEF2; border-radius: 6px; background: #fff; font-size: 0.625rem; font-weight: 600; color: #6B7180; cursor: pointer; font-family: inherit; margin-top: 4px; }
+  .fi-contact-email-btn:hover { background: #EEF1FE; color: #5E74F2; border-color: #7D8FF7; }
+
+  /* Search */
+  .fi-search-wrap { position: relative; display: inline-flex; align-items: center; }
+  .fi-search-icon { position: absolute; left: 10px; color: #9AA0AC; pointer-events: none; display: flex; }
+  .fi-search-input { height: 30px; width: 200px; border: 1px solid #ECEEF2; border-radius: 9999px; padding: 0 0.75rem 0 2rem; font-family: inherit; font-size: var(--text-xs); color: #0F1115; background: #fff; outline: none; transition: border-color 120ms, width 120ms; }
+  .fi-search-input::placeholder { color: #9AA0AC; }
+  .fi-search-input:focus { border-color: #7D8FF7; width: 240px; }
+
+  /* Reassign modal */
+  .fi-reassign-modal { position: fixed; inset: 0; z-index: 90; display: none; align-items: center; justify-content: center; background: rgba(17,24,39,0.5); }
+  .fi-reassign-modal.open { display: flex; }
+  .fi-reassign-box { background: #fff; border-radius: 16px; width: 400px; max-width: 92vw; box-shadow: 0 20px 60px rgba(0,0,0,0.2); }
+  .fi-reassign-header { padding: 1.25rem 1.5rem; border-bottom: 1px solid #ECEEF2; display: flex; align-items: center; justify-content: space-between; }
+  .fi-reassign-title { font-size: var(--text-base); font-weight: 600; color: #0F1115; margin: 0; }
+  .fi-reassign-body { padding: 1.5rem; display: flex; flex-direction: column; gap: 1.125rem; }
+  .fi-reassign-footer { padding: 1rem 1.5rem; border-top: 1px solid #ECEEF2; display: flex; gap: 0.5rem; justify-content: flex-end; }
+  .fi-tc-option { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid #ECEEF2; border-radius: 10px; cursor: pointer; transition: all 120ms; }
+  .fi-tc-option:hover { border-color: #7D8FF7; background: #EEF1FE; }
+  .fi-tc-option.selected { border-color: #7D8FF7; background: #EEF1FE; }
+  .fi-tc-option-info { flex: 1; }
+  .fi-tc-option-name { font-size: var(--text-sm); font-weight: 600; color: #0F1115; }
+  .fi-tc-option-role { font-size: 0.6875rem; color: #6B7180; }
+  .fi-tc-check { width: 18px; height: 18px; border-radius: 50%; border: 2px solid #ECEEF2; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .fi-tc-option.selected .fi-tc-check { background: #7D8FF7; border-color: #7D8FF7; color: #fff; }
+
+  /* Pagination */
+  .fi-pagination { display: flex; align-items: center; justify-content: space-between; padding: 0.625rem 1.25rem; border-top: 1px solid var(--gray-200); background: #fff; font-size: var(--text-xs); color: var(--gray-500); gap: 1rem; flex-wrap: wrap; }
+  .fi-pg-info { white-space: nowrap; }
+  .fi-pg-per-page { display: flex; align-items: center; gap: 0.5rem; white-space: nowrap; }
+  .fi-pg-select { height: 28px; border: 1px solid #ECEEF2; border-radius: 8px; padding: 0 8px; font-family: inherit; font-size: var(--text-xs); color: #0F1115; background: #fff; cursor: pointer; outline: none; appearance: none; padding-right: 22px; background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%236B7180' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 7px center; }
+  .fi-pg-pages { display: flex; align-items: center; gap: 2px; }
+  .fi-pg-btn { min-width: 28px; height: 28px; padding: 0 6px; border: 1px solid #ECEEF2; border-radius: 7px; background: #fff; font-size: var(--text-xs); font-weight: 500; color: #0F1115; cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; justify-content: center; line-height: 1; }
+  .fi-pg-btn:hover:not(:disabled) { background: #F5F6F8; border-color: #E1E4EA; }
+  .fi-pg-btn.active { background: #7D8FF7; border-color: #7D8FF7; color: #fff; font-weight: 600; }
+  .fi-pg-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+  .fi-pg-ellipsis { padding: 0 4px; color: #9AA0AC; font-size: var(--text-xs); line-height: 28px; }
 
   ::-webkit-scrollbar { width: 8px; height: 8px; }
   ::-webkit-scrollbar-track { background: transparent; }
@@ -215,7 +364,6 @@
 <div class="fi-page-header">
   <div>
     <h1 class="fi-page-title">Transaction Coordinator Workspace</h1>
-    <p class="fi-page-subtitle">23 active concierge listings · auto-assigned at purchase via round-robin</p>
   </div>
   <div class="fi-page-actions">
     <button class="fi-btn fi-btn-secondary">
@@ -225,10 +373,6 @@
     <button class="fi-btn fi-btn-secondary">
       <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/></svg>
       Filters
-    </button>
-    <button class="fi-btn fi-btn-primary">
-      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
-      Add listing
     </button>
   </div>
 </div>
@@ -242,13 +386,13 @@
     <div class="fi-kpi-value">23</div>
     <div class="fi-kpi-meta"><span class="up">↑ 18%</span> vs last month</div>
   </div>
-  <div class="fi-kpi-card alert">
+  <div class="fi-kpi-card">
     <div class="fi-kpi-label">
-      <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M5.07 19h13.86a2 2 0 001.74-2.99l-6.93-12a2 2 0 00-3.48 0l-6.93 12A2 2 0 005.07 19z"/></svg>
-      Overdue Tasks
+      <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      Pending Listings
     </div>
-    <div class="fi-kpi-value">7</div>
-    <div class="fi-kpi-meta">across 4 listings</div>
+    <div class="fi-kpi-value">5</div>
+    <div class="fi-kpi-meta">not yet live on MLS</div>
   </div>
   <div class="fi-kpi-card">
     <div class="fi-kpi-label">
@@ -260,11 +404,11 @@
   </div>
   <div class="fi-kpi-card">
     <div class="fi-kpi-label">
-      <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
-      Title Attach Rate
+      <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-3-3v6m-7 4h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+      Under Contract
     </div>
-    <div class="fi-kpi-value">34%</div>
-    <div class="fi-kpi-meta"><span class="up">↑ 4pts</span> vs Q1</div>
+    <div class="fi-kpi-value">4</div>
+    <div class="fi-kpi-meta">active purchase agreements</div>
   </div>
   <div class="fi-kpi-card">
     <div class="fi-kpi-label">
@@ -282,10 +426,17 @@
 </div>
 
 <div class="fi-section">
-  <div class="fi-section-header">
-    <div>
-      <h2 class="fi-section-title">All concierge listings</h2>
-      <p class="fi-section-desc">Auto-assigned at purchase · click any row for full transaction detail</p>
+  <div class="fi-filter-bar">
+    <button class="fi-filter-pill active"        onclick="setFilter('all')">All <span class="count" id="pill-count-all">—</span></button>
+    <button class="fi-filter-pill"               onclick="setFilter('pending')">Pending <span class="count" id="pill-count-pending">—</span></button>
+    <button class="fi-filter-pill"               onclick="setFilter('publish')">Publish <span class="count" id="pill-count-publish">—</span></button>
+    <button class="fi-filter-pill"               onclick="setFilter('under-contract')">Under Contract <span class="count" id="pill-count-under-contract">—</span></button>
+    <button class="fi-filter-pill"               onclick="setFilter('closed')">Closed <span class="count" id="pill-count-closed">—</span></button>
+    <button class="fi-filter-pill"               onclick="setFilter('cancelled')">Cancelled <span class="count" id="pill-count-cancelled">—</span></button>
+    <div class="fi-filter-spacer"></div>
+    <div class="fi-search-wrap">
+      <span class="fi-search-icon"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35"/></svg></span>
+      <input class="fi-search-input" type="text" placeholder="Search" id="search-input" oninput="setSearch(this.value)">
     </div>
     <div class="fi-view-toggle">
       <button class="active" data-view="table" onclick="switchView('table')">
@@ -299,31 +450,10 @@
     </div>
   </div>
 
-  <div class="fi-filter-bar">
-    <button class="fi-filter-pill active">All <span class="count">23</span></button>
-    <button class="fi-filter-pill">My listings <span class="count">11</span></button>
-    <button class="fi-filter-pill">Stalled <span class="count">3</span></button>
-    <button class="fi-filter-pill">Closing this week <span class="count">4</span></button>
-    <button class="fi-filter-pill">Title attached <span class="count">8</span></button>
-    <div class="fi-filter-spacer"></div>
-    <select style="height: 30px; padding: 0 0.625rem; border: 1px solid var(--gray-200); border-radius: 9999px; background: #fff; font-size: var(--text-xs); font-family: inherit; color: var(--gray-700); cursor: pointer;">
-      <option>All TCs</option>
-      <option>Christian G</option>
-      <option>Christian L</option>
-      <option>Unassigned</option>
-    </select>
-    <select style="height: 30px; padding: 0 0.625rem; border: 1px solid var(--gray-200); border-radius: 9999px; background: #fff; font-size: var(--text-xs); font-family: inherit; color: var(--gray-700); cursor: pointer;">
-      <option>All states</option>
-      <option>FL</option>
-      <option>TX</option>
-    </select>
-  </div>
-
   <div class="fi-ta-wrapper" id="view-table">
     <table class="fi-ta">
       <thead>
         <tr>
-          <th style="width: 32px;"><input type="checkbox" class="fi-checkbox" /></th>
           <th>Property</th>
           <th>Seller</th>
           <th>Status</th>
@@ -339,27 +469,28 @@
   </div>
 
   <div class="fi-kanban" id="view-kanban">
-    <div class="fi-kanban-col" data-status="new">
-      <div class="fi-kanban-col-header"><span class="fi-kanban-col-title">New</span><span class="fi-kanban-col-count">5</span></div>
-      <div class="fi-kanban-col-body" id="kanban-new"></div>
+    <div class="fi-kanban-col" data-status="pending">
+      <div class="fi-kanban-col-header"><span class="fi-kanban-col-title">Pending</span><span class="fi-kanban-col-count">0</span></div>
+      <div class="fi-kanban-col-body" id="kanban-pending"></div>
     </div>
-    <div class="fi-kanban-col" data-status="qualified">
-      <div class="fi-kanban-col-header"><span class="fi-kanban-col-title">MLS Live</span><span class="fi-kanban-col-count">8</span></div>
-      <div class="fi-kanban-col-body" id="kanban-qualified"></div>
-    </div>
-    <div class="fi-kanban-col" data-status="prepaid">
-      <div class="fi-kanban-col-header"><span class="fi-kanban-col-title">Showings</span><span class="fi-kanban-col-count">4</span></div>
-      <div class="fi-kanban-col-body" id="kanban-prepaid"></div>
+    <div class="fi-kanban-col" data-status="publish">
+      <div class="fi-kanban-col-header"><span class="fi-kanban-col-title">Publish</span><span class="fi-kanban-col-count">0</span></div>
+      <div class="fi-kanban-col-body" id="kanban-publish"></div>
     </div>
     <div class="fi-kanban-col" data-status="under-contract">
-      <div class="fi-kanban-col-header"><span class="fi-kanban-col-title">Under contract</span><span class="fi-kanban-col-count">4</span></div>
+      <div class="fi-kanban-col-header"><span class="fi-kanban-col-title">Under Contract</span><span class="fi-kanban-col-count">0</span></div>
       <div class="fi-kanban-col-body" id="kanban-under-contract"></div>
     </div>
     <div class="fi-kanban-col" data-status="closed">
-      <div class="fi-kanban-col-header"><span class="fi-kanban-col-title">Closed (this month)</span><span class="fi-kanban-col-count">2</span></div>
+      <div class="fi-kanban-col-header"><span class="fi-kanban-col-title">Closed</span><span class="fi-kanban-col-count">0</span></div>
       <div class="fi-kanban-col-body" id="kanban-closed"></div>
     </div>
+    <div class="fi-kanban-col" data-status="cancelled">
+      <div class="fi-kanban-col-header"><span class="fi-kanban-col-title">Cancelled</span><span class="fi-kanban-col-count">0</span></div>
+      <div class="fi-kanban-col-body" id="kanban-cancelled"></div>
+    </div>
   </div>
+  <div class="fi-pagination" id="pagination-bar"></div>
 </div>
 
 <div class="fi-drawer-backdrop" id="backdrop" onclick="closeDrawer()"></div>
@@ -367,7 +498,6 @@
   <div class="fi-drawer-header">
     <div>
       <h2 class="fi-drawer-title" id="drawer-title">— —</h2>
-      <p class="fi-drawer-subtitle" id="drawer-subtitle">— —</p>
     </div>
     <button class="fi-drawer-close" onclick="closeDrawer()">
       <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -379,122 +509,349 @@
     <button class="fi-drawer-tab">Documents</button>
     <button class="fi-drawer-tab">Timeline</button>
     <button class="fi-drawer-tab">Notes</button>
+    <button class="fi-drawer-tab">Comms</button>
   </div>
 
   <div class="fi-drawer-body">
-    <div class="fi-drawer-block">
-      <h3 class="fi-drawer-block-title">Listing details</h3>
-      <div class="fi-info-grid">
-        <div class="fi-info-item"><div class="label">Package</div><div class="value">Concierge — $999</div></div>
-        <div class="fi-info-item"><div class="label">Title prepaid</div><div class="value">Yes — $499</div></div>
-        <div class="fi-info-item"><div class="label">List price</div><div class="value" id="info-price">$485,000</div></div>
-        <div class="fi-info-item"><div class="label">State</div><div class="value" id="info-state">FL</div></div>
-        <div class="fi-info-item"><div class="label">Purchased</div><div class="value">Apr 28, 2026</div></div>
-        <div class="fi-info-item"><div class="label">Went live</div><div class="value">May 1, 2026</div></div>
+
+    <!-- Overview -->
+    <div class="fi-tab-panel active" id="panel-overview">
+      <div class="fi-drawer-block">
+        <h3 class="fi-drawer-block-title">Listing details</h3>
+        <div class="fi-info-grid">
+          <div class="fi-info-item"><div class="label">List price</div><div class="value" id="info-price">—</div></div>
+          <div class="fi-info-item"><div class="label">State</div><div class="value" id="info-state">—</div></div>
+          <div class="fi-info-item"><div class="label">Seller</div><div class="value" id="info-seller">—</div></div>
+          <div class="fi-info-item"><div class="label">TC assigned</div><div class="value" id="info-tc">—</div></div>
+          <div class="fi-info-item"><div class="label">Package</div><div class="value">Concierge — $999</div></div>
+          <div class="fi-info-item"><div class="label">Title prepaid</div><div class="value">Yes — $499</div></div>
+        </div>
+      </div>
+      <div id="overview-contract" style="display:none"></div>
+      <div class="fi-drawer-block">
+        <h3 class="fi-drawer-block-title">Document checklist</h3>
+        <div class="fi-checklist" id="overview-checklist"></div>
+      </div>
+      <div class="fi-drawer-block">
+        <h3 class="fi-drawer-block-title">Recent activity</h3>
+        <div class="fi-timeline" id="overview-activity"></div>
       </div>
     </div>
 
-    <div class="fi-drawer-block">
-      <h3 class="fi-drawer-block-title">Document checklist</h3>
-      <div class="fi-checklist">
-        <div class="fi-checklist-item">
-          <div class="fi-check done"><svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div>
-          <div class="fi-checklist-name">Listing agreement</div>
-          <div class="fi-checklist-meta">Signed Apr 28</div>
-          <button class="fi-checklist-action">View</button>
-        </div>
-        <div class="fi-checklist-item">
-          <div class="fi-check done"><svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div>
-          <div class="fi-checklist-name">MLS questionnaire</div>
-          <div class="fi-checklist-meta">Submitted Apr 30</div>
-          <button class="fi-checklist-action">View</button>
-        </div>
-        <div class="fi-checklist-item">
-          <div class="fi-check done"><svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div>
-          <div class="fi-checklist-name">Photos uploaded</div>
-          <div class="fi-checklist-meta">28 images</div>
-          <button class="fi-checklist-action">View</button>
-        </div>
-        <div class="fi-checklist-item">
-          <div class="fi-check pending"><svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg></div>
-          <div class="fi-checklist-name">Seller's disclosure</div>
-          <div class="fi-checklist-meta">Sent for signature May 2</div>
-          <button class="fi-checklist-action">Remind</button>
-        </div>
-        <div class="fi-checklist-item">
-          <div class="fi-check missing"><svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01"/></svg></div>
-          <div class="fi-checklist-name">HOA documents</div>
-          <div class="fi-checklist-meta" style="color: var(--color-red); font-weight: 600;">Overdue 2 days</div>
-          <button class="fi-checklist-action">Request</button>
-        </div>
-        <div class="fi-checklist-item">
-          <div class="fi-check locked"><svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path stroke-linecap="round" stroke-linejoin="round" d="M8 11V7a4 4 0 018 0v4"/></svg></div>
-          <div class="fi-checklist-name">Purchase agreement</div>
-          <div class="fi-checklist-meta">Triggered when offer received</div>
-        </div>
-        <div class="fi-checklist-item">
-          <div class="fi-check locked"><svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path stroke-linecap="round" stroke-linejoin="round" d="M8 11V7a4 4 0 018 0v4"/></svg></div>
-          <div class="fi-checklist-name">Closing disclosure</div>
-          <div class="fi-checklist-meta">Triggered at under contract</div>
+    <!-- Documents -->
+    <div class="fi-tab-panel" id="panel-documents"></div>
+
+    <!-- Timeline -->
+    <div class="fi-tab-panel" id="panel-timeline"></div>
+
+    <!-- Comms -->
+    <div class="fi-tab-panel" id="panel-comms"></div>
+
+    <!-- Notes -->
+    <div class="fi-tab-panel" id="panel-notes">
+      <div class="fi-notes-list" id="panel-notes-list"></div>
+      <div class="fi-note-form">
+        <textarea class="fi-note-textarea" id="note-input" rows="3" placeholder="Add a note about this listing..."></textarea>
+        <div class="fi-note-form-footer">
+          <button class="fi-btn fi-btn-primary" style="height:32px;padding:0 12px;font-size:12.5px;" onclick="saveNote()">Save note</button>
         </div>
       </div>
     </div>
 
-    <div class="fi-drawer-block">
-      <h3 class="fi-drawer-block-title">Recent activity</h3>
-      <div class="fi-timeline">
-        <div class="fi-timeline-item">
-          <span class="fi-timeline-dot done"></span>
-          <div class="fi-timeline-title">Listing went live in MLS</div>
-          <div class="fi-timeline-meta">May 1, 2026 · auto-published by Christian L</div>
-        </div>
-        <div class="fi-timeline-item">
-          <span class="fi-timeline-dot done"></span>
-          <div class="fi-timeline-title">Seller's disclosure sent for e-signature</div>
-          <div class="fi-timeline-meta">May 2, 2026 · via Zoho Sign</div>
-        </div>
-        <div class="fi-timeline-item">
-          <span class="fi-timeline-dot current"></span>
-          <div class="fi-timeline-title">HOA docs requested</div>
-          <div class="fi-timeline-meta">May 3, 2026 · awaiting seller response (2 days)</div>
-        </div>
-        <div class="fi-timeline-item">
-          <span class="fi-timeline-dot"></span>
-          <div class="fi-timeline-title">Showings will open</div>
-          <div class="fi-timeline-meta">After HOA docs received</div>
-        </div>
-      </div>
-    </div>
   </div>
 
   <div class="fi-drawer-footer">
-    <button class="fi-btn fi-btn-secondary">Reassign TC</button>
-    <button class="fi-btn fi-btn-secondary">Add note</button>
+    <button class="fi-btn fi-btn-secondary" onclick="switchDrawerTab('notes')">Add note</button>
+    <button class="fi-btn fi-btn-secondary" onclick="openReassignModal(parseInt(document.getElementById('drawer').dataset.listingId))">
+      <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+      Reassign TC
+    </button>
     <div style="flex: 1;"></div>
-    <button class="fi-btn fi-btn-primary">Send seller update</button>
+    <button class="fi-btn fi-btn-primary" onclick="openUpdateModal()">
+      <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+      Send seller update
+    </button>
   </div>
 </aside>
 
-<div class="fi-bulk-bar" id="bulk-bar">
-  <span><strong id="bulk-count">0</strong> selected</span>
-  <div style="width: 1px; height: 16px; background: rgba(255,255,255,0.2);"></div>
-  <button style="background: transparent; border: none; color: #fff; font-family: inherit; font-size: var(--text-sm); cursor: pointer;">Reassign</button>
-  <button style="background: transparent; border: none; color: #fff; font-family: inherit; font-size: var(--text-sm); cursor: pointer;">Send update</button>
-  <button style="background: transparent; border: none; color: #fff; font-family: inherit; font-size: var(--text-sm); cursor: pointer;">Export</button>
+<div class="fi-upload-modal" id="contract-modal">
+  <div class="fi-upload-box" style="width:540px">
+    <div class="fi-upload-box-header">
+      <h3 class="fi-upload-box-title">Contract details</h3>
+      <button class="fi-drawer-close" onclick="closeContractModal()">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="fi-upload-box-body" style="gap:1.5rem;overflow-y:auto;max-height:65vh;">
+
+      <div>
+        <div style="font-size:0.6875rem;font-weight:700;color:#9AA0AC;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.75rem;">Key dates</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;">
+          <div><label class="fi-field-label">Contract date</label><input class="fi-field-input" type="date" id="cd-contractDate"></div>
+          <div><label class="fi-field-label">Closing date</label><input class="fi-field-input" type="date" id="cd-closingDate"></div>
+          <div><label class="fi-field-label">Inspection deadline</label><input class="fi-field-input" type="date" id="cd-inspectionDeadline"></div>
+          <div><label class="fi-field-label">Appraisal deadline</label><input class="fi-field-input" type="date" id="cd-appraisalDeadline"></div>
+          <div><label class="fi-field-label">Loan approval deadline</label><input class="fi-field-input" type="date" id="cd-loanApprovalDeadline"></div>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size:0.6875rem;font-weight:700;color:#9AA0AC;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.75rem;">Title company</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;">
+          <div><label class="fi-field-label">Company name</label><input class="fi-field-input" type="text" id="cd-titleCompany" placeholder="e.g. First American Title"></div>
+          <div><label class="fi-field-label">Phone / Email</label><input class="fi-field-input" type="text" id="cd-titleContact" placeholder="Contact info"></div>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size:0.6875rem;font-weight:700;color:#9AA0AC;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.75rem;">Lender</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;">
+          <div><label class="fi-field-label">Lender / Bank name</label><input class="fi-field-input" type="text" id="cd-lender" placeholder="e.g. Wells Fargo"></div>
+          <div><label class="fi-field-label">Loan officer / Contact</label><input class="fi-field-input" type="text" id="cd-lenderContact" placeholder="Name or phone"></div>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size:0.6875rem;font-weight:700;color:#9AA0AC;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.75rem;">Buyer's agent</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;">
+          <div><label class="fi-field-label">Agent name</label><input class="fi-field-input" type="text" id="cd-buyerAgent" placeholder="Full name"></div>
+          <div><label class="fi-field-label">Brokerage</label><input class="fi-field-input" type="text" id="cd-buyerBrokerage" placeholder="e.g. Compass"></div>
+          <div><label class="fi-field-label">Phone</label><input class="fi-field-input" type="text" id="cd-buyerPhone" placeholder="(555) 000-0000"></div>
+          <div><label class="fi-field-label">Email</label><input class="fi-field-input" type="text" id="cd-buyerEmail" placeholder="agent@brokerage.com"></div>
+        </div>
+      </div>
+
+    </div>
+    <div class="fi-upload-box-footer">
+      <button class="fi-btn fi-btn-secondary" onclick="closeContractModal()">Cancel</button>
+      <button class="fi-btn fi-btn-primary" onclick="saveContractDetails()">Save details</button>
+    </div>
+  </div>
 </div>
+
+<div class="fi-upload-modal" id="upload-modal">
+  <div class="fi-upload-box">
+    <div class="fi-upload-box-header">
+      <h3 class="fi-upload-box-title" id="upload-modal-title">Upload document</h3>
+      <button class="fi-drawer-close" onclick="closeUploadModal()">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="fi-upload-box-body">
+      <input type="file" id="file-input" style="display:none" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" onchange="handleFileSelect(event)">
+      <div class="fi-dropzone" id="dropzone" onclick="document.getElementById('file-input').click()">
+        <div class="fi-dropzone-icon">
+          <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+        </div>
+        <div class="fi-dropzone-label" id="dropzone-label">Click to choose a file</div>
+        <div class="fi-dropzone-hint">PDF, Word, JPG or PNG</div>
+        <div class="fi-dropzone-filename" id="dropzone-filename" style="display:none"></div>
+      </div>
+      <div>
+        <label class="fi-field-label" for="doc-name-input">Document name</label>
+        <input class="fi-field-input" type="text" id="doc-name-input" placeholder="e.g. HOA Certificate of Insurance">
+      </div>
+    </div>
+    <div class="fi-upload-box-footer">
+      <button class="fi-btn fi-btn-secondary" onclick="closeUploadModal()">Cancel</button>
+      <button class="fi-btn fi-btn-primary" id="upload-confirm-btn" onclick="confirmUpload()" disabled style="opacity:0.5;cursor:not-allowed">
+        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+        Upload document
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="fi-update-modal" id="update-modal">
+  <div class="fi-update-box">
+    <div class="fi-update-box-header">
+      <h3 class="fi-update-box-title" id="update-modal-title">Send seller update</h3>
+      <button class="fi-drawer-close" onclick="closeUpdateModal()">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="fi-update-box-body">
+      <div>
+        <div class="fi-modal-to-row">
+          <span class="fi-modal-to-label">To</span>
+          <span class="fi-modal-to-name" id="modal-to-name">—</span>
+          <span class="fi-modal-to-email" id="modal-to-email"></span>
+        </div>
+      </div>
+      <div id="update-type-row">
+        <label class="fi-update-label">Update type</label>
+        <select class="fi-update-select" id="update-type" onchange="refreshMessage()">
+          <option value="live">Listing is live on MLS</option>
+          <option value="showing">Showing scheduled</option>
+          <option value="offer">Offer received</option>
+          <option value="contract">Under contract</option>
+          <option value="closing">Closing scheduled</option>
+          <option value="custom">Custom message</option>
+        </select>
+      </div>
+      <div id="update-subject-row" style="display:none">
+        <label class="fi-update-label">Subject</label>
+        <input class="fi-update-select" type="text" id="update-subject" placeholder="e.g. Title order request — 123 Main St">
+      </div>
+      <div>
+        <label class="fi-update-label">Message</label>
+        <textarea class="fi-update-textarea" id="update-message" rows="7"></textarea>
+      </div>
+      <div>
+        <label class="fi-update-label">Attachment</label>
+        <div class="fi-modal-attach-row" id="modal-attach-row">
+          <input type="file" id="modal-attach-input" style="display:none" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" onchange="handleModalAttach(event)">
+          <button class="fi-modal-attach-btn" onclick="document.getElementById('modal-attach-input').click()">
+            <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48"/></svg>
+            Attach file
+          </button>
+        </div>
+      </div>
+      <div>
+        <label class="fi-update-label">Send via</label>
+        <div class="fi-send-chips">
+          <button class="fi-send-chip on" id="chip-email" onclick="toggleChip('email')">
+            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            Email
+          </button>
+          <button class="fi-send-chip" id="chip-sms" onclick="toggleChip('sms')">
+            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+            SMS
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="fi-update-box-footer">
+      <button class="fi-btn fi-btn-secondary" onclick="closeUpdateModal()">Cancel</button>
+      <button class="fi-btn fi-btn-primary" onclick="sendSellerUpdate()">
+        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+        Send update
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Shared actions dropdown -->
+<div class="fi-actions-dropdown" id="actions-dropdown">
+  <button class="fi-actions-item" onclick="actionsCmd('edit')">
+    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+    Edit Property
+  </button>
+  <button class="fi-actions-item" onclick="actionsCmd('view')">
+    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+    View Property
+  </button>
+  <button class="fi-actions-item" onclick="actionsCmd('notes')">
+    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+    Notes
+  </button>
+  <button class="fi-actions-item" onclick="actionsCmd('timeline')">
+    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 3"/></svg>
+    Change History
+  </button>
+  <button class="fi-actions-item" onclick="actionsCmd('documents')">
+    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+    Documents
+  </button>
+  <button class="fi-actions-item" onclick="actionsCmd('reassign')">
+    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+    Reassign TC
+  </button>
+  <button class="fi-actions-item" onclick="actionsCmd('refund')">
+    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+    Request Refund
+  </button>
+  <div class="fi-actions-sep"></div>
+  <div class="fi-actions-group-label">Change Status</div>
+  <button class="fi-actions-item" onclick="actionsCmd('status-under-contract')">
+    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 3"/></svg>
+    Active Under Contract
+  </button>
+  <button class="fi-actions-item" onclick="actionsCmd('status-closed')">
+    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+    Closed
+  </button>
+  <button class="fi-actions-item" onclick="actionsCmd('status-publish')">
+    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M4.93 4.93l14.14 14.14"/></svg>
+    Temp Off Market
+  </button>
+  <button class="fi-actions-item warning" onclick="actionsCmd('status-cancelled')">
+    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+    Canceled
+  </button>
+  <div class="fi-actions-sep"></div>
+  <div class="fi-actions-group-label">Title</div>
+  <button class="fi-actions-item" onclick="actionsCmd('title-create')">
+    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+    Create Title
+  </button>
+  <button class="fi-actions-item" onclick="actionsCmd('title-quote')">
+    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+    Create Title Quote
+  </button>
+  <div class="fi-actions-sep"></div>
+  <div class="fi-actions-group-label">Support</div>
+  <button class="fi-actions-item" onclick="actionsCmd('support')">
+    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192L5.636 18.364M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+    Create Support Ticket
+  </button>
+</div>
+
+<!-- Reassign modal -->
+<div class="fi-reassign-modal" id="reassign-modal">
+  <div class="fi-reassign-box">
+    <div class="fi-reassign-header">
+      <h3 class="fi-reassign-title">Reassign TC</h3>
+      <button class="fi-drawer-close" onclick="closeReassignModal()">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="fi-reassign-body">
+      <div>
+        <div class="fi-update-label" style="margin-bottom:0.5rem;">Select TC</div>
+        <div style="display:flex;flex-direction:column;gap:8px;" id="tc-options">
+          <div class="fi-tc-option" data-tc="cl" data-name="Christian L" onclick="selectTC(this)">
+            <span class="av cl" style="width:32px;height:32px;font-size:13px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;">CL</span>
+            <div class="fi-tc-option-info"><div class="fi-tc-option-name">Christian L</div><div class="fi-tc-option-role">Transaction Coordinator</div></div>
+            <span class="fi-tc-check"><svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+          </div>
+          <div class="fi-tc-option" data-tc="cg" data-name="Christian G" onclick="selectTC(this)">
+            <span class="av cg" style="width:32px;height:32px;font-size:13px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;">CG</span>
+            <div class="fi-tc-option-info"><div class="fi-tc-option-name">Christian G</div><div class="fi-tc-option-role">Transaction Coordinator</div></div>
+            <span class="fi-tc-check"><svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+          </div>
+          <div class="fi-tc-option" data-tc="unassigned" data-name="Unassigned" onclick="selectTC(this)">
+            <span class="av unassigned" style="width:32px;height:32px;font-size:13px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;">?</span>
+            <div class="fi-tc-option-info"><div class="fi-tc-option-name">Unassigned</div><div class="fi-tc-option-role">Remove TC assignment</div></div>
+            <span class="fi-tc-check"><svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+          </div>
+        </div>
+      </div>
+      <div>
+        <label class="fi-update-label" for="reassign-reason">Reason <span style="font-weight:400;text-transform:none;letter-spacing:0;color:#9AA0AC">(optional)</span></label>
+        <input class="fi-field-input" type="text" id="reassign-reason" placeholder="e.g. Capacity, coverage, PTO...">
+      </div>
+    </div>
+    <div class="fi-reassign-footer">
+      <button class="fi-btn fi-btn-secondary" onclick="closeReassignModal()">Cancel</button>
+      <button class="fi-btn fi-btn-primary" onclick="saveReassign()">Save reassignment</button>
+    </div>
+  </div>
+</div>
+
 
 <script>
   const listings = [
-    { id: 1, address: '4521 Coral Way, Miami FL 33145', mlsId: 'A11-2891', listPrice: '$485,000', seller: 'Maria Gonzalez', sellerEmail: 'maria.g@gmail.com', state: 'FL', status: 'qualified', statusLabel: 'MLS Live', docs: { contract: 'done', mls: 'done', photos: 'done', disclosure: 'pending', hoa: 'missing' }, tc: 'cl', tcName: 'Christian L', dom: 4, domTotal: 30, domClass: '', nextAction: 'Follow up: HOA docs', nextDue: 'overdue', nextNote: '2 days overdue' },
-    { id: 2, address: '12 Oak Ridge Dr, Austin TX 78704', mlsId: 'TX-44102', listPrice: '$725,000', seller: 'James Whitaker', sellerEmail: 'jwhitaker@outlook.com', state: 'TX', status: 'under-contract', statusLabel: 'Under contract', docs: { contract: 'done', mls: 'done', photos: 'done', disclosure: 'done', hoa: 'done' }, tc: 'cg', tcName: 'Christian G', dom: 18, domTotal: 30, domClass: '', nextAction: 'Schedule closing call', nextDue: 'today', nextNote: 'Today at 3pm' },
-    { id: 3, address: '78 Sunset Blvd, Tampa FL 33606', mlsId: 'A11-2873', listPrice: '$359,000', seller: 'Linda & Robert Chen', sellerEmail: 'linda.chen@yahoo.com', state: 'FL', status: 'new', statusLabel: 'New', docs: { contract: 'done', mls: 'pending', photos: 'missing', disclosure: 'missing', hoa: 'missing' }, tc: 'unassigned', tcName: 'Unassigned', dom: 0, domTotal: 30, domClass: '', nextAction: 'Send onboarding email', nextDue: 'today', nextNote: 'Auto-queued' },
-    { id: 4, address: '901 Lakeside Ct, Orlando FL 32801', mlsId: 'A11-2885', listPrice: '$612,000', seller: 'David Patel', sellerEmail: 'd.patel@protonmail.com', state: 'FL', status: 'qualified', statusLabel: 'MLS Live', docs: { contract: 'done', mls: 'done', photos: 'done', disclosure: 'done', hoa: 'pending' }, tc: 'cg', tcName: 'Christian G', dom: 7, domTotal: 30, domClass: '', nextAction: 'Schedule open house', nextDue: '', nextNote: 'This Saturday' },
-    { id: 5, address: '300 Beach Walk, Naples FL 34102', mlsId: 'A11-2868', listPrice: '$1,250,000', seller: 'Sandra Olson', sellerEmail: 'sandra.olson@icloud.com', state: 'FL', status: 'under-contract', statusLabel: 'Under contract', docs: { contract: 'done', mls: 'done', photos: 'done', disclosure: 'done', hoa: 'done' }, tc: 'cl', tcName: 'Christian L', dom: 22, domTotal: 30, domClass: 'warn', nextAction: 'Wire instructions to title', nextDue: 'today', nextNote: 'EOD today' },
-    { id: 6, address: '55 Pine Hill Rd, Houston TX 77019', mlsId: 'TX-44087', listPrice: '$895,000', seller: 'Anand Krishnan', sellerEmail: 'anand@gmail.com', state: 'TX', status: 'qualified', statusLabel: 'MLS Live', docs: { contract: 'done', mls: 'done', photos: 'done', disclosure: 'pending', hoa: 'missing' }, tc: 'cg', tcName: 'Christian G', dom: 11, domTotal: 30, domClass: '', nextAction: 'Follow up: disclosure', nextDue: 'today', nextNote: 'Sent 3 days ago' },
-    { id: 7, address: '8800 NW 7th Ave, Miami FL 33150', mlsId: 'A11-2899', listPrice: '$298,000', seller: 'Carmen Rivera', sellerEmail: 'crivera@hotmail.com', state: 'FL', status: 'new', statusLabel: 'New', docs: { contract: 'done', mls: 'missing', photos: 'missing', disclosure: 'missing', hoa: 'missing' }, tc: 'cl', tcName: 'Christian L', dom: 1, domTotal: 30, domClass: '', nextAction: 'Send MLS questionnaire', nextDue: '', nextNote: 'Tomorrow' },
-    { id: 8, address: '227 Magnolia Lane, Jacksonville FL 32202', mlsId: 'A11-2876', listPrice: '$439,000', seller: 'Tom Reilly', sellerEmail: 'treilly@gmail.com', state: 'FL', status: 'closed', statusLabel: 'Closed', docs: { contract: 'done', mls: 'done', photos: 'done', disclosure: 'done', hoa: 'done' }, tc: 'cg', tcName: 'Christian G', dom: 28, domTotal: 30, domClass: 'warn', nextAction: 'Post-close review request', nextDue: '', nextNote: 'Auto-sent' },
-    { id: 9, address: '1450 Grandview Dr, Dallas TX 75204', mlsId: 'TX-44115', listPrice: '$675,000', seller: 'Priya Mehta', sellerEmail: 'pmehta@outlook.com', state: 'TX', status: 'qualified', statusLabel: 'MLS Live', docs: { contract: 'done', mls: 'done', photos: 'pending', disclosure: 'pending', hoa: 'missing' }, tc: 'cl', tcName: 'Christian L', dom: 3, domTotal: 30, domClass: '', nextAction: 'Photographer scheduled', nextDue: '', nextNote: 'Thursday 10am' },
-    { id: 10, address: '67 Bayshore Dr, St. Petersburg FL 33701', mlsId: 'A11-2902', listPrice: '$549,000', seller: 'Marcus Webb', sellerEmail: 'm.webb@gmail.com', state: 'FL', status: 'prepaid', statusLabel: 'Showings', docs: { contract: 'done', mls: 'done', photos: 'done', disclosure: 'done', hoa: 'done' }, tc: 'cg', tcName: 'Christian G', dom: 9, domTotal: 30, domClass: '', nextAction: 'Review showing feedback', nextDue: '', nextNote: '4 showings this week' },
+    { id: 1, address: '4521 Coral Way, Miami FL 33145', propId: '10458291', listPrice: '$485,000', seller: 'Maria Gonzalez', sellerEmail: 'maria.g@gmail.com', sellerPhone: '(305) 555-0182', state: 'FL', status: 'publish', statusLabel: 'Publish', docs: { contract: 'done', mls: 'done', photos: 'done', disclosure: 'pending', hoa: 'missing' }, tc: 'cl', tcName: 'Christian L', dom: 4, domTotal: 30, domClass: '', nextAction: 'Follow up: HOA docs', nextDue: 'overdue', nextNote: '2 days overdue' },
+    { id: 2, address: '12 Oak Ridge Dr, Austin TX 78704', propId: '20374815', listPrice: '$725,000', seller: 'James Whitaker', sellerEmail: 'jwhitaker@outlook.com', sellerPhone: '(512) 555-0347', state: 'TX', status: 'under-contract', statusLabel: 'Under Contract', docs: { contract: 'done', mls: 'done', photos: 'done', disclosure: 'done', hoa: 'done' }, tc: 'cg', tcName: 'Christian G', dom: 18, domTotal: 30, domClass: '', nextAction: 'Schedule closing call', nextDue: 'today', nextNote: 'Today at 3pm' },
+    { id: 3, address: '78 Sunset Blvd, Tampa FL 33606', propId: '30192847', listPrice: '$359,000', seller: 'Linda & Robert Chen', sellerEmail: 'linda.chen@yahoo.com', sellerPhone: '(813) 555-0219', state: 'FL', status: 'pending', statusLabel: 'Pending', docs: { contract: 'done', mls: 'pending', photos: 'missing', disclosure: 'missing', hoa: 'missing' }, tc: 'unassigned', tcName: 'Unassigned', dom: 0, domTotal: 30, domClass: '', nextAction: 'Send onboarding email', nextDue: 'today', nextNote: 'Auto-queued' },
+    { id: 4, address: '901 Lakeside Ct, Orlando FL 32801', propId: '40571836', listPrice: '$612,000', seller: 'David Patel', sellerEmail: 'd.patel@protonmail.com', sellerPhone: '(407) 555-0093', state: 'FL', status: 'publish', statusLabel: 'Publish', docs: { contract: 'done', mls: 'done', photos: 'done', disclosure: 'done', hoa: 'pending' }, tc: 'cg', tcName: 'Christian G', dom: 7, domTotal: 30, domClass: '', nextAction: 'Schedule open house', nextDue: '', nextNote: 'This Saturday' },
+    { id: 5, address: '300 Beach Walk, Naples FL 34102', propId: '50283947', listPrice: '$1,250,000', seller: 'Sandra Olson', sellerEmail: 'sandra.olson@icloud.com', sellerPhone: '(239) 555-0461', state: 'FL', status: 'under-contract', statusLabel: 'Under Contract', docs: { contract: 'done', mls: 'done', photos: 'done', disclosure: 'done', hoa: 'done' }, tc: 'cl', tcName: 'Christian L', dom: 22, domTotal: 30, domClass: 'warn', nextAction: 'Wire instructions to title', nextDue: 'today', nextNote: 'EOD today' },
+    { id: 6, address: '55 Pine Hill Rd, Houston TX 77019', propId: '60394827', listPrice: '$895,000', seller: 'Anand Krishnan', sellerEmail: 'anand@gmail.com', sellerPhone: '(713) 555-0728', state: 'TX', status: 'publish', statusLabel: 'Publish', docs: { contract: 'done', mls: 'done', photos: 'done', disclosure: 'pending', hoa: 'missing' }, tc: 'cg', tcName: 'Christian G', dom: 11, domTotal: 30, domClass: '', nextAction: 'Follow up: disclosure', nextDue: 'today', nextNote: 'Sent 3 days ago' },
+    { id: 7, address: '8800 NW 7th Ave, Miami FL 33150', propId: '70182936', listPrice: '$298,000', seller: 'Carmen Rivera', sellerEmail: 'crivera@hotmail.com', sellerPhone: '(305) 555-0554', state: 'FL', status: 'pending', statusLabel: 'Pending', docs: { contract: 'done', mls: 'missing', photos: 'missing', disclosure: 'missing', hoa: 'missing' }, tc: 'cl', tcName: 'Christian L', dom: 1, domTotal: 30, domClass: '', nextAction: 'Send MLS questionnaire', nextDue: '', nextNote: 'Tomorrow' },
+    { id: 8, address: '227 Magnolia Lane, Jacksonville FL 32202', propId: '80374619', listPrice: '$439,000', seller: 'Tom Reilly', sellerEmail: 'treilly@gmail.com', sellerPhone: '(904) 555-0836', state: 'FL', status: 'closed', statusLabel: 'Closed', docs: { contract: 'done', mls: 'done', photos: 'done', disclosure: 'done', hoa: 'done' }, tc: 'cg', tcName: 'Christian G', dom: 28, domTotal: 30, domClass: 'warn', nextAction: 'Post-close review request', nextDue: '', nextNote: 'Auto-sent' },
+    { id: 9, address: '1450 Grandview Dr, Dallas TX 75204', propId: '90284716', listPrice: '$675,000', seller: 'Priya Mehta', sellerEmail: 'pmehta@outlook.com', sellerPhone: '(214) 555-0312', state: 'TX', status: 'publish', statusLabel: 'Publish', docs: { contract: 'done', mls: 'done', photos: 'pending', disclosure: 'pending', hoa: 'missing' }, tc: 'cl', tcName: 'Christian L', dom: 3, domTotal: 30, domClass: '', nextAction: 'Photographer scheduled', nextDue: '', nextNote: 'Thursday 10am' },
+    { id: 10, address: '67 Bayshore Dr, St. Petersburg FL 33701', propId: '11384726', listPrice: '$549,000', seller: 'Marcus Webb', sellerEmail: 'm.webb@gmail.com', sellerPhone: '(727) 555-0667', state: 'FL', status: 'publish', statusLabel: 'Publish', docs: { contract: 'done', mls: 'done', photos: 'done', disclosure: 'done', hoa: 'done' }, tc: 'cg', tcName: 'Christian G', dom: 9, domTotal: 30, domClass: '', nextAction: 'Review showing feedback', nextDue: '', nextNote: '4 showings this week' },
   ];
 
   function tcAv(tc, name) {
@@ -502,9 +859,40 @@
     const initials = name.split(' ').map(n => n[0]).join('');
     return `<span class="fi-tc-avatar"><span class="av ${tc}">${initials}</span><span class="fi-tc-name">${name}</span></span>`;
   }
-  function docChips(docs) {
-    const order = [{key:'contract',label:'C'},{key:'mls',label:'M'},{key:'photos',label:'P'},{key:'disclosure',label:'D'},{key:'hoa',label:'H'}];
-    return `<div class="fi-doc-row">${order.map(d => `<span class="fi-doc-chip ${docs[d.key]||''}" title="${d.key}: ${docs[d.key]||'pending'}">${d.label}</span>`).join('')}</div>`;
+  const hoaNA = new Set();
+
+  function markHOANA(listingId, isNA) {
+    isNA ? hoaNA.add(listingId) : hoaNA.delete(listingId);
+    const l = listings.find(x => x.id === listingId);
+    document.getElementById('panel-documents').innerHTML = renderDocPanel(l);
+    document.getElementById('overview-checklist').innerHTML = renderOverviewChecklist(l.docs, hoaNA.has(listingId));
+    renderRows();
+  }
+
+  function openDocReminder(docKey) {
+    const id = parseInt(document.getElementById('drawer').dataset.listingId);
+    const l  = listings.find(x => x.id === id);
+    const label = docMeta[docKey]?.label || docKey;
+    openUpdateModal({ role: 'seller' });
+    document.getElementById('update-type').value = 'custom';
+    document.getElementById('update-message').value =
+      `Hi ${l.seller.split(' ')[0]},\n\nWe're still waiting on your ${label} to complete your listing setup. Could you please send it over at your earliest convenience?\n\nIf you have any questions or need help, don't hesitate to reach out.\n\nBest,\nYour Beycome TC`;
+  }
+
+  function docChips(docs, isHoaNA) {
+    const order = [
+      { key: 'contract',   label: 'C', tip: 'Listing Agreement' },
+      { key: 'mls',        label: 'M', tip: 'MLS Questionnaire' },
+      { key: 'photos',     label: 'P', tip: 'Property Photos' },
+      { key: 'disclosure', label: 'D', tip: "Seller's Disclosure" },
+      { key: 'hoa',        label: 'H', tip: 'HOA Documents' },
+    ];
+    const sl = { done: 'Done', pending: 'Pending', missing: 'Missing' };
+    return `<div class="fi-doc-row">${order.map(d => {
+      if (d.key === 'hoa' && isHoaNA) return `<span class="fi-doc-chip na" data-tooltip="HOA · Not required">H</span>`;
+      const s = docs[d.key] || 'missing';
+      return `<span class="fi-doc-chip ${s}" data-tooltip="${d.tip} · ${sl[s]||'Missing'}">${d.label}</span>`;
+    }).join('')}</div>`;
   }
   function domBar(dom, total, klass) {
     const pct = Math.min(100, Math.round((dom/total)*100));
@@ -517,28 +905,122 @@
     else if (note) extra = `<div style="color:var(--gray-500);font-size:0.6875rem;margin-top:1px;">${note}</div>`;
     return `<div class="fi-next-action">${action}${extra}</div>`;
   }
-  function thumb() {
-    return `<div class="fi-ta-thumb"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10l9-7 9 7v10a2 2 0 01-2 2H5a2 2 0 01-2-2V10z"/></svg></div>`;
+
+  let activeFilter = 'all';
+  let currentPage  = 0;
+  let perPage      = 10;
+  let searchQuery  = '';
+
+  function filteredListings() {
+    let result = activeFilter === 'all' ? listings : listings.filter(l => l.status === activeFilter);
+    if (searchQuery) {
+      const q = searchQuery.toLowerCase();
+      result = result.filter(l =>
+        l.address.toLowerCase().includes(q) ||
+        l.seller.toLowerCase().includes(q) ||
+        l.propId.includes(q) ||
+        l.tcName.toLowerCase().includes(q)
+      );
+    }
+    return result;
+  }
+
+  function setSearch(q) { searchQuery = q; currentPage = 0; renderRows(); }
+
+  function setFilter(f) {
+    activeFilter = f;
+    currentPage  = 0;
+    document.querySelectorAll('.fi-filter-pill').forEach(btn => {
+      const val = btn.getAttribute('onclick').match(/setFilter\('(.+?)'\)/)?.[1];
+      btn.classList.toggle('active', val === f);
+    });
+    renderRows();
+  }
+
+  function setPage(p) { currentPage = p; renderRows(); }
+
+  function setPerPage(n) { perPage = n; currentPage = 0; renderRows(); }
+
+  function renderPagination(filtered) {
+    const total = filtered.length;
+    const pages = Math.max(1, Math.ceil(total / perPage));
+    const from  = total === 0 ? 0 : currentPage * perPage + 1;
+    const to    = Math.min(from + perPage - 1, total);
+
+    const pageBtn = (p, label, extraClass) =>
+      `<button class="fi-pg-btn ${extraClass||''}" onclick="setPage(${p})">${label}</button>`;
+
+    let pageBtns = '';
+    if (pages <= 7) {
+      for (let i = 0; i < pages; i++) pageBtns += pageBtn(i, i+1, i === currentPage ? 'active' : '');
+    } else {
+      pageBtns += pageBtn(0, 1, currentPage === 0 ? 'active' : '');
+      if (currentPage > 2) pageBtns += `<span class="fi-pg-ellipsis">…</span>`;
+      for (let i = Math.max(1, currentPage-1); i <= Math.min(pages-2, currentPage+1); i++) {
+        pageBtns += pageBtn(i, i+1, i === currentPage ? 'active' : '');
+      }
+      if (currentPage < pages - 3) pageBtns += `<span class="fi-pg-ellipsis">…</span>`;
+      pageBtns += pageBtn(pages-1, pages, currentPage === pages-1 ? 'active' : '');
+    }
+
+    document.getElementById('pagination-bar').innerHTML = `
+      <span class="fi-pg-info">Showing ${from} to ${to} of ${total} results</span>
+      <div class="fi-pg-per-page">
+        Per page
+        <select class="fi-pg-select" onchange="setPerPage(parseInt(this.value))">
+          ${[10,25,50,100].map(n => `<option value="${n}"${n===perPage?' selected':''}>${n}</option>`).join('')}
+        </select>
+      </div>
+      <div class="fi-pg-pages">
+        <button class="fi-pg-btn nav" onclick="setPage(currentPage-1)" ${currentPage===0?'disabled':''}>&#8249;</button>
+        ${pageBtns}
+        <button class="fi-pg-btn nav" onclick="setPage(currentPage+1)" ${currentPage>=pages-1?'disabled':''}>&#8250;</button>
+      </div>`;
+
+    ['all','pending','publish','under-contract','closed','cancelled'].forEach(s => {
+      const el = document.getElementById('pill-count-' + s);
+      if (el) el.textContent = s === 'all' ? listings.length : listings.filter(l => l.status === s).length;
+    });
   }
 
   function renderRows() {
-    document.getElementById('rows-body').innerHTML = listings.map(l => `
+    const filtered = filteredListings();
+    const page = filtered.slice(currentPage * perPage, (currentPage + 1) * perPage);
+    document.getElementById('rows-body').innerHTML = page.map(l => `
       <tr onclick="openDrawer(${l.id})">
-        <td onclick="event.stopPropagation()"><input type="checkbox" class="fi-checkbox row-cb" /></td>
-        <td><div class="fi-ta-property">${thumb()}<div class="fi-ta-property-text"><strong>${l.address}</strong><span>${l.mlsId} · ${l.listPrice}</span></div></div></td>
-        <td><span class="fi-ta-seller">${l.seller}</span><span class="fi-ta-seller-meta">${l.sellerEmail}</span></td>
+        <td><div class="fi-ta-property-text"><strong>${l.address}</strong><span>${l.listPrice} · #${l.propId}</span></div></td>
+        <td><span class="fi-ta-seller">${l.seller}</span><span class="fi-ta-seller-meta">${l.sellerEmail}</span><span class="fi-ta-seller-meta">${l.sellerPhone}</span></td>
         <td><span class="fi-badge ${l.status}">${l.statusLabel}</span></td>
-        <td>${docChips(l.docs)}</td>
+        <td>${docChips(l.docs, hoaNA.has(l.id))}</td>
         <td>${tcAv(l.tc, l.tcName)}</td>
         <td>${domBar(l.dom, l.domTotal, l.domClass)}</td>
         <td>${nextActionCell(l.nextAction, l.nextDue, l.nextNote)}</td>
-        <td onclick="event.stopPropagation()"><button class="fi-row-action"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="6" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="18" r="1"/></svg></button></td>
+        <td onclick="event.stopPropagation()">
+          <div class="fi-row-actions">
+            <button class="fi-actions-btn" onclick="toggleActionsMenu(event,${l.id})">
+              <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><circle cx="2" cy="8" r="1.5"/><circle cx="8" cy="8" r="1.5"/><circle cx="14" cy="8" r="1.5"/></svg>
+              Actions
+            </button>
+            <div class="fi-row-action-icons">
+              <button class="fi-row-action" title="Notes" onclick="openDrawer(${l.id},'notes')">
+                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+              </button>
+              <button class="fi-row-action" title="Timeline" onclick="openDrawer(${l.id},'timeline')">
+                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 3"/></svg>
+              </button>
+              <button class="fi-row-action" title="Documents" onclick="openDrawer(${l.id},'documents')">
+                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+              </button>
+            </div>
+          </div>
+        </td>
       </tr>
     `).join('');
+    renderPagination(filtered);
   }
 
   function renderKanban() {
-    const cols = { 'new':[], 'qualified':[], 'prepaid':[], 'under-contract':[], 'closed':[] };
+    const cols = { 'pending':[], 'publish':[], 'under-contract':[], 'closed':[], 'cancelled':[] };
     listings.forEach(l => { if (cols[l.status]) cols[l.status].push(l); });
     Object.keys(cols).forEach(status => {
       const el = document.getElementById('kanban-' + status);
@@ -546,7 +1028,7 @@
       el.innerHTML = cols[status].map(l => `
         <div class="fi-kanban-card" onclick="openDrawer(${l.id})">
           <div class="fi-kanban-card-title">${l.address.split(',')[0]}</div>
-          <div class="fi-kanban-card-meta">${l.mlsId} · ${l.listPrice}</div>
+          <div class="fi-kanban-card-meta">${l.listPrice} · #${l.propId}</div>
           ${docChips(l.docs)}
           <div class="fi-kanban-card-footer">
             <div class="fi-kanban-card-tc">
@@ -568,35 +1050,734 @@
     document.getElementById('view-kanban').classList.toggle('active', view === 'kanban');
   }
 
-  function openDrawer(id) {
+  const contractDetails = {
+    2: { contractDate:'2026-05-05', closingDate:'2026-05-28', inspectionDeadline:'2026-05-15', appraisalDeadline:'2026-05-16', loanApprovalDeadline:'2026-05-20', titleCompany:'', titleContact:'', lender:'', lenderContact:'', buyerAgent:'', buyerBrokerage:'', buyerPhone:'', buyerEmail:'' },
+    5: { contractDate:'2026-05-05', closingDate:'2026-05-21', inspectionDeadline:'2026-05-15', appraisalDeadline:'2026-05-16', loanApprovalDeadline:'2026-05-20', titleCompany:'First American Title', titleContact:'(239) 555-0100', lender:'', lenderContact:'', buyerAgent:'', buyerBrokerage:'', buyerPhone:'', buyerEmail:'' },
+  };
+
+  function fmtDate(iso) {
+    if (!iso) return null;
+    const [y,m,d] = iso.split('-').map(Number);
+    return new Date(y, m-1, d).toLocaleDateString('en-US', { month:'short', day:'numeric', year:'numeric' });
+  }
+
+  function renderContractDetails(l) {
+    const cd = contractDetails[l.id] || {};
+    const v  = s => s || '<span style="color:#9AA0AC;font-weight:400">Not set</span>';
+    const fd = s => fmtDate(s) ? `<span>${fmtDate(s)}</span>` : '<span style="color:#9AA0AC;font-weight:400">Not set</span>';
+
+    const datesHtml = `
+      <div class="fi-info-grid" style="margin-bottom:0.875rem;">
+        <div class="fi-info-item"><div class="label">Contract date</div><div class="value">${fd(cd.contractDate)}</div></div>
+        <div class="fi-info-item"><div class="label">Closing date</div><div class="value">${fd(cd.closingDate)}</div></div>
+        <div class="fi-info-item"><div class="label">Inspection deadline</div><div class="value">${fd(cd.inspectionDeadline)}</div></div>
+        <div class="fi-info-item"><div class="label">Appraisal deadline</div><div class="value">${fd(cd.appraisalDeadline)}</div></div>
+        <div class="fi-info-item"><div class="label">Loan approval deadline</div><div class="value">${fd(cd.loanApprovalDeadline)}</div></div>
+      </div>`;
+
+    const partiesHtml = `
+      <div style="border-top:1px solid #ECEEF2;padding-top:0.875rem;">
+        <div style="font-size:0.6875rem;font-weight:700;color:#9AA0AC;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.625rem;">Parties</div>
+        <div class="fi-info-grid">
+          <div class="fi-info-item">
+            <div class="label">Title company</div>
+            <div class="value">${v(cd.titleCompany)}</div>
+            ${cd.titleContact ? `<div style="font-size:0.6875rem;color:#9AA0AC;margin-top:2px;">${cd.titleContact}</div>` : ''}
+            ${cd.titleCompany ? `<button class="fi-contact-email-btn" onclick="openContactEmail(${l.id},'title')"><svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>Email</button>` : ''}
+          </div>
+          <div class="fi-info-item">
+            <div class="label">Lender</div>
+            <div class="value">${v(cd.lender)}</div>
+            ${cd.lenderContact ? `<div style="font-size:0.6875rem;color:#9AA0AC;margin-top:2px;">${cd.lenderContact}</div>` : ''}
+            ${cd.lender ? `<button class="fi-contact-email-btn" onclick="openContactEmail(${l.id},'lender')"><svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>Email</button>` : ''}
+          </div>
+          <div class="fi-info-item">
+            <div class="label">Buyer's agent</div>
+            <div class="value">${v(cd.buyerAgent)}</div>
+            ${cd.buyerBrokerage ? `<div style="font-size:0.6875rem;color:#9AA0AC;margin-top:2px;">${cd.buyerBrokerage}</div>` : ''}
+            ${cd.buyerPhone    ? `<div style="font-size:0.6875rem;color:#9AA0AC;margin-top:1px;">${cd.buyerPhone}</div>` : ''}
+            ${cd.buyerEmail    ? `<div style="font-size:0.6875rem;color:#9AA0AC;margin-top:1px;">${cd.buyerEmail}</div>` : ''}
+          </div>
+        </div>
+      </div>`;
+
+    return `<div class="fi-drawer-block" id="block-contract">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.75rem;">
+        <h3 class="fi-drawer-block-title" style="margin:0;">Contract details</h3>
+        <button class="fi-btn fi-btn-secondary" style="height:28px;padding:0 10px;font-size:11.5px;" onclick="openContractModal(${l.id})">
+          <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+          Edit
+        </button>
+      </div>
+      ${datesHtml}${partiesHtml}
+    </div>`;
+  }
+
+  function openContractModal(id) {
+    const cd = contractDetails[id] || {};
+    document.getElementById('contract-modal').dataset.listingId = id;
+    ['contractDate','closingDate','inspectionDeadline','appraisalDeadline','loanApprovalDeadline'].forEach(k => {
+      document.getElementById('cd-' + k).value = cd[k] || '';
+    });
+    ['titleCompany','titleContact','lender','lenderContact','buyerAgent','buyerBrokerage','buyerPhone','buyerEmail'].forEach(k => {
+      document.getElementById('cd-' + k).value = cd[k] || '';
+    });
+    document.getElementById('contract-modal').classList.add('open');
+  }
+
+  function closeContractModal() {
+    document.getElementById('contract-modal').classList.remove('open');
+  }
+
+  function saveContractDetails() {
+    const id = parseInt(document.getElementById('contract-modal').dataset.listingId);
+    contractDetails[id] = {
+      contractDate:         document.getElementById('cd-contractDate').value,
+      closingDate:          document.getElementById('cd-closingDate').value,
+      inspectionDeadline:   document.getElementById('cd-inspectionDeadline').value,
+      appraisalDeadline:    document.getElementById('cd-appraisalDeadline').value,
+      loanApprovalDeadline: document.getElementById('cd-loanApprovalDeadline').value,
+      titleCompany:         document.getElementById('cd-titleCompany').value,
+      titleContact:         document.getElementById('cd-titleContact').value,
+      lender:               document.getElementById('cd-lender').value,
+      lenderContact:        document.getElementById('cd-lenderContact').value,
+      buyerAgent:           document.getElementById('cd-buyerAgent').value,
+      buyerBrokerage:       document.getElementById('cd-buyerBrokerage').value,
+      buyerPhone:           document.getElementById('cd-buyerPhone').value,
+      buyerEmail:           document.getElementById('cd-buyerEmail').value,
+    };
+    const l = listings.find(x => x.id === id);
+    const block = document.getElementById('block-contract');
+    if (block) block.outerHTML = renderContractDetails(l);
+    document.getElementById('panel-timeline').innerHTML = renderTimelinePanel(l);
+    closeContractModal();
+  }
+
+  const uploadedDocs = {};
+  const timelineDocs = {};
+  const emailLog = {
+    2: [
+      { role:'seller', to:'James Whitaker',     toEmail:'jwhitaker@outlook.com',          subject:'Your property is under contract!',           body:"Hi James,\n\nCongratulations! Your property at 12 Oak Ridge Dr, Austin is now under contract. We'll guide you through every step to closing.\n\nBest,\nYour Beycome TC",                                                 date:'May 5, 2026 · 9:12 AM', direction:'sent' },
+      { role:'title',  to:'First Texas Title',   toEmail:'orders@firsttexastitle.com',      subject:'Title order — 12 Oak Ridge Dr, Austin TX',   body:'Hi team, please open title for the above property. Buyer and seller info attached.',                                                                                                                               date:'May 5, 2026 · 9:30 AM', direction:'sent', attachment:'purchase-contract.pdf' },
+      { role:'title',  to:'First Texas Title',   toEmail:'orders@firsttexastitle.com',      subject:'RE: Title order — 12 Oak Ridge Dr',           body:"Thank you, we've received the order and will begin the title search. Estimated 5–7 business days.",                                                                                                               date:'May 5, 2026 · 11:04 AM',direction:'received' },
+      { role:'lender', to:'Lone Star Lending',   toEmail:'processing@lonestarlending.com',  subject:'Loan status request — 12 Oak Ridge Dr',       body:'Hi, could you please provide a status update on the loan for the above property? Appraisal deadline is May 16.',                                                                                                 date:'May 5, 2026 · 2:00 PM', direction:'sent' },
+    ],
+    5: [
+      { role:'seller', to:'Sandra Olson',        toEmail:'sandra.olson@icloud.com',         subject:"Congratulations — you're under contract!",   body:"Hi Sandra,\n\nGreat news! Your property at 300 Beach Walk, Naples is now under contract. Your TC will be in touch with the closing timeline.\n\nBest,\nYour Beycome TC",                                          date:'May 5, 2026 · 8:45 AM', direction:'sent' },
+      { role:'title',  to:'First American Title', toEmail:'naples@firstam.com',              subject:'Wire instructions request — 300 Beach Walk', body:"Hi, please send wire instructions for the upcoming closing. Target date is May 28.",                                                                                                                              date:'May 5, 2026 · 9:00 AM', direction:'sent' },
+      { role:'title',  to:'First American Title', toEmail:'naples@firstam.com',              subject:'RE: Wire instructions request',               body:"Wire instructions are attached. Please confirm receipt and let us know if you need anything else.",                                                                                                              date:'May 5, 2026 · 10:22 AM',direction:'received', attachment:'wire-instructions.pdf' },
+    ],
+  };
+  let selectedFile   = null;
+  let uploadContext  = null;
+  let emailAttachment = null;
+  let emailCtx       = null;
+
+  const stageLabels = {
+    purchased:        'Listing purchased',
+    tc_assigned:      'TC assigned',
+    onboarding:       'Onboarding email sent',
+    listing_agreement:'Listing agreement signed',
+    mls_questionnaire:'MLS questionnaire submitted',
+    photos:           'Photos uploaded',
+    disclosure:       "Seller's disclosure signed",
+    mls_live:         'Listing went live on MLS',
+    offer:            'Offer received',
+    under_contract:   'Accepted — under contract',
+    inspection:       'Inspection period',
+    appraisal:        'Appraisal',
+    loan_approval:    'Loan approval',
+    title_search:     'Title search & clearance',
+    ctc:              'Clear to close (CTC)',
+    walkthrough:      'Final walkthrough',
+    closing_disc:     'Closing disclosure',
+    closed:           'Closing',
+  };
+
+  function openUploadModal(titleOverride) {
+    selectedFile = null;
+    document.getElementById('file-input').value = '';
+    document.getElementById('doc-name-input').value = '';
+    document.getElementById('dropzone-label').textContent = 'Click to choose a file';
+    document.getElementById('dropzone-filename').style.display = 'none';
+    document.getElementById('dropzone').classList.remove('has-file');
+    const btn = document.getElementById('upload-confirm-btn');
+    btn.disabled = true; btn.style.opacity = '0.5'; btn.style.cursor = 'not-allowed';
+    document.getElementById('upload-modal-title').textContent = titleOverride || 'Upload document';
+    if (!titleOverride) uploadContext = null;
+    document.getElementById('upload-modal').classList.add('open');
+  }
+
+  function openTimelineUpload(listingId, stageKey) {
+    uploadContext = { type: 'timeline', listingId, stageKey };
+    openUploadModal('Attach to: ' + (stageLabels[stageKey] || stageKey));
+  }
+
+  function renderTimelineDocs(id, stageKey) {
+    const docs = (timelineDocs[id] && timelineDocs[id][stageKey]) || [];
+    if (!docs.length) return '';
+    const paperclip = `<svg width="9" height="9" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48"/></svg>`;
+    const chips = docs.map(d =>
+      `<button class="fi-tl-doc-chip" title="${d.fileName} · ${d.size}">${paperclip}${d.name}</button>`
+    ).join('');
+    return `<div class="fi-tl-docs">${chips}</div>`;
+  }
+
+  function closeUploadModal() {
+    document.getElementById('upload-modal').classList.remove('open');
+  }
+
+  function handleFileSelect(e) {
+    selectedFile = e.target.files[0];
+    if (!selectedFile) return;
+    const nameNoExt = selectedFile.name.replace(/\.[^.]+$/, '').replace(/[-_]/g, ' ');
+    document.getElementById('doc-name-input').value = nameNoExt;
+    document.getElementById('dropzone-label').textContent = 'File selected';
+    document.getElementById('dropzone-filename').textContent = selectedFile.name;
+    document.getElementById('dropzone-filename').style.display = 'block';
+    document.getElementById('dropzone').classList.add('has-file');
+    const btn = document.getElementById('upload-confirm-btn');
+    btn.disabled = false; btn.style.opacity = '1'; btn.style.cursor = 'pointer';
+  }
+
+  function confirmUpload() {
+    if (!selectedFile) return;
+    const name  = document.getElementById('doc-name-input').value.trim() || selectedFile.name;
+    const bytes = selectedFile.size;
+    const size  = bytes > 1024*1024 ? (bytes/(1024*1024)).toFixed(1)+' MB' : (bytes/1024).toFixed(0)+' KB';
+    if (uploadContext && uploadContext.type === 'timeline') {
+      const { listingId, stageKey } = uploadContext;
+      if (!timelineDocs[listingId]) timelineDocs[listingId] = {};
+      if (!timelineDocs[listingId][stageKey]) timelineDocs[listingId][stageKey] = [];
+      timelineDocs[listingId][stageKey].unshift({ name, fileName: selectedFile.name, size, date: 'Just now' });
+      const l = listings.find(x => x.id === listingId);
+      document.getElementById('panel-timeline').innerHTML = renderTimelinePanel(l);
+    } else {
+      const id = parseInt(document.getElementById('drawer').dataset.listingId);
+      if (!uploadedDocs[id]) uploadedDocs[id] = [];
+      uploadedDocs[id].unshift({ name, fileName: selectedFile.name, size, date: 'Just now' });
+      const l = listings.find(x => x.id === id);
+      document.getElementById('panel-documents').innerHTML = renderDocPanel(l);
+    }
+    uploadContext = null;
+    closeUploadModal();
+  }
+
+  const notesStore = {
+    1: [{ author: 'Christian L', date: 'May 3, 2026', body: 'Called seller about HOA docs — she said she will have them by end of week.' }],
+    5: [{ author: 'Christian L', date: 'May 2, 2026', body: 'Wire instructions confirmed with First American Title. Closing set for May 9.' }],
+  };
+
+  const docMeta = {
+    contract:    { label: 'Listing Agreement',   file: 'listing-agreement.pdf',   size: '1.2 MB', date: 'Signed Apr 28' },
+    mls:         { label: 'MLS Questionnaire',   file: 'mls-questionnaire.pdf',   size: '0.4 MB', date: 'Submitted Apr 30' },
+    photos:      { label: 'Property Photos',     file: 'property-photos.zip',     size: '18.3 MB', date: 'Uploaded Apr 29' },
+    disclosure:  { label: "Seller's Disclosure", file: 'sellers-disclosure.pdf',  size: '2.1 MB', date: 'Sent May 2' },
+    hoa:         { label: 'HOA Documents',       file: 'hoa-documents.pdf',       size: '3.8 MB', date: 'Requested May 3' },
+  };
+
+  const checkIcons = {
+    done:    `<div class="fi-check done"><svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div>`,
+    pending: `<div class="fi-check pending"><svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg></div>`,
+    missing: `<div class="fi-check missing"><svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01"/></svg></div>`,
+    locked:  `<div class="fi-check locked"><svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path stroke-linecap="round" stroke-linejoin="round" d="M8 11V7a4 4 0 018 0v4"/></svg></div>`,
+  };
+
+  function renderOverviewChecklist(docs, isHoaNA) {
+    const actionMap = { done: 'View', pending: 'Remind', missing: 'Request' };
+    return ['contract','mls','photos','disclosure','hoa'].map(key => {
+      const m = docMeta[key];
+      if (key === 'hoa' && isHoaNA) {
+        const listingId = parseInt(document.getElementById('drawer').dataset.listingId);
+        return `<div class="fi-checklist-item">${checkIcons.locked}<div class="fi-checklist-name">HOA documents</div><div class="fi-checklist-meta" style="color:#9AA0AC">Not required</div><button class="fi-checklist-action" onclick="markHOANA(${listingId},false)">Undo</button></div>`;
+      }
+      const s = docs[key] || 'missing';
+      const action = actionMap[s];
+      const onclick = (action === 'Remind' || action === 'Request') ? `onclick="openDocReminder('${key}')"` : '';
+      const metaHtml = s === 'missing'
+        ? `<div class="fi-checklist-meta" style="color:var(--color-red);font-weight:600;">Not uploaded</div>`
+        : `<div class="fi-checklist-meta">${m.date}</div>`;
+      const hoaBtn = key === 'hoa' && s === 'missing'
+        ? `<button class="fi-checklist-action" style="color:#9AA0AC;margin-right:4px;" onclick="markHOANA(${parseInt(document.getElementById('drawer').dataset.listingId)},true)">No HOA</button>`
+        : '';
+      return `<div class="fi-checklist-item">${checkIcons[s]}<div class="fi-checklist-name">${m.label}</div>${metaHtml}${hoaBtn}<button class="fi-checklist-action" ${onclick}>${action}</button></div>`;
+    }).join('') +
+    `<div class="fi-checklist-item">${checkIcons.locked}<div class="fi-checklist-name">Purchase agreement</div><div class="fi-checklist-meta">Triggered when offer received</div></div>` +
+    `<div class="fi-checklist-item">${checkIcons.locked}<div class="fi-checklist-name">Closing disclosure</div><div class="fi-checklist-meta">Triggered at under contract</div></div>`;
+  }
+
+  function renderOverviewActivity(l) {
+    const isLive = ['publish','under-contract','closed'].includes(l.status);
+    const isUC   = ['under-contract','closed'].includes(l.status);
+    const events = [
+      { cls: 'done',    title: 'Listing purchased & TC assigned',           meta: `Apr 28, 2026 · ${l.tcName}` },
+      { cls: 'done',    title: 'Onboarding email sent to seller',            meta: 'Apr 28, 2026 · automated' },
+      { cls: isLive ? 'done' : 'current', title: 'Listing went live on MLS', meta: isLive ? `May 1, 2026 · auto-published by ${l.tcName}` : 'Pending — docs outstanding' },
+      { cls: isUC   ? 'done' : '',        title: 'Offer received',            meta: isUC ? 'May 4, 2026' : 'Awaiting' },
+      { cls: l.status === 'closed' ? 'done' : '', title: 'Closed',           meta: l.status === 'closed' ? 'May 9, 2026' : 'Pending closing' },
+    ];
+    return events.map(e => `
+      <div class="fi-timeline-item">
+        <span class="fi-timeline-dot ${e.cls}"></span>
+        <div class="fi-timeline-title" style="${!e.cls ? 'color:var(--gray-400)' : ''}">${e.title}</div>
+        <div class="fi-timeline-meta">${e.meta}</div>
+      </div>`).join('');
+  }
+
+  function renderDocPanel(l) {
+    const statusCfg = {
+      done:    { label: 'Uploaded',           bg: '#dcfce7', color: '#166534', action: 'View',    onclick: '' },
+      pending: { label: 'Awaiting signature', bg: '#fef3c7', color: '#92400e', action: 'Remind',  onclick: '' },
+      missing: { label: 'Not uploaded',       bg: '#fee2e2', color: '#991b1b', action: 'Request', onclick: '' },
+    };
+    const isHoaNA = hoaNA.has(l.id);
+    const standardItems = ['contract','mls','photos','disclosure','hoa'].map(key => {
+      const m = docMeta[key];
+      if (key === 'hoa' && isHoaNA) {
+        return `<div class="fi-pdf-item">
+          <div class="fi-pdf-icon" style="background:#F5F6F8;color:#9AA0AC">PDF</div>
+          <div class="fi-pdf-info">
+            <div class="fi-pdf-name" style="color:#9AA0AC">${m.file}</div>
+            <div class="fi-pdf-meta">HOA Documents · Not required</div>
+          </div>
+          <span class="fi-pdf-status" style="background:#F5F6F8;color:#9AA0AC">Not required</span>
+          <button class="fi-checklist-action" onclick="markHOANA(${l.id}, false)">Undo</button>
+        </div>`;
+      }
+      const s = l.docs[key] || 'missing';
+      const cfg = statusCfg[s];
+      const actionOnclick = (cfg.action === 'Remind' || cfg.action === 'Request') ? `onclick="openDocReminder('${key}')"` : '';
+      const hoaToggle = key === 'hoa' && s === 'missing'
+        ? `<button class="fi-checklist-action" style="margin-right:4px;color:#9AA0AC;" onclick="markHOANA(${l.id}, true)">No HOA</button>`
+        : '';
+      return `<div class="fi-pdf-item">
+        <div class="fi-pdf-icon">PDF</div>
+        <div class="fi-pdf-info">
+          <div class="fi-pdf-name">${m.file}</div>
+          <div class="fi-pdf-meta">${m.label}${s === 'done' ? ' · ' + m.size : ''}</div>
+        </div>
+        <span class="fi-pdf-status" style="background:${cfg.bg};color:${cfg.color}">${cfg.label}</span>
+        ${hoaToggle}<button class="fi-checklist-action" ${actionOnclick}>${cfg.action}</button>
+      </div>`;
+    }).join('');
+
+    const extra = (uploadedDocs[l.id] || []).map(doc => `
+      <div class="fi-pdf-item">
+        <div class="fi-pdf-icon">PDF</div>
+        <div class="fi-pdf-info">
+          <div class="fi-pdf-name">${doc.name}</div>
+          <div class="fi-pdf-meta">${doc.fileName} · ${doc.size}</div>
+        </div>
+        <span class="fi-pdf-status" style="background:#dcfce7;color:#166534">Uploaded</span>
+        <button class="fi-checklist-action">View</button>
+      </div>`).join('');
+
+    const extraSection = (uploadedDocs[l.id] || []).length ? `
+      <div class="fi-drawer-block">
+        <h3 class="fi-drawer-block-title">Additional documents</h3>
+        <div class="fi-pdf-list">${extra}</div>
+      </div>` : '';
+
+    return `
+      <div class="fi-drawer-block">
+        <div class="fi-docs-upload-bar">
+          <h3 class="fi-drawer-block-title" style="margin:0">Transaction documents</h3>
+          <button class="fi-btn fi-btn-secondary" style="height:32px;padding:0 12px;font-size:12.5px;" onclick="openUploadModal()">
+            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+            Upload document
+          </button>
+        </div>
+        <div class="fi-pdf-list">${standardItems}</div>
+      </div>
+      ${extraSection}`;
+  }
+
+  function renderTimelinePanel(l) {
+    const isLive   = ['publish','under-contract','closed'].includes(l.status);
+    const isUC     = ['under-contract','closed'].includes(l.status);
+    const isClosed = l.status === 'closed';
+
+    const preContractEvents = [
+      { key:'purchased',         cls:'done',  title:'Listing purchased',           meta:`Apr 28, 2026 · ${l.seller}` },
+      { key:'tc_assigned',       cls:'done',  title:'TC assigned',                 meta:`Apr 28, 2026 · ${l.tcName}` },
+      { key:'onboarding',        cls:'done',  title:'Onboarding email sent',       meta:'Apr 28, 2026 · automated' },
+      { key:'listing_agreement', cls: l.docs.contract==='done' ? 'done':'current', title:'Listing agreement signed',    meta: l.docs.contract==='done' ? 'Apr 28, 2026 · via Zoho Sign' : 'Awaiting signature' },
+      { key:'mls_questionnaire', cls: l.docs.mls==='done' ? 'done' : l.docs.mls==='pending' ? 'current':'', title:'MLS questionnaire submitted', meta: l.docs.mls==='done' ? 'Apr 30, 2026' : 'Pending seller' },
+      { key:'photos',            cls: l.docs.photos==='done' ? 'done' : l.docs.photos==='pending' ? 'current':'', title:'Photos uploaded', meta: l.docs.photos==='done' ? `Apr 29, 2026 · ${docMeta.photos.size}` : 'Pending' },
+      { key:'disclosure',        cls: l.docs.disclosure==='done' ? 'done' : l.docs.disclosure==='pending' ? 'current':'', title:"Seller's disclosure signed", meta: l.docs.disclosure==='done' ? 'May 1, 2026' : l.docs.disclosure==='pending' ? 'Sent May 2 · awaiting signature' : 'Not yet sent' },
+      { key:'mls_live',          cls: isLive ? 'done':'current', title:'Listing went live on MLS', meta: isLive ? `May 1, 2026 · auto-published by ${l.tcName}` : 'Waiting on outstanding docs' },
+      { key:'offer',             cls: isUC ? 'done':'',          title:'Offer received',           meta: isUC ? 'May 4, 2026' : 'Pending' },
+      { key:'under_contract',    cls: isUC ? 'done':'',          title:'Accepted — under contract',meta: isUC ? 'May 5, 2026' : 'Triggered when offer accepted' },
+    ];
+
+    const cd  = contractDetails[l.id] || {};
+    const ins = fmtDate(cd.inspectionDeadline)   || 'Set in contract details';
+    const apr = fmtDate(cd.appraisalDeadline)    || 'Set in contract details';
+    const loa = fmtDate(cd.loanApprovalDeadline) || 'Set in contract details';
+    const clsDate = fmtDate(cd.closingDate)      || 'Set in contract details';
+
+    const contractEvents = isUC ? [
+      { key:'inspection',   cls: isClosed ? 'done':'current', title:'Inspection period open',   meta: isClosed ? `Completed — deadline was ${ins}` : `Active · deadline ${ins}` },
+      { key:'appraisal',    cls: isClosed ? 'done':'',        title:'Appraisal ordered',        meta: isClosed ? `Completed — deadline was ${apr}` : `Contingency deadline ${apr}` },
+      { key:'loan_approval',cls: isClosed ? 'done':'',        title:'Loan approval',            meta: isClosed ? `Approved — deadline was ${loa}`  : `Contingency deadline ${loa}` },
+      { key:'title_search', cls: isClosed ? 'done':'',        title:'Title search & clearance', meta: isClosed ? `Clear · ${cd.titleCompany||'title company'}` : `In progress${cd.titleCompany ? ' · ' + cd.titleCompany : ''}` },
+      { key:'ctc',          cls: isClosed ? 'done':'',        title:'Clear to close (CTC)',     meta: isClosed ? 'Received' : `Awaiting lender CTC${cd.lender ? ' · ' + cd.lender : ''}` },
+      { key:'walkthrough',  cls: isClosed ? 'done':'',        title:'Final walkthrough',        meta: isClosed ? 'Completed' : `Scheduled day before closing ${clsDate !== 'Set in contract details' ? '(' + clsDate + ')' : ''}` },
+      { key:'closing_disc', cls: isClosed ? 'done':'',        title:'Closing disclosure sent',  meta: 'Required 3 business days before closing (RESPA)' },
+    ] : [];
+
+    const closingEvent = [
+      { key:'closed', cls: isClosed ? 'done':'', title:'Closed', meta: isClosed ? `${clsDate} · funds disbursed` : `Target: ${clsDate}` },
+    ];
+
+    const attachIcon = `<svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48"/></svg>`;
+
+    const html = [...preContractEvents, ...contractEvents, ...closingEvent].map(e => `
+      <div class="fi-timeline-item">
+        <span class="fi-timeline-dot ${e.cls}"></span>
+        <div class="fi-timeline-content">
+          <div class="fi-timeline-title-row">
+            <div class="fi-timeline-title" style="${!e.cls ? 'color:var(--gray-400)' : ''}">${e.title}</div>
+            <button class="fi-tl-attach-btn" onclick="openTimelineUpload(${l.id},'${e.key}')" title="Attach document">${attachIcon}</button>
+          </div>
+          <div class="fi-timeline-meta">${e.meta}</div>
+          ${renderTimelineDocs(l.id, e.key)}
+        </div>
+      </div>`).join('');
+    return `<div class="fi-drawer-block"><h3 class="fi-drawer-block-title">Transaction timeline</h3><div class="fi-timeline">${html}</div></div>`;
+  }
+
+  function renderNotesList(id) {
+    const list = notesStore[id] || [];
+    if (!list.length) return `<div class="fi-note-item" style="color:#9AA0AC;font-size:var(--text-sm);text-align:center;padding:1.5rem 1rem;">No notes yet — add one below</div>`;
+    return list.map(n => `
+      <div class="fi-note-item">
+        <div class="fi-note-header"><span class="fi-note-author">${n.author}</span><span class="fi-note-date">${n.date}</span></div>
+        <div class="fi-note-body">${n.body}</div>
+      </div>`).join('');
+  }
+
+  function openDrawer(id, startTab) {
     const l = listings.find(x => x.id === id);
     if (!l) return;
+    document.getElementById('drawer').dataset.listingId = id;
     document.getElementById('drawer-title').textContent = l.address;
-    document.getElementById('drawer-subtitle').textContent = `${l.mlsId} · ${l.seller} · ${l.statusLabel}`;
-    document.getElementById('info-price').textContent = l.listPrice;
-    document.getElementById('info-state').textContent = l.state;
+    document.getElementById('info-price').textContent  = l.listPrice;
+    document.getElementById('info-state').textContent  = l.state;
+    document.getElementById('info-seller').textContent = l.seller;
+    document.getElementById('info-tc').textContent     = l.tcName;
+    const contractEl = document.getElementById('overview-contract');
+    if (['under-contract','closed'].includes(l.status)) {
+      contractEl.style.display = 'block';
+      contractEl.innerHTML = renderContractDetails(l);
+    } else {
+      contractEl.style.display = 'none';
+      contractEl.innerHTML = '';
+    }
+    document.getElementById('overview-checklist').innerHTML = renderOverviewChecklist(l.docs, hoaNA.has(id));
+    document.getElementById('overview-activity').innerHTML  = renderOverviewActivity(l);
+    document.getElementById('panel-documents').innerHTML    = renderDocPanel(l);
+    document.getElementById('panel-timeline').innerHTML     = renderTimelinePanel(l);
+    document.getElementById('panel-comms').innerHTML        = renderCommsPanel(l);
+    document.getElementById('panel-notes-list').innerHTML   = renderNotesList(id);
     document.getElementById('drawer').classList.add('open');
     document.getElementById('backdrop').classList.add('open');
+    switchDrawerTab(startTab || 'overview');
   }
+
+  function switchDrawerTab(name) {
+    const order = ['overview','documents','timeline','notes','comms'];
+    document.querySelectorAll('.fi-drawer-tab').forEach((tab, i) => tab.classList.toggle('active', order[i] === name));
+    order.forEach(p => {
+      const el = document.getElementById('panel-' + p);
+      if (el) el.classList.toggle('active', p === name);
+    });
+  }
+
   function closeDrawer() {
     document.getElementById('drawer').classList.remove('open');
     document.getElementById('backdrop').classList.remove('open');
   }
-  function updateBulk() {
-    const checked = document.querySelectorAll('.row-cb:checked').length;
-    document.getElementById('bulk-count').textContent = checked;
-    document.getElementById('bulk-bar').classList.toggle('show', checked > 0);
+
+  function saveNote() {
+    const id   = parseInt(document.getElementById('drawer').dataset.listingId);
+    const text = document.getElementById('note-input').value.trim();
+    if (!text) return;
+    if (!notesStore[id]) notesStore[id] = [];
+    notesStore[id].unshift({ author: 'You', date: 'Just now', body: text });
+    document.getElementById('panel-notes-list').innerHTML = renderNotesList(id);
+    document.getElementById('note-input').value = '';
+  }
+
+  const msgTemplates = {
+    live:     (n, a) => `Hi ${n.split(' ')[0]},\n\nGreat news — your listing at ${a} is now live on the MLS! Buyers can start viewing your property and we expect showing requests to come in shortly.\n\nLet us know if you have any questions.\n\nBest,\nYour Beycome TC`,
+    showing:  (n, a) => `Hi ${n.split(' ')[0]},\n\nA showing has been scheduled for your property at ${a}. We'll keep you updated on any buyer feedback after the visit.\n\nBest,\nYour Beycome TC`,
+    offer:    (n, a) => `Hi ${n.split(' ')[0]},\n\nExciting news — you've received an offer on ${a}! Your TC will reach out shortly to walk you through the details and next steps.\n\nBest,\nYour Beycome TC`,
+    contract: (n, a) => `Hi ${n.split(' ')[0]},\n\nCongratulations! Your property at ${a} is now under contract. We'll guide you through the remaining steps to a smooth closing.\n\nBest,\nYour Beycome TC`,
+    closing:  (n, a) => `Hi ${n.split(' ')[0]},\n\nYour closing for ${a} has been scheduled. We'll send you the full closing instructions and wire details separately.\n\nBest,\nYour Beycome TC`,
+    custom:   ()      => '',
+  };
+
+  function openUpdateModal(ctx) {
+    const id = parseInt(document.getElementById('drawer').dataset.listingId);
+    const l  = listings.find(x => x.id === id);
+    if (!l) return;
+    emailCtx = ctx || { role: 'seller' };
+    emailAttachment = null;
+    document.getElementById('modal-attach-row').innerHTML =
+      `<input type="file" id="modal-attach-input" style="display:none" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" onchange="handleModalAttach(event)">
+       <button class="fi-modal-attach-btn" onclick="document.getElementById('modal-attach-input').click()">
+         <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48"/></svg>
+         Attach file
+       </button>`;
+    const cd = contractDetails[id] || {};
+    const isSeller = emailCtx.role === 'seller';
+    document.getElementById('update-type-row').style.display   = isSeller ? '' : 'none';
+    document.getElementById('update-subject-row').style.display = isSeller ? 'none' : '';
+    document.getElementById('chip-sms').style.display = isSeller ? '' : 'none';
+    let toName = l.seller, toEmail = l.sellerEmail;
+    if (emailCtx.role === 'title') {
+      toName  = cd.titleCompany  || 'Title Company';
+      toEmail = cd.titleContact  || '';
+      document.getElementById('update-subject').value = `Title update — ${l.address}`;
+      document.getElementById('update-message').value = `Hi ${toName},\n\nWe are reaching out regarding the transaction at ${l.address}. Could you please provide a status update?\n\nThank you,\nBeycome TC`;
+    } else if (emailCtx.role === 'lender') {
+      toName  = cd.lender        || 'Lender';
+      toEmail = cd.lenderContact || '';
+      document.getElementById('update-subject').value = `Loan status request — ${l.address}`;
+      document.getElementById('update-message').value = `Hi ${toName},\n\nCould you please provide an update on loan status for ${l.address}?\n\nThank you,\nBeycome TC`;
+    } else {
+      document.getElementById('update-type').value = 'live';
+      document.getElementById('update-message').value = msgTemplates.live(l.seller, l.address);
+    }
+    document.getElementById('modal-to-name').textContent  = toName;
+    document.getElementById('modal-to-email').textContent = toEmail ? '· ' + toEmail : '';
+    document.getElementById('update-modal-title').textContent = isSeller ? 'Send seller update' : `Email ${emailCtx.role === 'title' ? 'title company' : 'lender'}`;
+    document.getElementById('chip-email').classList.add('on');
+    document.getElementById('chip-sms').classList.remove('on');
+    document.getElementById('update-modal').classList.add('open');
+  }
+
+  function openContactEmail(listingId, role) {
+    document.getElementById('drawer').dataset.listingId = listingId;
+    openUpdateModal({ role });
+  }
+
+  function closeUpdateModal() {
+    document.getElementById('update-modal').classList.remove('open');
+  }
+
+  function handleModalAttach(e) {
+    emailAttachment = e.target.files[0];
+    if (!emailAttachment) return;
+    const row = document.getElementById('modal-attach-row');
+    row.innerHTML = `
+      <div class="fi-modal-attach-chip">
+        <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48"/></svg>
+        ${emailAttachment.name}
+        <button class="fi-modal-attach-x" onclick="removeModalAttach()">
+          <svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>`;
+  }
+
+  function removeModalAttach() {
+    emailAttachment = null;
+    const row = document.getElementById('modal-attach-row');
+    row.innerHTML = `
+      <input type="file" id="modal-attach-input" style="display:none" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" onchange="handleModalAttach(event)">
+      <button class="fi-modal-attach-btn" onclick="document.getElementById('modal-attach-input').click()">
+        <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48"/></svg>
+        Attach file
+      </button>`;
+  }
+
+  function refreshMessage() {
+    const id   = parseInt(document.getElementById('drawer').dataset.listingId);
+    const l    = listings.find(x => x.id === id);
+    const type = document.getElementById('update-type').value;
+    document.getElementById('update-message').value = msgTemplates[type] ? msgTemplates[type](l.seller, l.address) : '';
+  }
+
+  function toggleChip(type) {
+    document.getElementById('chip-' + type).classList.toggle('on');
+  }
+
+  function sendSellerUpdate() {
+    const id  = parseInt(document.getElementById('drawer').dataset.listingId);
+    const l   = listings.find(x => x.id === id);
+    if (!l) return;
+    const ctx    = emailCtx || { role: 'seller' };
+    const isSeller = ctx.role === 'seller';
+    const cd     = contractDetails[id] || {};
+    const toName  = isSeller ? l.seller : ctx.role === 'title' ? (cd.titleCompany || 'Title Company') : (cd.lender || 'Lender');
+    const toEmail = isSeller ? l.sellerEmail : ctx.role === 'title' ? (cd.titleContact || '') : (cd.lenderContact || '');
+    const subject = isSeller
+      ? (document.getElementById('update-type').options[document.getElementById('update-type').selectedIndex]?.text || 'Update')
+      : (document.getElementById('update-subject').value || 'Follow-up');
+    const body = document.getElementById('update-message').value;
+    const now  = new Date().toLocaleDateString('en-US', { month:'short', day:'numeric', year:'numeric' }) + ' · ' + new Date().toLocaleTimeString('en-US', { hour:'numeric', minute:'2-digit' });
+    if (!emailLog[id]) emailLog[id] = [];
+    emailLog[id].unshift({ role: ctx.role, to: toName, toEmail, subject, body, date: now, direction: 'sent', attachment: emailAttachment?.name });
+    emailAttachment = null;
+    emailCtx = null;
+    if (document.getElementById('panel-comms').classList.contains('active')) {
+      document.getElementById('panel-comms').innerHTML = renderCommsPanel(l);
+    }
+    closeUpdateModal();
+  }
+
+  function renderCommsPanel(l) {
+    const log = emailLog[l.id] || [];
+    const roleLabel = { seller: 'Seller', title: 'Title Company', lender: 'Lender' };
+    const groups = ['seller','title','lender'];
+    const paperclipSvg = `<svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48"/></svg>`;
+    const cd = contractDetails[l.id] || {};
+
+    let html = `<div class="fi-comms-compose">`;
+    if (['under-contract','closed'].includes(l.status)) {
+      if (cd.titleCompany) html += `<button class="fi-btn fi-btn-secondary" style="height:30px;padding:0 10px;font-size:12px;" onclick="openContactEmail(${l.id},'title')">Email title</button>`;
+      if (cd.lender)       html += `<button class="fi-btn fi-btn-secondary" style="height:30px;padding:0 10px;font-size:12px;" onclick="openContactEmail(${l.id},'lender')">Email lender</button>`;
+    }
+    html += `<button class="fi-btn fi-btn-primary" style="height:30px;padding:0 10px;font-size:12px;" onclick="openUpdateModal({role:'seller'})">
+      <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+      Email seller</button></div>`;
+
+    if (!log.length) {
+      return html + `<div class="fi-comms-empty">No emails yet for this listing.</div>`;
+    }
+
+    groups.forEach(role => {
+      const items = log.filter(e => e.role === role);
+      if (!items.length) return;
+      html += `<div class="fi-comms-group"><div class="fi-comms-group-label">${roleLabel[role]}</div>`;
+      items.forEach(e => {
+        const preview = e.body.replace(/\n/g, ' ').slice(0, 90) + (e.body.length > 90 ? '…' : '');
+        html += `<div class="fi-email-item ${e.direction}">
+          <div class="fi-email-item-header">
+            <div class="fi-email-item-subject">${e.subject}</div>
+            <div class="fi-email-item-date">${e.date}</div>
+          </div>
+          <div class="fi-email-item-preview">${preview}</div>
+          <div class="fi-email-item-foot">
+            <span class="fi-email-badge ${e.direction}">${e.direction === 'sent' ? 'Sent' : 'Received'}</span>
+            <span style="font-size:0.6875rem;color:#9AA0AC">${e.direction === 'sent' ? 'To' : 'From'}: ${e.to}</span>
+            ${e.attachment ? `<span class="fi-email-attach-note">${paperclipSvg}${e.attachment}</span>` : ''}
+          </div>
+        </div>`;
+      });
+      html += `</div>`;
+    });
+    return html;
+  }
+
+let actionsListingId = null;
+
+  function toggleActionsMenu(e, id) {
+    e.stopPropagation();
+    const dd = document.getElementById('actions-dropdown');
+    const btn = e.currentTarget;
+    const rect = btn.getBoundingClientRect();
+    const isOpen = dd.classList.contains('open') && actionsListingId === id;
+    closeActionsMenu();
+    if (isOpen) return;
+    actionsListingId = id;
+    dd.style.top  = (rect.bottom + 4) + 'px';
+    dd.style.left = rect.left + 'px';
+    // flip left if overflows right edge
+    const ddW = 210;
+    if (rect.left + ddW > window.innerWidth - 12) {
+      dd.style.left = (rect.right - ddW) + 'px';
+    }
+    dd.classList.add('open');
+  }
+
+  function closeActionsMenu() {
+    document.getElementById('actions-dropdown').classList.remove('open');
+    actionsListingId = null;
+  }
+
+  let reassignListingId = null;
+  let selectedTc        = null;
+
+  function openReassignModal(id) {
+    reassignListingId = id;
+    const l = listings.find(x => x.id === id);
+    selectedTc = l.tc;
+    document.getElementById('reassign-reason').value = '';
+    document.querySelectorAll('.fi-tc-option').forEach(opt => {
+      const isSelected = opt.dataset.tc === l.tc;
+      opt.classList.toggle('selected', isSelected);
+    });
+    document.getElementById('reassign-modal').classList.add('open');
+  }
+
+  function selectTC(el) {
+    document.querySelectorAll('.fi-tc-option').forEach(o => o.classList.remove('selected'));
+    el.classList.add('selected');
+    selectedTc = el.dataset.tc;
+  }
+
+  function saveReassign() {
+    if (!reassignListingId || !selectedTc) return;
+    const l       = listings.find(x => x.id === reassignListingId);
+    const opt     = document.querySelector(`.fi-tc-option[data-tc="${selectedTc}"]`);
+    const newName = opt ? opt.dataset.name : selectedTc;
+    const reason  = document.getElementById('reassign-reason').value.trim();
+    const prev    = l.tcName;
+    l.tc     = selectedTc;
+    l.tcName = newName;
+    if (!notesStore[reassignListingId]) notesStore[reassignListingId] = [];
+    notesStore[reassignListingId].unshift({
+      author: 'System',
+      date: 'Just now',
+      body: `TC reassigned from ${prev} → ${newName}${reason ? ' · ' + reason : ''}`
+    });
+    renderRows();
+    renderKanban();
+    if (document.getElementById('drawer').dataset.listingId == reassignListingId) {
+      document.getElementById('info-tc').textContent = newName;
+      document.getElementById('panel-notes-list').innerHTML = renderNotesList(reassignListingId);
+    }
+    closeReassignModal();
+  }
+
+  function closeReassignModal() {
+    document.getElementById('reassign-modal').classList.remove('open');
+    reassignListingId = null;
+    selectedTc = null;
+  }
+
+  function actionsCmd(cmd) {
+    const id = actionsListingId;
+    closeActionsMenu();
+    if (!id) return;
+    const l = listings.find(x => x.id === id);
+    if (!l) return;
+    if (cmd === 'notes')     { openDrawer(id, 'notes');     return; }
+    if (cmd === 'timeline')  { openDrawer(id, 'timeline');  return; }
+    if (cmd === 'documents') { openDrawer(id, 'documents'); return; }
+    if (cmd === 'edit')      { openDrawer(id, 'overview');  return; }
+    if (cmd === 'view')      { openDrawer(id);              return; }
+    if (cmd === 'reassign')  { openReassignModal(id);       return; }
+    if (cmd.startsWith('status-')) {
+      const newStatus = cmd.replace('status-', '');
+      const statusLabels = { 'pending':'Pending','publish':'Publish','under-contract':'Under Contract','closed':'Closed','cancelled':'Cancelled' };
+      l.status = newStatus;
+      l.statusLabel = statusLabels[newStatus] || newStatus;
+      renderRows();
+      renderKanban();
+    }
   }
 
   renderRows();
   renderKanban();
-  document.addEventListener('change', e => { if (e.target.classList.contains('row-cb')) updateBulk(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
-  document.querySelectorAll('.fi-drawer-tab').forEach(tab => {
-    tab.addEventListener('click', () => {
-      document.querySelectorAll('.fi-drawer-tab').forEach(t => t.classList.remove('active'));
-      tab.classList.add('active');
-    });
+  document.addEventListener('click', e => { if (!e.target.closest('#actions-dropdown') && !e.target.closest('.fi-actions-btn')) closeActionsMenu(); });
+  window.addEventListener('scroll', closeActionsMenu, true);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeDrawer(); closeUpdateModal(); closeUploadModal(); closeContractModal(); closeActionsMenu(); closeReassignModal(); } });
+  document.querySelectorAll('.fi-drawer-tab').forEach((tab, i) => {
+    const panels = ['overview','documents','timeline','notes','comms'];
+    tab.addEventListener('click', () => switchDrawerTab(panels[i]));
   });
 </script>
 
