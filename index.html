@@ -298,7 +298,13 @@
   .fi-email-item-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.5rem; margin-bottom: 3px; }
   .fi-email-item-subject { font-size: var(--text-sm); font-weight: 600; color: #0F1115; }
   .fi-email-item-date { font-size: 0.6875rem; color: #9AA0AC; white-space: nowrap; flex-shrink: 0; }
+  .fi-email-item { cursor: pointer; }
   .fi-email-item-preview { font-size: var(--text-xs); color: #6B7180; line-height: 1.5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  .fi-email-body { display: none; font-size: var(--text-xs); color: #374151; line-height: 1.7; white-space: pre-wrap; margin-top: 8px; padding-top: 8px; border-top: 1px solid #ECEEF2; }
+  .fi-email-item.expanded .fi-email-item-preview { display: none; }
+  .fi-email-item.expanded .fi-email-body { display: block; }
+  .fi-email-chevron { flex-shrink: 0; color: #9AA0AC; transition: transform 160ms; }
+  .fi-email-item.expanded .fi-email-chevron { transform: rotate(180deg); }
   .fi-email-item-foot { display: flex; align-items: center; gap: 6px; margin-top: 6px; }
   .fi-email-badge { font-size: 0.625rem; font-weight: 700; padding: 2px 7px; border-radius: 9999px; }
   .fi-email-badge.sent { background: #EEF1FE; color: #5E74F2; }
@@ -646,7 +652,8 @@
         <div style="font-size:0.6875rem;font-weight:700;color:#9AA0AC;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.75rem;">Title company</div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;">
           <div><label class="fi-field-label">Company name</label><input class="fi-field-input" type="text" id="cd-titleCompany" placeholder="e.g. First American Title"></div>
-          <div><label class="fi-field-label">Phone / Email</label><input class="fi-field-input" type="text" id="cd-titleContact" placeholder="Contact info"></div>
+          <div><label class="fi-field-label">Phone</label><input class="fi-field-input" type="tel" id="cd-titlePhone" placeholder="(555) 000-0000"></div>
+          <div style="grid-column:1/-1"><label class="fi-field-label">Email</label><input class="fi-field-input" type="email" id="cd-titleEmail" placeholder="title@company.com"></div>
         </div>
       </div>
 
@@ -1363,7 +1370,8 @@
           <div class="fi-info-item">
             <div class="label">Title company</div>
             <div class="value">${v(cd.titleCompany)}</div>
-            ${cd.titleContact ? `<div style="font-size:0.6875rem;color:#9AA0AC;margin-top:2px;">${cd.titleContact}</div>` : ''}
+            ${cd.titlePhone ? `<div style="font-size:0.6875rem;color:#9AA0AC;margin-top:2px;">${cd.titlePhone}</div>` : ''}
+            ${cd.titleEmail ? `<div style="font-size:0.6875rem;color:#9AA0AC;margin-top:1px;">${cd.titleEmail}</div>` : ''}
             ${cd.titleCompany ? `<button class="fi-contact-email-btn" onclick="openContactEmail(${l.id},'title')"><svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>Email</button>` : ''}
           </div>
           <div class="fi-info-item">
@@ -1437,7 +1445,7 @@
     ['contractDate','closingDate','inspectionDeadline','appraisalDeadline','loanApprovalDeadline'].forEach(k => {
       document.getElementById('cd-' + k).value = cd[k] || '';
     });
-    ['titleCompany','titleContact','lender','lenderContact','buyerAgent','buyerBrokerage','buyerPhone','buyerEmail'].forEach(k => {
+    ['titleCompany','titlePhone','titleEmail','lender','lenderContact','buyerAgent','buyerBrokerage','buyerPhone','buyerEmail'].forEach(k => {
       document.getElementById('cd-' + k).value = cd[k] || '';
     });
     document.getElementById('contract-modal').classList.add('open');
@@ -1597,7 +1605,8 @@
       appraisalDeadline:    document.getElementById('cd-appraisalDeadline').value,
       loanApprovalDeadline: document.getElementById('cd-loanApprovalDeadline').value,
       titleCompany:         document.getElementById('cd-titleCompany').value,
-      titleContact:         document.getElementById('cd-titleContact').value,
+      titlePhone:           document.getElementById('cd-titlePhone').value,
+      titleEmail:           document.getElementById('cd-titleEmail').value,
       lender:               document.getElementById('cd-lender').value,
       lenderContact:        document.getElementById('cd-lenderContact').value,
       buyerAgent:           document.getElementById('cd-buyerAgent').value,
@@ -2101,7 +2110,7 @@
     const isSeller = ctx.role === 'seller';
     const cd     = contractDetails[id] || {};
     const toName  = isSeller ? l.seller : ctx.role === 'title' ? (cd.titleCompany || 'Title Company') : (cd.lender || 'Lender');
-    const toEmail = isSeller ? l.sellerEmail : ctx.role === 'title' ? (cd.titleContact || '') : (cd.lenderContact || '');
+    const toEmail = isSeller ? l.sellerEmail : ctx.role === 'title' ? (cd.titleEmail || '') : (cd.lenderContact || '');
     const subject = isSeller
       ? (document.getElementById('update-type').options[document.getElementById('update-type').selectedIndex]?.text || 'Update')
       : (document.getElementById('update-subject').value || 'Follow-up');
@@ -2137,21 +2146,28 @@
       return html + `<div class="fi-comms-empty">No emails yet for this listing.</div>`;
     }
 
+    const chevron = `<svg class="fi-email-chevron" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>`;
     groups.forEach(role => {
       const items = log.filter(e => e.role === role);
       if (!items.length) return;
       html += `<div class="fi-comms-group"><div class="fi-comms-group-label">${roleLabel[role]}</div>`;
-      items.forEach(e => {
+      items.forEach((e, i) => {
+        const itemId = `email-${l.id}-${role}-${i}`;
         const preview = e.body.replace(/\n/g, ' ').slice(0, 90) + (e.body.length > 90 ? '…' : '');
-        html += `<div class="fi-email-item ${e.direction}">
+        const fullBody = e.body.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+        html += `<div class="fi-email-item ${e.direction}" id="${itemId}" onclick="toggleEmail('${itemId}')">
           <div class="fi-email-item-header">
             <div class="fi-email-item-subject">${e.subject}</div>
-            <div class="fi-email-item-date">${e.date}</div>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <div class="fi-email-item-date">${e.date}</div>
+              ${chevron}
+            </div>
           </div>
           <div class="fi-email-item-preview">${preview}</div>
+          <div class="fi-email-body">${fullBody}</div>
           <div class="fi-email-item-foot">
             <span class="fi-email-badge ${e.direction}">${e.direction === 'sent' ? 'Sent' : 'Received'}</span>
-            <span style="font-size:0.6875rem;color:#9AA0AC">${e.direction === 'sent' ? 'To' : 'From'}: ${e.to}</span>
+            <span style="font-size:0.6875rem;color:#9AA0AC">${e.direction === 'sent' ? 'To' : 'From'}: ${e.to}${e.toEmail ? ` &lt;${e.toEmail}&gt;` : ''}</span>
             ${e.attachment ? `<span class="fi-email-attach-note">${paperclipSvg}${e.attachment}</span>` : ''}
           </div>
         </div>`;
@@ -2159,6 +2175,10 @@
       html += `</div>`;
     });
     return html;
+  }
+
+  function toggleEmail(id) {
+    document.getElementById(id)?.classList.toggle('expanded');
   }
 
 let actionsListingId = null;
