@@ -125,9 +125,13 @@
   .av.unassigned { background: var(--gray-100); color: var(--gray-500); border: 1px dashed var(--gray-300); }
   .fi-tc-name { font-size: var(--text-xs); color: var(--gray-700); font-weight: 500; }
 
-  .fi-next-action { font-size: var(--text-xs); color: var(--gray-700); }
+  .fi-next-action { font-size: var(--text-xs); color: var(--gray-700); display: flex; align-items: flex-start; gap: 6px; }
+  .fi-next-action-text { flex: 1; }
   .fi-next-action .due-today { color: var(--color-amber); font-weight: 600; display: block; margin-top: 1px; font-size: 0.6875rem; }
   .fi-next-action .overdue { color: var(--color-red); font-weight: 700; display: block; margin-top: 1px; font-size: 0.6875rem; }
+  .fi-na-edit-btn { opacity: 0; flex-shrink: 0; width: 20px; height: 20px; border: 1px solid #ECEEF2; background: #fff; border-radius: 5px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; color: #6B7180; transition: opacity 80ms, background 80ms; padding: 0; margin-top: -1px; }
+  .fi-ta tbody tr:hover .fi-na-edit-btn { opacity: 1; }
+  .fi-na-edit-btn:hover { background: #F5F6F8; color: #0F1115; }
 
   .fi-row-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; position: relative; }
   .fi-row-action-icons { display: inline-flex; align-items: center; gap: 2px; }
@@ -559,6 +563,15 @@
           <div class="fi-info-item"><div class="label">TC assigned</div><div class="value" id="info-tc">—</div></div>
           <div class="fi-info-item"><div class="label">Package</div><div class="value">Concierge — $999</div></div>
           <div class="fi-info-item"><div class="label">Title prepaid</div><div class="value">Yes — $499</div></div>
+          <div class="fi-info-item" style="grid-column:1/-1">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:2px;">
+              <div class="label">Next action</div>
+              <button class="fi-na-edit-btn" style="opacity:1;margin:0;" onclick="openNextActionModal(parseInt(document.getElementById('drawer').dataset.listingId),event)" title="Edit next action">
+                <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536M9 13l6.586-6.586a2 2 0 112.828 2.828L11.828 15.828a2 2 0 01-1.414.586H9v-2a2 2 0 01.586-1.414z"/></svg>
+              </button>
+            </div>
+            <div class="value" id="info-next-action">—</div>
+          </div>
         </div>
       </div>
       <div id="overview-contract" style="display:none"></div>
@@ -660,6 +673,41 @@
     <div class="fi-upload-box-footer">
       <button class="fi-btn fi-btn-secondary" onclick="closeContractModal()">Cancel</button>
       <button class="fi-btn fi-btn-primary" onclick="saveContractDetails()">Save details</button>
+    </div>
+  </div>
+</div>
+
+<div class="fi-upload-modal" id="next-action-modal">
+  <div class="fi-upload-box" style="width:420px">
+    <div class="fi-upload-box-header">
+      <h3 class="fi-upload-box-title">Edit Next Action</h3>
+      <button class="fi-drawer-close" onclick="closeNextActionModal()">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="fi-upload-box-body" style="gap:1rem">
+      <div>
+        <label class="fi-field-label" for="na-action">Next action</label>
+        <input class="fi-field-input" type="text" id="na-action" placeholder="e.g. Follow up: HOA docs">
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem">
+        <div>
+          <label class="fi-field-label" for="na-due">Status</label>
+          <select class="fi-field-input" id="na-due" style="appearance:none;background-image:url('data:image/svg+xml,%3Csvg width=\'10\' height=\'6\' viewBox=\'0 0 10 6\' fill=\'none\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cpath d=\'M1 1l4 4 4-4\' stroke=\'%236B7180\' stroke-width=\'1.5\' stroke-linecap=\'round\' stroke-linejoin=\'round\'/%3E%3C/svg%3E');background-repeat:no-repeat;background-position:right 10px center;padding-right:28px;cursor:pointer;">
+            <option value="">Upcoming</option>
+            <option value="today">Due today</option>
+            <option value="overdue">Overdue</option>
+          </select>
+        </div>
+        <div>
+          <label class="fi-field-label" for="na-note">Note</label>
+          <input class="fi-field-input" type="text" id="na-note" placeholder="e.g. Today at 3pm">
+        </div>
+      </div>
+    </div>
+    <div class="fi-upload-box-footer">
+      <button class="fi-btn fi-btn-secondary" onclick="closeNextActionModal()">Cancel</button>
+      <button class="fi-btn fi-btn-primary" onclick="saveNextAction()">Save</button>
     </div>
   </div>
 </div>
@@ -782,6 +830,77 @@
     <div class="uc-footer">
       <button class="fi-btn fi-btn-secondary" onclick="closeUCModal()">Cancel</button>
       <button class="fi-btn fi-btn-primary" onclick="saveUCModal()">Submit</button>
+    </div>
+  </div>
+</div>
+
+<div class="uc-overlay" id="closed-modal">
+  <div class="uc-box">
+    <div class="uc-header">
+      <div>
+        <h3 class="uc-title">Mark as Closed</h3>
+        <p class="uc-subtitle">Confirm the final details to close out this transaction.</p>
+      </div>
+      <button class="fi-drawer-close" onclick="closeClosedModal()">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="uc-body">
+
+      <!-- Section 1: Closing Details -->
+      <div class="uc-section">
+        <div class="uc-section-head">
+          <p class="uc-section-title">Closing Details</p>
+        </div>
+        <div class="uc-section-body">
+          <div class="uc-grid-2">
+            <div>
+              <label class="uc-label">Actual Closing Date <span class="req">*</span></label>
+              <input class="uc-input" type="date" id="cl-closingDate">
+            </div>
+            <div>
+              <label class="uc-label">Final Sale Price <span class="req">*</span></label>
+              <div class="uc-price-wrap">
+                <span class="uc-price-prefix">$</span>
+                <input class="uc-price-input" type="number" id="cl-salePrice" placeholder="0">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 2: Documents -->
+      <div class="uc-section">
+        <div class="uc-section-head">
+          <p class="uc-section-title">Documents</p>
+          <p class="uc-section-sub">Upload closing disclosure and any final docs</p>
+        </div>
+        <div class="uc-section-body">
+          <input type="file" id="cl-file-input" style="display:none" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" multiple onchange="handleClosedDocsSelect(event)">
+          <div class="uc-dropzone" id="cl-dropzone" onclick="document.getElementById('cl-file-input').click()">
+            <div class="uc-dropzone-icon">
+              <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+            </div>
+            <div class="uc-dropzone-label" id="cl-dropzone-label">Click to upload or drag & drop</div>
+            <div class="uc-dropzone-hint">PDF, Word, JPG or PNG</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 3: Notes -->
+      <div class="uc-section">
+        <div class="uc-section-head">
+          <p class="uc-section-title">Notes</p>
+        </div>
+        <div class="uc-section-body">
+          <textarea class="uc-textarea" id="cl-notes" placeholder="Any closing notes or follow-up items..."></textarea>
+        </div>
+      </div>
+
+    </div>
+    <div class="uc-footer">
+      <button class="fi-btn fi-btn-secondary" onclick="closeClosedModal()">Cancel</button>
+      <button class="fi-btn fi-btn-primary" onclick="saveClosedModal()">Mark as Closed</button>
     </div>
   </div>
 </div>
@@ -1055,12 +1174,17 @@
     const pct = Math.min(100, Math.round((dom/total)*100));
     return `<div class="fi-dom"><div class="fi-dom-bar"><div class="fi-dom-bar-fill ${klass}" style="width:${pct}%"></div></div><span class="fi-dom-text">${dom}d</span></div>`;
   }
-  function nextActionCell(action, due, note) {
+  function nextActionCell(l) {
     let extra = '';
-    if (due === 'overdue') extra = `<span class="overdue">${note}</span>`;
-    else if (due === 'today') extra = `<span class="due-today">${note}</span>`;
-    else if (note) extra = `<div style="color:var(--gray-500);font-size:0.6875rem;margin-top:1px;">${note}</div>`;
-    return `<div class="fi-next-action">${action}${extra}</div>`;
+    if (l.nextDue === 'overdue') extra = `<span class="overdue">${l.nextNote}</span>`;
+    else if (l.nextDue === 'today') extra = `<span class="due-today">${l.nextNote}</span>`;
+    else if (l.nextNote) extra = `<div style="color:var(--gray-500);font-size:0.6875rem;margin-top:1px;">${l.nextNote}</div>`;
+    return `<div class="fi-next-action">
+      <div class="fi-next-action-text">${l.nextAction}${extra}</div>
+      <button class="fi-na-edit-btn" onclick="openNextActionModal(${l.id},event)" title="Edit next action">
+        <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536M9 13l6.586-6.586a2 2 0 112.828 2.828L11.828 15.828a2 2 0 01-1.414.586H9v-2a2 2 0 01.586-1.414z"/></svg>
+      </button>
+    </div>`;
   }
 
   let activeFilter = 'all';
@@ -1151,7 +1275,7 @@
         <td>${docChips(l.docs, hoaNA.has(l.id))}</td>
         <td>${tcAv(l.tc, l.tcName)}</td>
         <td>${domBar(l.dom, l.domTotal, l.domClass)}</td>
-        <td>${nextActionCell(l.nextAction, l.nextDue, l.nextNote)}</td>
+        <td>${nextActionCell(l)}</td>
         <td onclick="event.stopPropagation()">
           <div class="fi-row-actions">
             <button class="fi-actions-btn" onclick="toggleActionsMenu(event,${l.id})">
@@ -1270,6 +1394,43 @@
     </div>`;
   }
 
+  function openNextActionModal(id, event) {
+    if (event) event.stopPropagation();
+    const l = listings.find(x => x.id === id);
+    document.getElementById('next-action-modal').dataset.listingId = id;
+    document.getElementById('na-action').value = l.nextAction || '';
+    document.getElementById('na-due').value    = l.nextDue    || '';
+    document.getElementById('na-note').value   = l.nextNote   || '';
+    document.getElementById('next-action-modal').classList.add('open');
+  }
+
+  function closeNextActionModal() {
+    document.getElementById('next-action-modal').classList.remove('open');
+  }
+
+  function saveNextAction() {
+    const id = parseInt(document.getElementById('next-action-modal').dataset.listingId);
+    const l  = listings.find(x => x.id === id);
+    l.nextAction = document.getElementById('na-action').value.trim();
+    l.nextDue    = document.getElementById('na-due').value;
+    l.nextNote   = document.getElementById('na-note').value.trim();
+    renderRows();
+    // refresh drawer info-next-action if open on this listing
+    if (document.getElementById('drawer').dataset.listingId == id) {
+      document.getElementById('info-next-action').innerHTML = nextActionDrawerText(l);
+    }
+    closeNextActionModal();
+  }
+
+  function nextActionDrawerText(l) {
+    if (!l.nextAction) return '—';
+    let badge = '';
+    if (l.nextDue === 'overdue') badge = ` <span style="color:var(--color-red);font-weight:700;font-size:0.6875rem;">${l.nextNote||'Overdue'}</span>`;
+    else if (l.nextDue === 'today') badge = ` <span style="color:var(--color-amber);font-weight:600;font-size:0.6875rem;">${l.nextNote||'Today'}</span>`;
+    else if (l.nextNote) badge = ` <span style="color:var(--gray-500);font-size:0.6875rem;">${l.nextNote}</span>`;
+    return l.nextAction + badge;
+  }
+
   function openContractModal(id) {
     const cd = contractDetails[id] || {};
     document.getElementById('contract-modal').dataset.listingId = id;
@@ -1280,6 +1441,69 @@
       document.getElementById('cd-' + k).value = cd[k] || '';
     });
     document.getElementById('contract-modal').classList.add('open');
+  }
+
+  let clFiles = [];
+
+  function openClosedModal(id) {
+    const el = document.getElementById('closed-modal');
+    el.dataset.listingId = id;
+    document.getElementById('cl-closingDate').value = '';
+    document.getElementById('cl-salePrice').value   = '';
+    document.getElementById('cl-notes').value       = '';
+    const dz = document.getElementById('cl-dropzone');
+    dz.classList.remove('has-file');
+    document.getElementById('cl-dropzone-label').textContent = 'Click to upload or drag & drop';
+    document.getElementById('cl-file-input').value = '';
+    clFiles = [];
+    el.classList.add('open');
+  }
+
+  function closeClosedModal() {
+    document.getElementById('closed-modal').classList.remove('open');
+  }
+
+  function handleClosedDocsSelect(e) {
+    clFiles = Array.from(e.target.files);
+    if (!clFiles.length) return;
+    const dz = document.getElementById('cl-dropzone');
+    dz.classList.add('has-file');
+    document.getElementById('cl-dropzone-label').innerHTML =
+      clFiles.length === 1
+        ? `<span style="color:#5E74F2;font-weight:600;">${clFiles[0].name}</span>`
+        : `<span style="color:#5E74F2;font-weight:600;">${clFiles.length} files selected</span>`;
+  }
+
+  function saveClosedModal() {
+    const id = parseInt(document.getElementById('closed-modal').dataset.listingId);
+    const l  = listings.find(x => x.id === id);
+    if (!contractDetails[id]) contractDetails[id] = {};
+    Object.assign(contractDetails[id], {
+      actualClosingDate: document.getElementById('cl-closingDate').value,
+      finalSalePrice:    document.getElementById('cl-salePrice').value,
+      closingNotes:      document.getElementById('cl-notes').value,
+    });
+    if (clFiles.length) {
+      if (!specialDocs[id]) specialDocs[id] = {};
+      clFiles.forEach((f, i) => {
+        const bytes = f.size;
+        const size  = bytes > 1024*1024 ? (bytes/(1024*1024)).toFixed(1)+' MB' : (bytes/1024).toFixed(0)+' KB';
+        specialDocs[id][i === 0 ? 'closing_disclosure' : `closing_doc_${i}`] = { name: f.name, fileName: f.name, size, date: 'Just now' };
+      });
+    }
+    clFiles = [];
+    l.status      = 'closed';
+    l.statusLabel = 'Closed';
+    renderRows();
+    renderKanban();
+    if (document.getElementById('drawer').dataset.listingId == id) {
+      const contractEl = document.getElementById('overview-contract');
+      if (contractEl) { contractEl.style.display = 'block'; contractEl.innerHTML = renderContractDetails(l); }
+      document.getElementById('overview-checklist').innerHTML = renderOverviewChecklist(l, hoaNA.has(id));
+      document.getElementById('panel-timeline').innerHTML = renderTimelinePanel(l);
+      document.getElementById('panel-comms').innerHTML   = renderCommsPanel(l);
+    }
+    closeClosedModal();
   }
 
   function openContractModalForUC(id) {
@@ -1730,7 +1954,8 @@
     document.getElementById('info-price').textContent  = l.listPrice;
     document.getElementById('info-state').textContent  = l.state;
     document.getElementById('info-seller').textContent = l.seller;
-    document.getElementById('info-tc').textContent     = l.tcName;
+    document.getElementById('info-tc').textContent          = l.tcName;
+    document.getElementById('info-next-action').innerHTML    = nextActionDrawerText(l);
     const contractEl = document.getElementById('overview-contract');
     if (['under-contract','closed'].includes(l.status)) {
       contractEl.style.display = 'block';
@@ -2026,6 +2251,7 @@ let actionsListingId = null;
     if (cmd === 'view')      { openDrawer(id);              return; }
     if (cmd === 'reassign')  { openReassignModal(id);       return; }
     if (cmd === 'status-under-contract') { openContractModalForUC(id); return; }
+    if (cmd === 'status-closed') { openClosedModal(id); return; }
     if (cmd.startsWith('status-')) {
       const newStatus = cmd.replace('status-', '');
       const statusLabels = { 'pending':'Pending','publish':'Publish','under-contract':'Under Contract','closed':'Closed','cancelled':'Cancelled' };
@@ -2040,7 +2266,7 @@ let actionsListingId = null;
   renderKanban();
   document.addEventListener('click', e => { if (!e.target.closest('#actions-dropdown') && !e.target.closest('.fi-actions-btn')) closeActionsMenu(); });
   window.addEventListener('scroll', closeActionsMenu, true);
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeDrawer(); closeUpdateModal(); closeUploadModal(); closeContractModal(); closeUCModal(); closeActionsMenu(); closeReassignModal(); } });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeDrawer(); closeUpdateModal(); closeUploadModal(); closeContractModal(); closeUCModal(); closeClosedModal(); closeNextActionModal(); closeActionsMenu(); closeReassignModal(); } });
   document.querySelectorAll('.fi-drawer-tab').forEach((tab, i) => {
     const panels = ['overview','documents','timeline','notes','comms'];
     tab.addEventListener('click', () => switchDrawerTab(panels[i]));
