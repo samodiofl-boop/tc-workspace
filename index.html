@@ -244,6 +244,19 @@
   .fi-note-textarea { width: 100%; border: none; background: transparent; font-family: inherit; font-size: var(--text-sm); color: #0F1115; resize: none; outline: none; line-height: 1.5; }
   .fi-note-form-footer { display: flex; justify-content: flex-end; margin-top: 0.5rem; padding-top: 0.5rem; border-top: 1px solid #ECEEF2; }
 
+  /* Transaction pipeline */
+  .fi-pipeline { display: flex; flex-direction: column; }
+  .fi-pipeline-step { display: flex; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid #F3F4F6; }
+  .fi-pipeline-step:last-child { border-bottom: none; }
+  .fi-pipeline-dot { width: 18px; height: 18px; border-radius: 50%; border: 2px solid #ECEEF2; background: #fff; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #fff; }
+  .fi-pipeline-dot.done { background: #3fa66a; border-color: #3fa66a; }
+  .fi-pipeline-dot.current { border-color: #7D8FF7; background: #EEF1FE; }
+  .fi-pipeline-label { flex: 1; font-size: 0.8125rem; color: #9AA0AC; }
+  .fi-pipeline-label.done { text-decoration: line-through; }
+  .fi-pipeline-step.current .fi-pipeline-label { color: #0F1115; font-weight: 600; }
+  .fi-pipeline-toggle { height: 22px; padding: 0 8px; border: 1px solid #ECEEF2; background: #fff; border-radius: 6px; font-size: 0.6875rem; font-weight: 500; color: #6B7180; cursor: pointer; font-family: inherit; flex-shrink: 0; }
+  .fi-pipeline-toggle:hover { background: #F5F6F8; }
+
   .fi-upload-modal { position: fixed; inset: 0; z-index: 90; display: none; align-items: center; justify-content: center; background: rgba(17,24,39,0.5); }
   .fi-upload-modal.open { display: flex; }
   .fi-upload-box { background: #fff; border-radius: 16px; width: 440px; max-width: 92vw; box-shadow: 0 20px 60px rgba(0,0,0,0.2); display: flex; flex-direction: column; }
@@ -581,6 +594,7 @@
         </div>
       </div>
       <div id="overview-contract" style="display:none"></div>
+      <div id="overview-pipeline"></div>
       <div class="fi-drawer-block">
         <h3 class="fi-drawer-block-title">Document checklist</h3>
         <div class="fi-checklist" id="overview-checklist"></div>
@@ -699,13 +713,17 @@
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem">
         <div>
           <label class="fi-field-label" for="na-due">Status</label>
-          <select class="fi-field-input" id="na-due" style="appearance:none;background-image:url('data:image/svg+xml,%3Csvg width=\'10\' height=\'6\' viewBox=\'0 0 10 6\' fill=\'none\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cpath d=\'M1 1l4 4 4-4\' stroke=\'%236B7180\' stroke-width=\'1.5\' stroke-linecap=\'round\' stroke-linejoin=\'round\'/%3E%3C/svg%3E');background-repeat:no-repeat;background-position:right 10px center;padding-right:28px;cursor:pointer;">
+          <select class="fi-field-input" id="na-due" onchange="updateNAFields()" style="appearance:none;background-image:url('data:image/svg+xml,%3Csvg width=\'10\' height=\'6\' viewBox=\'0 0 10 6\' fill=\'none\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cpath d=\'M1 1l4 4 4-4\' stroke=\'%236B7180\' stroke-width=\'1.5\' stroke-linecap=\'round\' stroke-linejoin=\'round\'/%3E%3C/svg%3E');background-repeat:no-repeat;background-position:right 10px center;padding-right:28px;cursor:pointer;">
             <option value="">Upcoming</option>
             <option value="today">Due today</option>
             <option value="overdue">Overdue</option>
           </select>
         </div>
-        <div>
+        <div id="na-date-wrap">
+          <label class="fi-field-label" for="na-date">Due date</label>
+          <input class="fi-field-input" type="date" id="na-date">
+        </div>
+        <div id="na-note-wrap" style="display:none">
           <label class="fi-field-label" for="na-note">Note</label>
           <input class="fi-field-input" type="text" id="na-note" placeholder="e.g. Today at 3pm">
         </div>
@@ -1143,11 +1161,119 @@
   }
   const hoaNA = new Set();
 
+  // ── Pipeline ──────────────────────────────────────────────────
+  const PIPELINE_STEPS = [
+    { id:'paid',          label:'Customer payment confirmed',   auto: null },
+    { id:'tc_assigned',   label:'TC assigned',                  auto: l => l.tc !== 'unassigned' },
+    { id:'email_sent',    label:'Onboarding email sent',        auto: l => (emailLog[l.id]||[]).some(e => e.role==='seller') },
+    { id:'questionnaire', label:'MLS questionnaire submitted',  auto: l => l.docs.mls !== 'missing' },
+    { id:'agreement',     label:'Listing agreement signed',     auto: l => l.docs.contract === 'done' },
+    { id:'photoshoot',    label:'Photoshoot scheduled',         auto: null },
+    { id:'lockbox',       label:'Lockbox & signs shipped',      auto: null },
+    { id:'disclosure',    label:'Seller disclosure submitted',  auto: l => l.docs.disclosure === 'done' },
+    { id:'hoa',           label:'HOA disclosure submitted',     auto: l => l.docs.hoa === 'done' || hoaNA.has(l.id) },
+    { id:'lead_paint',    label:'Lead-based paint disclosure',  auto: null },
+    { id:'photos',        label:'Photos uploaded',              auto: l => l.docs.photos === 'done' },
+    { id:'mls_preview',   label:'MLS listing preview reviewed', auto: null },
+    { id:'mls_live',      label:'Listing went live on MLS',     auto: l => l.status === 'publish' },
+  ];
+  const pipelineFlags = {};
+
+  function isPipelineDone(step, l) {
+    if (step.auto) return step.auto(l);
+    return !!(pipelineFlags[l.id] && pipelineFlags[l.id][step.id]);
+  }
+
+  function computeAutoNextAction(l) {
+    if (['under-contract','closed'].includes(l.status)) return computeUCNextAction(l);
+    if (['pending','publish'].includes(l.status)) {
+      for (const step of PIPELINE_STEPS) {
+        if (!isPipelineDone(step, l)) return { action: step.label, due: '', note: '' };
+      }
+    }
+    return null;
+  }
+
+  function computeUCNextAction(l) {
+    const cd = contractDetails[l.id] || {};
+    const today = new Date(); today.setHours(0,0,0,0);
+    const deadlines = [
+      { key:'inspectionDeadline',   label:'Inspection deadline' },
+      { key:'appraisalDeadline',    label:'Appraisal deadline' },
+      { key:'loanApprovalDeadline', label:'Loan approval deadline' },
+      { key:'closingDate',          label:'Closing' },
+    ];
+    let nearest = null;
+    for (const { key, label } of deadlines) {
+      if (!cd[key]) continue;
+      const d = new Date(cd[key] + 'T00:00:00');
+      if (d < today) continue;
+      if (!nearest || d < nearest.date) nearest = { date: d, label, iso: cd[key] };
+    }
+    if (!nearest) return null;
+    const diff = Math.round((nearest.date - today) / (1000*60*60*24));
+    return {
+      action: nearest.label,
+      due:    diff === 0 ? 'today' : diff < 0 ? 'overdue' : '',
+      note:   diff === 0 ? 'Today' : diff < 0 ? `${-diff}d overdue` : fmtDate(nearest.iso),
+    };
+  }
+
+  function applyAutoNextAction(l) {
+    if (l.nextActionLocked) return;
+    const auto = computeAutoNextAction(l);
+    if (!auto) return;
+    l.nextAction = auto.action;
+    l.nextDue    = auto.due;
+    l.nextNote   = auto.note;
+  }
+
+  function togglePipelineStep(id, stepId, event) {
+    event.stopPropagation();
+    if (!pipelineFlags[id]) pipelineFlags[id] = {};
+    pipelineFlags[id][stepId] = !pipelineFlags[id][stepId];
+    const l = listings.find(x => x.id === id);
+    l.nextActionLocked = false;
+    applyAutoNextAction(l);
+    renderRows();
+    if (document.getElementById('drawer').dataset.listingId == id) {
+      document.getElementById('info-next-action').innerHTML = nextActionDrawerText(l);
+      const block = document.getElementById('pipeline-block');
+      if (block) block.outerHTML = renderPipelineBlock(l);
+    }
+  }
+
+  function renderPipelineBlock(l) {
+    let currentFound = false;
+    const rows = PIPELINE_STEPS.map(step => {
+      const done = isPipelineDone(step, l);
+      const isCurrent = !done && !currentFound;
+      if (isCurrent) currentFound = true;
+      const canToggle = !step.auto && !done;
+      const checkSvg = `<svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`;
+      return `<div class="fi-pipeline-step ${isCurrent ? 'current' : ''}">
+        <div class="fi-pipeline-dot ${done ? 'done' : isCurrent ? 'current' : ''}">${done ? checkSvg : ''}</div>
+        <div class="fi-pipeline-label ${done ? 'done' : ''}">${step.label}</div>
+        ${canToggle ? `<button class="fi-pipeline-toggle" onclick="togglePipelineStep(${l.id},'${step.id}',event)">Mark done</button>` : ''}
+      </div>`;
+    }).join('');
+    return `<div class="fi-drawer-block" id="pipeline-block">
+      <h3 class="fi-drawer-block-title">Transaction pipeline</h3>
+      <div class="fi-pipeline">${rows}</div>
+    </div>`;
+  }
+  // ── End Pipeline ──────────────────────────────────────────────
+
   function markHOANA(listingId, isNA) {
     isNA ? hoaNA.add(listingId) : hoaNA.delete(listingId);
     const l = listings.find(x => x.id === listingId);
+    l.nextActionLocked = false;
+    applyAutoNextAction(l);
     document.getElementById('panel-documents').innerHTML = renderDocPanel(l);
     document.getElementById('overview-checklist').innerHTML = renderOverviewChecklist(l, hoaNA.has(listingId));
+    const pb = document.getElementById('pipeline-block');
+    if (pb) pb.outerHTML = renderPipelineBlock(l);
+    document.getElementById('info-next-action').innerHTML = nextActionDrawerText(l);
     renderRows();
   }
 
@@ -1407,8 +1533,23 @@
     document.getElementById('next-action-modal').dataset.listingId = id;
     document.getElementById('na-action').value = l.nextAction || '';
     document.getElementById('na-due').value    = l.nextDue    || '';
-    document.getElementById('na-note').value   = l.nextNote   || '';
+    // populate date or note depending on status
+    if (!l.nextDue) {
+      document.getElementById('na-date').value = '';
+      document.getElementById('na-date-wrap').style.display = '';
+      document.getElementById('na-note-wrap').style.display = 'none';
+    } else {
+      document.getElementById('na-note').value = l.nextNote || '';
+      document.getElementById('na-date-wrap').style.display = 'none';
+      document.getElementById('na-note-wrap').style.display = '';
+    }
     document.getElementById('next-action-modal').classList.add('open');
+  }
+
+  function updateNAFields() {
+    const due = document.getElementById('na-due').value;
+    document.getElementById('na-date-wrap').style.display = due === '' ? '' : 'none';
+    document.getElementById('na-note-wrap').style.display = due === '' ? 'none' : '';
   }
 
   function closeNextActionModal() {
@@ -1420,9 +1561,14 @@
     const l  = listings.find(x => x.id === id);
     l.nextAction = document.getElementById('na-action').value.trim();
     l.nextDue    = document.getElementById('na-due').value;
-    l.nextNote   = document.getElementById('na-note').value.trim();
+    if (!l.nextDue) {
+      const dateVal = document.getElementById('na-date').value;
+      l.nextNote = dateVal ? fmtDate(dateVal) : '';
+    } else {
+      l.nextNote = document.getElementById('na-note').value.trim();
+    }
+    l.nextActionLocked = true;
     renderRows();
-    // refresh drawer info-next-action if open on this listing
     if (document.getElementById('drawer').dataset.listingId == id) {
       document.getElementById('info-next-action').innerHTML = nextActionDrawerText(l);
     }
@@ -1501,12 +1647,16 @@
     clFiles = [];
     l.status      = 'closed';
     l.statusLabel = 'Closed';
+    l.nextActionLocked = false;
+    applyAutoNextAction(l);
     renderRows();
     renderKanban();
     if (document.getElementById('drawer').dataset.listingId == id) {
       const contractEl = document.getElementById('overview-contract');
       if (contractEl) { contractEl.style.display = 'block'; contractEl.innerHTML = renderContractDetails(l); }
+      document.getElementById('overview-pipeline').innerHTML = '';
       document.getElementById('overview-checklist').innerHTML = renderOverviewChecklist(l, hoaNA.has(id));
+      document.getElementById('info-next-action').innerHTML = nextActionDrawerText(l);
       document.getElementById('panel-timeline').innerHTML = renderTimelinePanel(l);
       document.getElementById('panel-comms').innerHTML   = renderCommsPanel(l);
     }
@@ -1575,16 +1725,18 @@
       });
     }
     ucFiles = [];
-    // Move to Under Contract
     l.status      = 'under-contract';
     l.statusLabel = 'Under Contract';
+    l.nextActionLocked = false;
+    applyAutoNextAction(l);
     renderRows();
     renderKanban();
-    // If drawer is open on this listing, refresh all panels
     if (document.getElementById('drawer').dataset.listingId == id) {
       const contractEl = document.getElementById('overview-contract');
       if (contractEl) { contractEl.style.display = 'block'; contractEl.innerHTML = renderContractDetails(l); }
+      document.getElementById('overview-pipeline').innerHTML = '';
       document.getElementById('overview-checklist').innerHTML = renderOverviewChecklist(l, hoaNA.has(id));
+      document.getElementById('info-next-action').innerHTML = nextActionDrawerText(l);
       document.getElementById('panel-timeline').innerHTML = renderTimelinePanel(l);
       document.getElementById('panel-comms').innerHTML   = renderCommsPanel(l);
     }
@@ -1614,9 +1766,14 @@
       buyerEmail:           document.getElementById('cd-buyerEmail').value,
     };
     const l = listings.find(x => x.id === id);
+    l.nextActionLocked = false;
+    applyAutoNextAction(l);
+    renderRows();
     const block = document.getElementById('block-contract');
     if (block) block.outerHTML = renderContractDetails(l);
     document.getElementById('panel-timeline').innerHTML = renderTimelinePanel(l);
+    if (document.getElementById('drawer').dataset.listingId == id)
+      document.getElementById('info-next-action').innerHTML = nextActionDrawerText(l);
     closeContractModal();
   }
 
@@ -1718,7 +1875,11 @@
       if (!specialDocs[listingId]) specialDocs[listingId] = {};
       specialDocs[listingId][docKey] = { name, fileName: selectedFile.name, size, date: 'Just now' };
       const l = listings.find(x => x.id === listingId);
+      l.nextActionLocked = false;
+      applyAutoNextAction(l);
       document.getElementById('overview-checklist').innerHTML = renderOverviewChecklist(l, hoaNA.has(listingId));
+      document.getElementById('info-next-action').innerHTML = nextActionDrawerText(l);
+      renderRows();
     } else if (uploadContext && uploadContext.type === 'timeline') {
       const { listingId, stageKey } = uploadContext;
       if (!timelineDocs[listingId]) timelineDocs[listingId] = {};
@@ -1957,6 +2118,7 @@
   function openDrawer(id, startTab) {
     const l = listings.find(x => x.id === id);
     if (!l) return;
+    applyAutoNextAction(l);
     document.getElementById('drawer').dataset.listingId = id;
     document.getElementById('drawer-title').textContent = l.address;
     document.getElementById('info-price').textContent  = l.listPrice;
@@ -1971,6 +2133,12 @@
     } else {
       contractEl.style.display = 'none';
       contractEl.innerHTML = '';
+    }
+    const pipelineEl = document.getElementById('overview-pipeline');
+    if (['pending','publish'].includes(l.status)) {
+      pipelineEl.innerHTML = renderPipelineBlock(l);
+    } else {
+      pipelineEl.innerHTML = '';
     }
     document.getElementById('overview-checklist').innerHTML = renderOverviewChecklist(l, hoaNA.has(id));
     document.getElementById('overview-activity').innerHTML  = renderOverviewActivity(l);
