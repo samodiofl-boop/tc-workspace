@@ -76,6 +76,9 @@
   .fi-filter-pill .count { background: rgba(0,0,0,0.08); color: #0F1115; border-radius: 9999px; padding: 0 6px; font-size: 0.6875rem; margin-left: 2px; }
   .fi-filter-pill.active .count { background: rgba(255,255,255,0.25); color: #fff; }
   .fi-filter-spacer { flex: 1; }
+  .fi-filter-divider { width: 1px; height: 18px; background: #ECEEF2; margin: 0 2px; }
+  .fi-filter-select { height: 30px; padding: 0 8px; border: 1px solid #ECEEF2; background: #fff; border-radius: 9999px; font-size: var(--text-xs); font-weight: 500; color: #0F1115; cursor: pointer; font-family: inherit; outline: none; }
+  .fi-filter-select:hover { border-color: #E1E4EA; background: #F5F6F8; }
 
   .fi-ta-wrapper { overflow-x: auto; }
   .fi-ta { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
@@ -104,8 +107,7 @@
 
   .fi-doc-row { display: flex; align-items: center; gap: 4px; }
   .fi-doc-chip { width: 22px; height: 22px; border-radius: 5px; display: flex; align-items: center; justify-content: center; font-size: 0.625rem; font-weight: 700; background: var(--gray-100); color: var(--gray-400); border: 1px solid transparent; position: relative; cursor: default; }
-  .fi-doc-chip[data-tooltip]::after { content: attr(data-tooltip); position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); background: #0F1115; color: #fff; font-size: 0.625rem; font-weight: 500; padding: 4px 8px; border-radius: 6px; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity 120ms; z-index: 100; }
-  .fi-doc-chip[data-tooltip]:hover::after { opacity: 1; }
+  #tc-tooltip { position: fixed; background: #0F1115; color: #fff; font-size: 0.6875rem; font-weight: 500; padding: 5px 9px; border-radius: 6px; white-space: nowrap; pointer-events: none; z-index: 99999; opacity: 0; transition: opacity 120ms; }
   .fi-doc-chip.done { background: #dcfce7; color: #166534; }
   .fi-doc-chip.pending { background: #fef3c7; color: #92400e; }
   .fi-doc-chip.missing { background: #fee2e2; color: #991b1b; }
@@ -131,6 +133,7 @@
   .fi-next-action .overdue { color: var(--color-red); font-weight: 700; display: block; margin-top: 1px; font-size: 0.6875rem; }
   tr.row-overdue { background: #fff5f5; }
   tr.row-overdue:hover { background: #fee2e2; }
+  tr.row-focused { background: #EEF1FE !important; outline: 2px solid #7D8FF7; outline-offset: -2px; }
   .fi-na-edit-btn { opacity: 0; flex-shrink: 0; width: 20px; height: 20px; border: 1px solid #ECEEF2; background: #fff; border-radius: 5px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; color: #6B7180; transition: opacity 80ms, background 80ms; padding: 0; margin-top: -1px; }
   .fi-ta tbody tr:hover .fi-na-edit-btn { opacity: 1; }
   .fi-na-edit-btn:hover { background: #F5F6F8; color: #0F1115; }
@@ -507,6 +510,19 @@
     <button class="fi-filter-pill"               onclick="setFilter('under-contract')">Under Contract <span class="count" id="pill-count-under-contract">—</span></button>
     <button class="fi-filter-pill"               onclick="setFilter('closed')">Closed <span class="count" id="pill-count-closed">—</span></button>
     <button class="fi-filter-pill"               onclick="setFilter('cancelled')">Cancelled <span class="count" id="pill-count-cancelled">—</span></button>
+    <div class="fi-filter-divider"></div>
+    <select class="fi-filter-select" onchange="setTcFilter(this.value)" title="Filter by TC">
+      <option value="all">All TCs</option>
+      <option value="cl">Christian L</option>
+      <option value="cg">Christian G</option>
+      <option value="unassigned">Unassigned</option>
+    </select>
+    <select class="fi-filter-select" onchange="setStateFilter(this.value)" title="Filter by state">
+      <option value="all">All States</option>
+      <option value="FL">Florida</option>
+      <option value="TX">Texas</option>
+    </select>
+    <button class="fi-filter-pill" id="overdue-pill" onclick="toggleOverdueFilter()">Overdue</button>
     <div class="fi-filter-spacer"></div>
     <div class="fi-search-wrap">
       <span class="fi-search-icon"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35"/></svg></span>
@@ -573,6 +589,7 @@
   <div class="fi-drawer-header">
     <div>
       <h2 class="fi-drawer-title" id="drawer-title">— —</h2>
+      <div id="drawer-countdown" style="margin-top:4px"></div>
     </div>
     <button class="fi-drawer-close" onclick="closeDrawer()">
       <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -1403,6 +1420,26 @@
       return `<span class="fi-doc-chip ${s}" data-tooltip="${d.tip} · ${sl[s]||'Missing'}">${d.label}</span>`;
     }).join('')}</div>`;
   }
+  function closingCountdownBadge(l, large) {
+    if (l.status !== 'under-contract') return '';
+    const cd = contractDetails[l.id];
+    if (!cd || !cd.closingDate) return '';
+    const today = new Date(); today.setHours(0,0,0,0);
+    const close = new Date(cd.closingDate + 'T00:00:00');
+    const days  = Math.round((close - today) / 86400000);
+    let bg, color, label;
+    if (days < 0)      { bg = '#fee2e2'; color = '#991b1b'; label = `${-days}d overdue`; }
+    else if (days === 0) { bg = '#fee2e2'; color = '#991b1b'; label = 'Closing today'; }
+    else if (days <= 3)  { bg = '#fee2e2'; color = '#991b1b'; label = `${days}d to closing`; }
+    else if (days <= 7)  { bg = '#fef3c7'; color = '#92400e'; label = `${days}d to closing`; }
+    else                 { bg = '#dcfce7'; color = '#166534'; label = `${days}d to closing`; }
+    const pad = large ? '4px 10px' : '2px 7px';
+    const fs  = large ? '12px' : '0.6875rem';
+    return `<span style="display:inline-flex;align-items:center;gap:4px;background:${bg};color:${color};border-radius:20px;padding:${pad};font-size:${fs};font-weight:600;">
+      <svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 3"/></svg>
+      ${label}</span>`;
+  }
+
   function domBar(dom, total, klass) {
     const pct = Math.min(100, Math.round((dom/total)*100));
     return `<div class="fi-dom"><div class="fi-dom-bar"><div class="fi-dom-bar-fill ${klass}" style="width:${pct}%"></div></div><span class="fi-dom-text">${dom}d</span></div>`;
@@ -1420,13 +1457,19 @@
     </div>`;
   }
 
-  let activeFilter = 'all';
-  let currentPage  = 0;
-  let perPage      = 10;
-  let searchQuery  = '';
+  let activeFilter      = 'all';
+  let activeTcFilter    = 'all';
+  let activeStateFilter = 'all';
+  let overdueOnly       = false;
+  let currentPage       = 0;
+  let perPage           = 10;
+  let searchQuery       = '';
 
   function filteredListings() {
     let result = activeFilter === 'all' ? listings : listings.filter(l => l.status === activeFilter);
+    if (activeTcFilter !== 'all') result = result.filter(l => l.tc === activeTcFilter);
+    if (activeStateFilter !== 'all') result = result.filter(l => l.state === activeStateFilter);
+    if (overdueOnly) result = result.filter(l => l.nextDue === 'overdue');
     if (searchQuery) {
       const q = searchQuery.toLowerCase();
       result = result.filter(l =>
@@ -1440,6 +1483,14 @@
   }
 
   function setSearch(q) { searchQuery = q; currentPage = 0; renderRows(); }
+  function setTcFilter(v) { activeTcFilter = v; currentPage = 0; renderRows(); }
+  function setStateFilter(v) { activeStateFilter = v; currentPage = 0; renderRows(); }
+  function toggleOverdueFilter() {
+    overdueOnly = !overdueOnly;
+    document.getElementById('overdue-pill').classList.toggle('active', overdueOnly);
+    currentPage = 0;
+    renderRows();
+  }
 
   function setFilter(f) {
     activeFilter = f;
@@ -1588,6 +1639,14 @@
     Object.keys(cols).forEach(status => {
       const el = document.getElementById('kanban-' + status);
       if (!el) return;
+      const emptyMsg = { pending:'No pending listings', publish:'No listings live on MLS', 'under-contract':'No listings under contract', closed:'No closed listings', cancelled:'No cancelled listings' };
+      if (!cols[status].length) {
+        el.innerHTML = `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:2rem 1rem;color:#9AA0AC;font-size:0.8125rem;text-align:center;">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="opacity:0.4"><rect x="3" y="3" width="18" height="18" rx="2"/><path stroke-linecap="round" d="M9 9h6M9 13h4"/></svg>
+          ${emptyMsg[status] || 'No listings'}
+        </div>`;
+        return;
+      }
       el.innerHTML = cols[status].map(l => `
         <div class="fi-kanban-card" onclick="openDrawer(${l.id})">
           <div class="fi-kanban-card-title">${l.address.split(',')[0]}</div>
@@ -1600,7 +1659,9 @@
                 : `<span class="av ${l.tc}" style="width:18px;height:18px;font-size:0.5625rem;">${l.tcName.split(' ').map(n=>n[0]).join('')}</span> ${l.tcName.split(' ')[0]} ${l.tcName.split(' ')[1][0]}.`
               }
             </div>
-            <div class="fi-kanban-card-meta-row"><span class="${l.nextDue==='overdue'?'fi-kanban-card-overdue':''}">${l.dom}d</span></div>
+            <div class="fi-kanban-card-meta-row">
+              ${closingCountdownBadge(l) || `<span class="${l.nextDue==='overdue'?'fi-kanban-card-overdue':''}">${l.dom}d</span>`}
+            </div>
           </div>
         </div>
       `).join('');
@@ -1795,6 +1856,7 @@
     const reason = document.getElementById('cancel-reason').value.trim();
     l.status = 'cancelled';
     l.statusLabel = 'Cancelled';
+    logAudit(cancelListingId, '🚫', `Listing cancelled${reason ? ': ' + reason : ''}`);
     if (!notesStore[cancelListingId]) notesStore[cancelListingId] = [];
     notesStore[cancelListingId].unshift({
       author: 'System',
@@ -1840,6 +1902,7 @@
     clFiles = [];
     l.status      = 'closed';
     l.statusLabel = 'Closed';
+    logAudit(id, '✅', `Marked as closed${contractDetails[id]?.actualClosingDate ? ' · closing date ' + fmtDate(contractDetails[id].actualClosingDate) : ''}`);
     l.nextActionLocked = false;
     applyAutoNextAction(l);
     renderRows();
@@ -1920,6 +1983,7 @@
     ucFiles = [];
     l.status      = 'under-contract';
     l.statusLabel = 'Under Contract';
+    logAudit(id, '📋', `Marked as Under Contract${contractDetails[id]?.closingDate ? ' · closing ' + fmtDate(contractDetails[id].closingDate) : ''}`);
     l.nextActionLocked = false;
     applyAutoNextAction(l);
     renderRows();
@@ -1973,6 +2037,14 @@
   const uploadedDocs = {};
   const timelineDocs = {};
   const specialDocs  = {};
+  const auditLog     = {};
+
+  function logAudit(id, icon, text) {
+    if (!auditLog[id]) auditLog[id] = [];
+    const now = new Date().toLocaleDateString('en-US', { month:'short', day:'numeric', year:'numeric' })
+              + ' · ' + new Date().toLocaleTimeString('en-US', { hour:'numeric', minute:'2-digit' });
+    auditLog[id].unshift({ icon, text, date: now });
+  }
   const emailLog = {
     2: [
       { role:'seller', to:'James Whitaker',     toEmail:'jwhitaker@outlook.com',          subject:'Your property is under contract!',           body:"Hi James,\n\nCongratulations! Your property at 12 Oak Ridge Dr, Austin is now under contract. We'll guide you through every step to closing.\n\nBest,\nYour Beycome TC",                                                 date:'May 5, 2026 · 9:12 AM', direction:'sent' },
@@ -2063,7 +2135,22 @@
     const name  = document.getElementById('doc-name-input').value.trim() || selectedFile.name;
     const bytes = selectedFile.size;
     const size  = bytes > 1024*1024 ? (bytes/(1024*1024)).toFixed(1)+' MB' : (bytes/1024).toFixed(0)+' KB';
-    if (uploadContext && uploadContext.type === 'special-doc') {
+    if (uploadContext && uploadContext.type === 'doc-chip') {
+      const { listingId, docKey } = uploadContext;
+      const l = listings.find(x => x.id === listingId);
+      l.docs[docKey] = 'done';
+      logAudit(listingId, '📄', `${docMeta[docKey]?.label || docKey} uploaded · ${name}`);
+      l.nextActionLocked = false;
+      applyAutoNextAction(l);
+      renderRows();
+      if (document.getElementById('drawer').dataset.listingId == listingId) {
+        document.getElementById('overview-checklist').innerHTML = renderOverviewChecklist(l, hoaNA.has(listingId));
+        document.getElementById('panel-documents').innerHTML    = renderDocPanel(l);
+        document.getElementById('info-next-action').innerHTML   = nextActionDrawerText(l);
+        const block = document.getElementById('pipeline-block');
+        if (block) block.outerHTML = renderPipelineBlock(l);
+      }
+    } else if (uploadContext && uploadContext.type === 'special-doc') {
       const { listingId, docKey } = uploadContext;
       if (!specialDocs[listingId]) specialDocs[listingId] = {};
       specialDocs[listingId][docKey] = { name, fileName: selectedFile.name, size, date: 'Just now' };
@@ -2097,11 +2184,12 @@
   };
 
   const docMeta = {
-    contract:    { label: 'Listing Agreement',   file: 'listing-agreement.pdf',   size: '1.2 MB', date: 'Signed Apr 28' },
-    mls:         { label: 'MLS Questionnaire',   file: 'mls-questionnaire.pdf',   size: '0.4 MB', date: 'Submitted Apr 30' },
-    photos:      { label: 'Property Photos',     file: 'property-photos.zip',     size: '18.3 MB', date: 'Uploaded Apr 29' },
-    disclosure:  { label: "Seller's Disclosure", file: 'sellers-disclosure.pdf',  size: '2.1 MB', date: 'Sent May 2' },
-    hoa:         { label: 'HOA Documents',       file: 'hoa-documents.pdf',       size: '3.8 MB', date: 'Requested May 3' },
+    contract:    { label: 'Listing Agreement',          file: 'listing-agreement.pdf',        size: '1.2 MB',  date: 'Signed Apr 28' },
+    mls:         { label: 'MLS Questionnaire',          file: 'mls-questionnaire.pdf',        size: '0.4 MB',  date: 'Submitted Apr 30' },
+    photos:      { label: 'Property Photos',            file: 'property-photos.zip',          size: '18.3 MB', date: 'Uploaded Apr 29' },
+    disclosure:  { label: "Seller's Disclosure",        file: 'sellers-disclosure.pdf',       size: '2.1 MB',  date: 'Sent May 2' },
+    hoa:         { label: 'HOA Documents',              file: 'hoa-documents.pdf',            size: '3.8 MB',  date: 'Requested May 3' },
+    leadPaint:   { label: 'Lead-Based Paint Disclosure',file: 'lead-paint-disclosure.pdf',    size: '0.3 MB',  date: 'Signed' },
   };
 
   const checkIcons = {
@@ -2115,7 +2203,9 @@
     const docs = l.docs;
     const isUC = ['under-contract','closed'].includes(l.status);
     const actionMap = { done: 'View', pending: 'Remind', missing: 'Request' };
-    const standardRows = ['contract','mls','photos','disclosure','hoa'].map(key => {
+    const docKeys = ['contract','mls','photos','disclosure','hoa'];
+    if (l.yearBuilt && l.yearBuilt < 1978) docKeys.push('leadPaint');
+    const standardRows = docKeys.map(key => {
       const m = docMeta[key];
       if (key === 'hoa' && isHoaNA) {
         return `<div class="fi-checklist-item">${checkIcons.locked}<div class="fi-checklist-name">HOA documents</div><div class="fi-checklist-meta" style="color:#9AA0AC">Not required</div><button class="fi-checklist-action" onclick="markHOANA(${l.id},false)">Undo</button></div>`;
@@ -2129,7 +2219,10 @@
       const hoaBtn = key === 'hoa' && s === 'missing'
         ? `<button class="fi-checklist-action" style="color:#9AA0AC;margin-right:4px;" onclick="markHOANA(${l.id},true)">No HOA</button>`
         : '';
-      return `<div class="fi-checklist-item">${checkIcons[s]}<div class="fi-checklist-name">${m.label}</div>${metaHtml}${hoaBtn}<button class="fi-checklist-action" ${onclick}>${action}</button></div>`;
+      const uploadBtn = (s === 'missing' || s === 'pending')
+        ? `<button class="fi-checklist-action" style="color:#7D8FF7;margin-right:4px;" onclick="openDocUpload(${l.id},'${key}')">Upload</button>`
+        : '';
+      return `<div class="fi-checklist-item">${checkIcons[s]}<div class="fi-checklist-name">${m.label}</div>${metaHtml}${hoaBtn}${uploadBtn}<button class="fi-checklist-action" ${onclick}>${action}</button></div>`;
     }).join('');
 
     const sdocs = specialDocs[l.id] || {};
@@ -2157,6 +2250,12 @@
     openUploadModal('Upload: ' + (labels[docKey] || docKey));
   }
 
+  function openDocUpload(listingId, docKey) {
+    const m = docMeta[docKey];
+    uploadContext = { type: 'doc-chip', listingId, docKey };
+    openUploadModal('Upload: ' + (m ? m.label : docKey));
+  }
+
   function renderOverviewActivity(l) {
     const isLive = ['publish','under-contract','closed'].includes(l.status);
     const isUC   = ['under-contract','closed'].includes(l.status);
@@ -2182,7 +2281,9 @@
       missing: { label: 'Not uploaded',       bg: '#fee2e2', color: '#991b1b', action: 'Request', onclick: '' },
     };
     const isHoaNA = hoaNA.has(l.id);
-    const standardItems = ['contract','mls','photos','disclosure','hoa'].map(key => {
+    const docKeys2 = ['contract','mls','photos','disclosure','hoa'];
+    if (l.yearBuilt && l.yearBuilt < 1978) docKeys2.push('leadPaint');
+    const standardItems = docKeys2.map(key => {
       const m = docMeta[key];
       if (key === 'hoa' && isHoaNA) {
         return `<div class="fi-pdf-item">
@@ -2201,6 +2302,9 @@
       const hoaToggle = key === 'hoa' && s === 'missing'
         ? `<button class="fi-checklist-action" style="margin-right:4px;color:#9AA0AC;" onclick="markHOANA(${l.id}, true)">No HOA</button>`
         : '';
+      const uploadBtn = (s === 'missing' || s === 'pending')
+        ? `<button class="fi-checklist-action" style="color:#7D8FF7;margin-right:4px;" onclick="openDocUpload(${l.id},'${key}')">Upload</button>`
+        : '';
       return `<div class="fi-pdf-item">
         <div class="fi-pdf-icon">PDF</div>
         <div class="fi-pdf-info">
@@ -2208,7 +2312,7 @@
           <div class="fi-pdf-meta">${m.label}${s === 'done' ? ' · ' + m.size : ''}</div>
         </div>
         <span class="fi-pdf-status" style="background:${cfg.bg};color:${cfg.color}">${cfg.label}</span>
-        ${hoaToggle}<button class="fi-checklist-action" ${actionOnclick}>${cfg.action}</button>
+        ${hoaToggle}${uploadBtn}<button class="fi-checklist-action" ${actionOnclick}>${cfg.action}</button>
       </div>`;
     }).join('');
 
@@ -2295,7 +2399,20 @@
           ${renderTimelineDocs(l.id, e.key)}
         </div>
       </div>`).join('');
-    return `<div class="fi-drawer-block"><h3 class="fi-drawer-block-title">Transaction timeline</h3><div class="fi-timeline">${html}</div></div>`;
+    const log = auditLog[l.id] || [];
+    const activityHtml = log.length ? `
+      <div class="fi-drawer-block">
+        <h3 class="fi-drawer-block-title">Activity log</h3>
+        <div style="display:flex;flex-direction:column;gap:0">
+          ${log.map(e => `
+            <div style="display:flex;align-items:baseline;gap:10px;padding:8px 0;border-bottom:1px solid #F3F4F6;">
+              <span style="font-size:13px;min-width:18px;text-align:center">${e.icon}</span>
+              <div style="flex:1;font-size:0.8125rem;color:#0F1115">${e.text}</div>
+              <div style="font-size:0.6875rem;color:#9AA0AC;white-space:nowrap">${e.date}</div>
+            </div>`).join('')}
+        </div>
+      </div>` : '';
+    return activityHtml + `<div class="fi-drawer-block"><h3 class="fi-drawer-block-title">Transaction timeline</h3><div class="fi-timeline">${html}</div></div>`;
   }
 
   function renderNotesList(id) {
@@ -2314,6 +2431,7 @@
     applyAutoNextAction(l);
     document.getElementById('drawer').dataset.listingId = id;
     document.getElementById('drawer-title').textContent = l.address;
+    document.getElementById('drawer-countdown').innerHTML = closingCountdownBadge(l, true);
     document.getElementById('info-price').textContent  = l.listPrice;
     document.getElementById('info-state').textContent  = l.state;
     document.getElementById('info-seller').textContent = l.seller;
@@ -2488,6 +2606,7 @@
     const now  = new Date().toLocaleDateString('en-US', { month:'short', day:'numeric', year:'numeric' }) + ' · ' + new Date().toLocaleTimeString('en-US', { hour:'numeric', minute:'2-digit' });
     if (!emailLog[id]) emailLog[id] = [];
     emailLog[id].unshift({ role: ctx.role, to: toName, toEmail, subject, body, date: now, direction: 'sent', attachment: emailAttachment?.name });
+    logAudit(id, '✉️', `Email sent to ${toName}: "${subject}"`);
     emailAttachment = null;
     emailCtx = null;
     if (document.getElementById('panel-comms').classList.contains('active')) {
@@ -2732,6 +2851,7 @@ let actionsListingId = null;
     const prev    = l.tcName;
     l.tc     = selectedTc;
     l.tcName = newName;
+    logAudit(reassignListingId, '👤', `TC reassigned: ${prev} → ${newName}${reason ? ' · ' + reason : ''}`);
     if (!notesStore[reassignListingId]) notesStore[reassignListingId] = [];
     notesStore[reassignListingId].unshift({
       author: 'System',
@@ -2771,8 +2891,10 @@ let actionsListingId = null;
     if (cmd.startsWith('status-')) {
       const newStatus = cmd.replace('status-', '');
       const statusLabels = { 'pending':'Pending','publish':'Publish','under-contract':'Under Contract','closed':'Closed','cancelled':'Cancelled' };
+      const prevLabel = l.statusLabel;
       l.status = newStatus;
       l.statusLabel = statusLabels[newStatus] || newStatus;
+      logAudit(id, '🔄', `Status changed: ${prevLabel} → ${l.statusLabel}`);
       renderRows();
       renderKanban();
     }
@@ -2782,11 +2904,53 @@ let actionsListingId = null;
   renderKanban();
   document.addEventListener('click', e => { if (!e.target.closest('#actions-dropdown') && !e.target.closest('.fi-actions-btn')) closeActionsMenu(); });
   window.addEventListener('scroll', closeActionsMenu, true);
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeDrawer(); closeUpdateModal(); closeUploadModal(); closeContractModal(); closeUCModal(); closeClosedModal(); closeNextActionModal(); closeActionsMenu(); closeReassignModal(); closeCancelModal(); closeBulkReassign(); } });
+  let focusedRowIndex = -1;
+
+  function setFocusedRow(idx) {
+    const rows = document.querySelectorAll('#rows-body tr');
+    if (!rows.length) return;
+    focusedRowIndex = Math.max(0, Math.min(idx, rows.length - 1));
+    rows.forEach((r, i) => r.classList.toggle('row-focused', i === focusedRowIndex));
+    rows[focusedRowIndex].scrollIntoView({ block: 'nearest' });
+  }
+
+  document.addEventListener('keydown', e => {
+    // Skip if typing in an input/textarea
+    if (['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)) return;
+    if (e.key === 'Escape') { closeDrawer(); closeUpdateModal(); closeUploadModal(); closeContractModal(); closeUCModal(); closeClosedModal(); closeNextActionModal(); closeActionsMenu(); closeReassignModal(); closeCancelModal(); closeBulkReassign(); focusedRowIndex = -1; document.querySelectorAll('#rows-body tr').forEach(r => r.classList.remove('row-focused')); return; }
+    const tableVisible = document.getElementById('view-table').style.display !== 'none';
+    if (!tableVisible) return;
+    if (e.key === 'j' || e.key === 'ArrowDown') { e.preventDefault(); setFocusedRow(focusedRowIndex < 0 ? 0 : focusedRowIndex + 1); }
+    else if (e.key === 'k' || e.key === 'ArrowUp') { e.preventDefault(); setFocusedRow(focusedRowIndex <= 0 ? 0 : focusedRowIndex - 1); }
+    else if (e.key === 'Enter' && focusedRowIndex >= 0) {
+      const rows = document.querySelectorAll('#rows-body tr');
+      if (rows[focusedRowIndex]) rows[focusedRowIndex].click();
+    }
+  });
   document.querySelectorAll('.fi-drawer-tab').forEach((tab, i) => {
     const panels = ['overview','documents','timeline','notes','comms'];
     tab.addEventListener('click', () => switchDrawerTab(panels[i]));
   });
+  // ── Tooltip ───────────────────────────────────────────────────
+  const _tip = document.createElement('div');
+  _tip.id = 'tc-tooltip';
+  document.body.appendChild(_tip);
+
+  document.addEventListener('mouseover', e => {
+    const el = e.target.closest('[data-tooltip]');
+    if (!el) return;
+    _tip.textContent = el.dataset.tooltip;
+    _tip.style.opacity = '1';
+  });
+  document.addEventListener('mouseout', e => {
+    if (!e.target.closest('[data-tooltip]')) return;
+    _tip.style.opacity = '0';
+  });
+  document.addEventListener('mousemove', e => {
+    _tip.style.left = (e.clientX + 12) + 'px';
+    _tip.style.top  = (e.clientY - 28) + 'px';
+  });
+  // ── End Tooltip ───────────────────────────────────────────────
 </script>
 
 </body>
